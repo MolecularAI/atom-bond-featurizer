@@ -2,7 +2,6 @@
 **Dr. Lukas M. Sigmund**  
 Predictive Sciences, Digital, and Automation (PSDA)
 Pharmaceutical Sciences, R&D, AstraZeneca Gothenburg 
-Discovery Sciences, R&D, AstraZeneca Gothenburg  
 Pepparedsleden 1, 43183 Mölndal, Sweden  
 lukas.sigmund@astrazeneca.com
 

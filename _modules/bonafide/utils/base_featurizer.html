@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.utils.base_featurizer</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Base class for all feature factory classes.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Base class for all feature factory classes."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -291,7 +291,7 @@
 <div class="viewcode-block" id="BaseFeaturizer">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.base_featurizer.BaseFeaturizer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseFeaturizer</span><span class="p">(</span><span class="n">_BaseMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for all feature factory classes.</span>
+<span class="w">    </span><span class="sd">"""Base class for all feature factory classes.</span>
 
 <span class="sd">    All feature factory classes must inherit from this class. It provides the basic structure and</span>
 <span class="sd">    workflow for generating and storing features through its ``__call__()`` method as well as</span>
@@ -314,8 +314,8 @@
 <span class="sd">        The name of the conformer for which the feature is requested.</span>
 <span class="sd">    extraction_mode : str</span>
 <span class="sd">        Indicator if the ``calculate()`` method of a respective feature factory calculates the</span>
-<span class="sd">        features for all atoms or bonds of the molecule when called once (&quot;multi&quot;) or only for</span>
-<span class="sd">        a single atom or bond (&quot;single&quot;). It must be set in the child class.</span>
+<span class="sd">        features for all atoms or bonds of the molecule when called once ("multi") or only for</span>
+<span class="sd">        a single atom or bond ("single"). It must be set in the child class.</span>
 <span class="sd">    feature_cache : List[Dict[str, Dict[int, Optional[Union[str, bool, int, float]]]]]</span>
 <span class="sd">        The cache of atom or bond features for each conformer. The individual list entries are</span>
 <span class="sd">        dictionaries with the feature names as keys and dictionaries mapping atom indices to</span>
@@ -323,7 +323,7 @@
 <span class="sd">    feature_name : str</span>
 <span class="sd">        The name of the feature that is requested.</span>
 <span class="sd">    feature_type : str</span>
-<span class="sd">        The type of the feature that is requested, either &quot;atom&quot; or &quot;bond&quot;.</span>
+<span class="sd">        The type of the feature that is requested, either "atom" or "bond".</span>
 <span class="sd">    mol : rdkit.Chem.rdchem.Mol</span>
 <span class="sd">        The RDKit molecule object of the conformer for which the feature is requested.</span>
 <span class="sd">    results : Dict[int, Dict[str, Optional[Union[int, float, bool, str]]]]</span>
@@ -331,7 +331,7 @@
 <span class="sd">        bond indices, and the values are dictionaries with the feature name(s) as key(s) and their</span>
 <span class="sd">        values. It is populated by the ``calculate()`` method implemented in the child classes</span>
 <span class="sd">        (feature factory).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">atom_bond_idx</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">conformer_idx</span><span class="p">:</span> <span class="nb">int</span>
@@ -358,7 +358,7 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the feature value for an atom or bond of a conformer.</span>
+<span class="w">        </span><span class="sd">"""Calculate the feature value for an atom or bond of a conformer.</span>
 
 <span class="sd">        Initially, it is attempted to pull and return the requested data from the feature cache.</span>
 <span class="sd">        If the data is not available, it is calculated. After that, all the data contained in</span>
@@ -380,13 +380,13 @@
 <span class="sd">        Tuple[Optional[Union[int, float, bool, str]], Optional[str]]</span>
 <span class="sd">            A tuple containing the feature value (``None`` if an error occurred) and an error</span>
 <span class="sd">            message (``None`` if no error occurred).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Set all attributes required for the feature calculation</span>
         <span class="k">for</span> <span class="n">attr_name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
-        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.calculate&quot;</span>
-        <span class="n">_namespace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.calculate"</span>
+        <span class="n">_namespace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
         <span class="c1"># Try to get the data from the cache (in case it was already calculated)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_from_cache</span><span class="p">()</span>
@@ -403,16 +403,16 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">calculate</span><span class="p">()</span>  <span class="c1"># type: ignore[attr-defined]</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;An unexpected error occurred during the calculation of the &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">&#39; feature for the &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span><span class="si">}</span><span class="s2">&#39; with index &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="sa">f</span><span class="s2">"An unexpected error occurred during the calculation of the "</span>
+                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">' feature for the '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span><span class="si">}</span><span class="s2">' with index "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
-            <span class="k">if</span> <span class="n">_errmsg</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;..&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">_errmsg</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".."</span><span class="p">):</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="n">_errmsg</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-            <span class="k">if</span> <span class="n">_errmsg</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
-                <span class="n">_errmsg</span> <span class="o">+=</span> <span class="s2">&quot;.&quot;</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">_errmsg</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+                <span class="n">_errmsg</span> <span class="o">+=</span> <span class="s2">"."</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># Write the results to the cache and then get the data from it</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -426,53 +426,53 @@
 <div class="viewcode-block" id="BaseFeaturizer._check_requirements">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.base_featurizer.BaseFeaturizer._check_requirements">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_requirements</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the respective feature factory (child class) implements the required</span>
+<span class="w">        </span><span class="sd">"""Check if the respective feature factory (child class) implements the required</span>
 <span class="sd">        ``calculate()`` method and ``extraction_mode`` attribute.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Check if child class implements calculate method</span>
         <span class="n">method_names</span> <span class="o">=</span> <span class="p">[</span>
             <span class="n">attr</span>
             <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-            <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attr</span><span class="p">))</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">attr</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attr</span><span class="p">))</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">attr</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)</span>
         <span class="p">]</span>
-        <span class="k">if</span> <span class="s2">&quot;calculate&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">method_names</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"calculate"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">method_names</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;calculate() method must be implemented in child &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;class &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39;.&quot;</span>
+                <span class="sa">f</span><span class="s2">"calculate() method must be implemented in child "</span>
+                <span class="sa">f</span><span class="s2">"class '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">'."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;None&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'None' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Check if child class sets extraction_mode attribute</span>
-        <span class="k">if</span> <span class="s2">&quot;extraction_mode&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="s2">"extraction_mode"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;Attribute &#39;extraction_mode&#39; must be set in child class &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39;, either to &#39;single&#39; or &#39;multi&#39;.&quot;</span>
+                <span class="s2">"Attribute 'extraction_mode' must be set in child class "</span>
+                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">', either to 'single' or 'multi'."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;None&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'None' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-        <span class="c1"># Check if extraction_mode is set to either &#39;single&#39; or &#39;multi&#39;</span>
-        <span class="n">extraction_mode</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;extraction_mode&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">extraction_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;single&quot;</span><span class="p">,</span> <span class="s2">&quot;multi&quot;</span><span class="p">]:</span>
+        <span class="c1"># Check if extraction_mode is set to either 'single' or 'multi'</span>
+        <span class="n">extraction_mode</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"extraction_mode"</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">extraction_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"single"</span><span class="p">,</span> <span class="s2">"multi"</span><span class="p">]:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;&#39;extraction_mode&#39; must be set either to &#39;single&#39; or &#39;multi&#39;, but got &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">extraction_mode</span><span class="si">}</span><span class="s2">&#39; in class &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39;.&quot;</span>
+                <span class="sa">f</span><span class="s2">"'extraction_mode' must be set either to 'single' or 'multi', but got "</span>
+                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">extraction_mode</span><span class="si">}</span><span class="s2">' in class '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">'."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;None&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'None' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="BaseFeaturizer._from_cache">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.base_featurizer.BaseFeaturizer._from_cache">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_from_cache</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Attempt to retrieve the requested data from the feature cache.</span>
+<span class="w">        </span><span class="sd">"""Attempt to retrieve the requested data from the feature cache.</span>
 
 <span class="sd">        If the data is found in the cache, it is stored in the ``_out`` attribute.</span>
 
@@ -483,7 +483,7 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">]:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">]:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">][</span>
@@ -494,25 +494,25 @@
 <div class="viewcode-block" id="BaseFeaturizer._to_cache">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.base_featurizer.BaseFeaturizer._to_cache">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_to_cache</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write the data contained in ``results`` to the feature cache.</span>
+<span class="w">        </span><span class="sd">"""Write the data contained in ``results`` to the feature cache.</span>
 
-<span class="sd">        If the child class sets the ``extraction_mode`` attribute to &quot;multi&quot;, this method</span>
+<span class="sd">        If the child class sets the ``extraction_mode`` attribute to "multi", this method</span>
 <span class="sd">        expects all atom or bond indices to be present in ``results``. If indices are missing, the</span>
-<span class="sd">        feature value is set to &quot;_inaccessible&quot; for all features found within ``results``. If</span>
+<span class="sd">        feature value is set to "_inaccessible" for all features found within ``results``. If</span>
 <span class="sd">        certain features could not be calculated for specific atoms or bonds, those features are</span>
-<span class="sd">        also set to &quot;_inaccessible&quot; for the respective indices.</span>
+<span class="sd">        also set to "_inaccessible" for the respective indices.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Skip if results dictionary is empty</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">==</span> <span class="p">{}:</span>
             <span class="k">return</span>
 
         <span class="c1"># Add missing atom or bond indices to results dictionary in case no feature was calculated</span>
         <span class="c1"># for that specific atom or bond</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">==</span> <span class="s2">&quot;multi&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">==</span> <span class="s2">"multi"</span><span class="p">:</span>
             <span class="c1"># Get all feature names present in results</span>
             <span class="n">all_feature_names</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
             <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -520,19 +520,19 @@
                     <span class="n">all_feature_names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">feature_name</span><span class="p">)</span>
 
             <span class="c1"># Get all atom or bond indices of the molecule</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span> <span class="o">==</span> <span class="s2">&quot;atom&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span> <span class="o">==</span> <span class="s2">"atom"</span><span class="p">:</span>
                 <span class="n">idx_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">()]</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span> <span class="o">==</span> <span class="s2">&quot;bond&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span> <span class="o">==</span> <span class="s2">"bond"</span><span class="p">:</span>
                 <span class="n">idx_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBonds</span><span class="p">()]</span>
 
-            <span class="c1"># Add missing indices to results with value &quot;_inaccessible&quot; for all features found in</span>
+            <span class="c1"># Add missing indices to results with value "_inaccessible" for all features found in</span>
             <span class="c1"># results</span>
             <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">idx_list</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
                 <span class="k">for</span> <span class="n">feature_name</span> <span class="ow">in</span> <span class="n">all_feature_names</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">feature_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">]:</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">][</span><span class="n">feature_name</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;_inaccessible&quot;</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">][</span><span class="n">feature_name</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"_inaccessible"</span>
 
         <span class="c1"># Save the results to the feature cache</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -560,7 +560,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -577,7 +577,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

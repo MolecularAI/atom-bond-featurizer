@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.utils.helper_functions</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;General helper functions for small common tasks.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""General helper functions for small common tasks."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">glob</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
@@ -285,7 +285,7 @@
 <div class="viewcode-block" id="flatten_dict">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.helper_functions.flatten_dict">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">flatten_dict</span><span class="p">(</span><span class="n">dictionary</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">all_keys</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Flatten a nested dictionary and return a list of all keys.</span>
+<span class="w">    </span><span class="sd">"""Flatten a nested dictionary and return a list of all keys.</span>
 
 <span class="sd">    The input dictionary is recursively traversed, and all keys are collected. The keys are</span>
 <span class="sd">    converted to lowercase to ensure uniformity.</span>
@@ -301,7 +301,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    List[str]</span>
 <span class="sd">        A list of all keys in the dictionary.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">all_keys</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">dictionary</span><span class="o">.</span><span class="n">keys</span><span class="p">())])</span>
     <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">dictionary</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
@@ -313,7 +313,7 @@
 <div class="viewcode-block" id="clean_up">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.helper_functions.clean_up">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove temporary files that should not be kept within the current working directory.</span>
+<span class="w">    </span><span class="sd">"""Remove temporary files that should not be kept within the current working directory.</span>
 
 <span class="sd">    All files that match the patterns specified are deleted.</span>
 
@@ -325,7 +325,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    None</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">to_be_removed</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">pattern</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">file</span><span class="p">):</span>
@@ -335,8 +335,8 @@
 
 <div class="viewcode-block" id="standardize_string">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.helper_functions.standardize_string">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">standardize_string</span><span class="p">(</span><span class="n">inp_data</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">case</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;lower&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Standardize a string by removing leading and trailing whitespace and converting it to</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">standardize_string</span><span class="p">(</span><span class="n">inp_data</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">case</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"lower"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Standardize a string by removing leading and trailing whitespace and converting it to</span>
 <span class="sd">    lowercase or uppercase.</span>
 
 <span class="sd">    Parameters</span>
@@ -344,16 +344,16 @@
 <span class="sd">    inp_data : Any</span>
 <span class="sd">        The input data to be standardized.</span>
 <span class="sd">    case : str, optional</span>
-<span class="sd">        The case to convert the string to, either &quot;lower&quot; or &quot;upper&quot;, by default &quot;lower&quot;.</span>
+<span class="sd">        The case to convert the string to, either "lower" or "upper", by default "lower".</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    str</span>
 <span class="sd">        The standardized string.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">case</span> <span class="o">==</span> <span class="s2">&quot;lower&quot;</span><span class="p">:</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">case</span> <span class="o">==</span> <span class="s2">"lower"</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">inp_data</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">case</span> <span class="o">==</span> <span class="s2">&quot;upper&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">case</span> <span class="o">==</span> <span class="s2">"upper"</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">inp_data</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
     <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">inp_data</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span></div>
 
@@ -364,7 +364,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">matrix_parser</span><span class="p">(</span>
     <span class="n">files_lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">n_atoms</span><span class="p">:</span> <span class="nb">int</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parse a 2D matrix from the lines of a file.</span>
+<span class="w">    </span><span class="sd">"""Parse a 2D matrix from the lines of a file.</span>
 
 <span class="sd">    The matrix must be in this format:</span>
 
@@ -403,7 +403,7 @@
 <span class="sd">        * the parsed matrix as a list of lists of floats, or ``None`` if an error</span>
 <span class="sd">          occurred, and</span>
 <span class="sd">        * an error message if applicable (``None`` if no error occurred).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">matrix_block</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_atoms</span><span class="p">)]</span>
     <span class="n">_errmsg</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
@@ -411,21 +411,21 @@
     <span class="c1"># Read the matrix elements</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">files_lines</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
-            <span class="k">if</span> <span class="s2">&quot;.&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"."</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
                 <span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
                 <span class="k">continue</span>
             <span class="n">matrix_block</span><span class="p">[</span><span class="n">counter</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()][</span><span class="mi">1</span><span class="p">:])</span>
             <span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;error while parsing the 2D matrix: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"error while parsing the 2D matrix: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">_errmsg</span>
 
     <span class="c1"># Check the parsed data</span>
     <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix_block</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n_atoms</span><span class="p">:</span>
-            <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">&quot;error while parsing the 2D matrix: inconsistent number of elements per row.&quot;</span>
+            <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">"error while parsing the 2D matrix: inconsistent number of elements per row."</span>
             <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">_errmsg</span>
 
     <span class="k">return</span> <span class="n">matrix_block</span><span class="p">,</span> <span class="n">_errmsg</span></div>
@@ -435,20 +435,20 @@
 <div class="viewcode-block" id="get_function_or_method_name">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.helper_functions.get_function_or_method_name">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_function_or_method_name</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the name of the calling function or method.</span>
+<span class="w">    </span><span class="sd">"""Get the name of the calling function or method.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    str</span>
-<span class="sd">        The name of the calling function or method, or &quot;unknown_function_or_method&quot; if unavailable.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        The name of the calling function or method, or "unknown_function_or_method" if unavailable.</span>
+<span class="sd">    """</span>
     <span class="n">frame</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">currentframe</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">frame</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;unknown_function_or_method&quot;</span>
+        <span class="k">return</span> <span class="s2">"unknown_function_or_method"</span>
 
     <span class="n">caller_frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">f_back</span>
     <span class="k">if</span> <span class="n">caller_frame</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;unknown_function_or_method&quot;</span>
+        <span class="k">return</span> <span class="s2">"unknown_function_or_method"</span>
 
     <span class="k">return</span> <span class="n">caller_frame</span><span class="o">.</span><span class="n">f_code</span><span class="o">.</span><span class="n">co_name</span></div>
 
@@ -470,7 +470,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -487,7 +487,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

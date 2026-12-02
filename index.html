@@ -285,7 +285,7 @@
 <a class="only-light reference internal image-reference" href="_images/doc_image_light.png"><img alt="_images/doc_image_light.png" class="align-center only-light" src="_images/doc_image_light.png" style="width: 90%;" />
 </a>
 <p>This is the documentation of the <strong>BOnd aNd Atom FeaturIzer and Descriptor Extractor</strong> (BONAFIDE)!</p>
-<p><strong>Latest version:</strong> 0.2.4</p>
+<p><strong>Latest version:</strong> 1.0.0</p>
 <p>BONAFIDE is a Python-based package for calculating <a class="reference internal" href="feature_list.html"><span class="doc">features</span></a> for atoms and
 bonds in molecules by providing a consistent API to popular featurization libraries and packages. It
 can calculate descriptors based on both 2D and 3D molecular representations depending on the
@@ -299,13 +299,13 @@ for machine learning and cheminformatics applications.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">bonafide</span><span class="w"> </span><span class="kn">import</span> <span class="n">AtomBondFeaturizer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">AtomBondFeaturizer</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Get the list of the desired feature indices</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fdf</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">list_atom_features</span><span class="p">(</span><span class="n">origin</span><span class="o">=</span><span class="s2">&quot;RDKit&quot;</span><span class="p">,</span> <span class="n">dimensionality</span><span class="o">=</span><span class="s2">&quot;2D&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fdf</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">list_atom_features</span><span class="p">(</span><span class="n">origin</span><span class="o">=</span><span class="s2">"RDKit"</span><span class="p">,</span> <span class="n">dimensionality</span><span class="o">=</span><span class="s2">"2D"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fidx_list</span> <span class="o">=</span> <span class="n">fdf</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fidx_list</span><span class="p">))</span>
 <span class="go">45</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Read in the molecule and calculate the features</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">&quot;O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl&quot;</span><span class="p">,</span> <span class="s2">&quot;diclofenac&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">featurize_atoms</span><span class="p">(</span><span class="n">atom_indices</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">,</span> <span class="n">feature_indices</span><span class="o">=</span><span class="n">fidx_list</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">"O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl"</span><span class="p">,</span> <span class="s2">"diclofenac"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">featurize_atoms</span><span class="p">(</span><span class="n">atom_indices</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">feature_indices</span><span class="o">=</span><span class="n">fidx_list</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Get the results</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">return_atom_features</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="o">...</span>
@@ -372,7 +372,7 @@ can be found <a class="reference internal" href="dependencies.html"><span class=
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -389,7 +389,7 @@ can be found <a class="reference internal" href="dependencies.html"><span class=
   </div>
 </div><script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

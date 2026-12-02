@@ -306,29 +306,29 @@ for the external environment. It is then ensured that these dependencies are ins
 Additionally, it is possible to pass additional keyword arguments to the run method of the
 subprocess as demonstrated below.</p>
 <p>Example usage with a Python script:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;Example usage of the external_driver() function to run a Python script</span>
-<span class="sd">in an external environment.&quot;&quot;&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Example usage of the external_driver() function to run a Python script</span>
+<span class="sd">in an external environment."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">bonafide.utils.driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">external_driver</span>
 
-<span class="n">smiles</span> <span class="o">=</span> <span class="s2">&quot;O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl&quot;</span>
+<span class="n">smiles</span> <span class="o">=</span> <span class="s2">"O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl"</span>
 
 <span class="c1"># Python script to run in the external environment</span>
 <span class="n">script</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;import pandas as pd&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;from external_package import something&quot;</span><span class="p">,</span>
-    <span class="sa">f</span><span class="s2">&quot;res = something.predict(</span><span class="si">{</span><span class="n">smiles</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;res.to_csv(&#39;external_out.csv&#39;)&quot;</span><span class="p">,</span>
+    <span class="s2">"import pandas as pd"</span><span class="p">,</span>
+    <span class="s2">"from external_package import something"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"res = something.predict(</span><span class="si">{</span><span class="n">smiles</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+    <span class="s2">"res.to_csv('external_out.csv')"</span><span class="p">,</span>
 <span class="p">]</span>
-<span class="n">script</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">script</span><span class="p">)</span>
+<span class="n">script</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">script</span><span class="p">)</span>
 
 <span class="c1"># Run the script</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">external_driver</span><span class="p">(</span>
-    <span class="n">program_path</span><span class="o">=</span><span class="s2">&quot;~/miniconda3/envs/external_env/bin/python&quot;</span><span class="p">,</span>
+    <span class="n">program_path</span><span class="o">=</span><span class="s2">"~/miniconda3/envs/external_env/bin/python"</span><span class="p">,</span>
     <span class="n">program_input</span><span class="o">=</span><span class="n">script</span><span class="p">,</span>
-    <span class="n">input_file_extension</span><span class="o">=</span><span class="s2">&quot;.py&quot;</span><span class="p">,</span>
-    <span class="n">namespace</span><span class="o">=</span><span class="s2">&quot;example_molecule&quot;</span><span class="p">,</span>
-    <span class="n">dependencies</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;pandas&quot;</span><span class="p">,</span> <span class="s2">&quot;external_package&quot;</span><span class="p">],</span>
+    <span class="n">input_file_extension</span><span class="o">=</span><span class="s2">".py"</span><span class="p">,</span>
+    <span class="n">namespace</span><span class="o">=</span><span class="s2">"example_molecule"</span><span class="p">,</span>
+    <span class="n">dependencies</span><span class="o">=</span><span class="p">[</span><span class="s2">"pandas"</span><span class="p">,</span> <span class="s2">"external_package"</span><span class="p">],</span>
     <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -374,7 +374,7 @@ extract the desired features.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -391,7 +391,7 @@ extract the desired features.</p>
   </div>
 </div><script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

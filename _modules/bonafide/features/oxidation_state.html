@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.oxidation_state</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Oxidation state feature.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Oxidation state feature."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -288,32 +288,32 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">bonafide.utils.helper_functions_chemistry</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_periodic_table</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">mendeleev</span><span class="w"> </span><span class="kn">import</span> <span class="n">element</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">mendeleev.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 
 
 <div class="viewcode-block" id="Bonafide2DAtomOxidationState">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.oxidation_state.Bonafide2DAtomOxidationState">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomOxidationState</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;oxidation_state&quot;, implemented within this</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "oxidation_state", implemented within this</span>
 <span class="sd">    package.</span>
 
 <span class="sd">    The index of this feature is 36 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.oxidation_state&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.oxidation_state" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
-    <span class="n">_periodic_table</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">element</span><span class="p">]</span>
+    <span class="n">_periodic_table</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Element</span><span class="p">]</span>
     <span class="n">en_scale</span><span class="p">:</span> <span class="nb">str</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Bonafide2DAtomOxidationState.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.oxidation_state.Bonafide2DAtomOxidationState.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-oxidation_state`` feature.&quot;&quot;&quot;</span>
-        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-oxidation_state`` feature."""</span>
+        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Get electronegativity for the atom under consideration</span>
         <span class="n">atom</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtomWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
@@ -344,11 +344,11 @@
         <span class="n">_helper_mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">Mol</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">)</span>
         <span class="n">_helper_mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">AddHs</span><span class="p">(</span><span class="n">_helper_mol</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_helper_mol</span><span class="o">.</span><span class="n">GetNumAtoms</span><span class="p">()</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetNumAtoms</span><span class="p">():</span>
-            <span class="n">_namespace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">_namespace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
             <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">The &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">&#39; feature was calculated &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;for atom with index &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="si">}</span><span class="s2">&#39; without adding hydrogen atoms to the &quot;</span>
-                <span class="s2">&quot;molecule. Check if this is desired.&quot;</span>
+                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">The '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">' feature was calculated "</span>
+                <span class="sa">f</span><span class="s2">"for atom with index '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="si">}</span><span class="s2">' without adding hydrogen atoms to the "</span>
+                <span class="s2">"molecule. Check if this is desired."</span>
             <span class="p">)</span></div>
 </div>
 
@@ -370,7 +370,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -387,7 +387,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

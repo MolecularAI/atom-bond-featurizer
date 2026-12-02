@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.morfeus_sasa</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Solvent-accessible surface features from ``MORFEUS``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Solvent-accessible surface features from ``MORFEUS``."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -293,12 +293,12 @@
 <div class="viewcode-block" id="_Morfeus3DAtomSASA">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_sasa._Morfeus3DAtomSASA">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Morfeus3DAtomSASA</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D atom MORFEUS SASA features.</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D atom MORFEUS SASA features.</span>
 
 <span class="sd">    For details, please refer to the MORFEUS documentation</span>
 <span class="sd">    (https://digital-chemistry-laboratory.github.io/morfeus/index.html, last accessed on</span>
 <span class="sd">    09.09.2025).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">sasa_</span><span class="p">:</span> <span class="n">SASA</span>
 
@@ -308,18 +308,18 @@
     <span class="n">radii_type</span><span class="p">:</span> <span class="nb">str</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Morfeus3DAtomSASA._run_morfeus">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_sasa._Morfeus3DAtomSASA._run_morfeus">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_morfeus</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run MORFEUS and populate the solvent-accessible surface area attribute (``sasa_``).</span>
+<span class="w">        </span><span class="sd">"""Run MORFEUS and populate the solvent-accessible surface area attribute (``sasa_``).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Modify the user input if necessary to comply with MORFEUS requirements</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">radii</span> <span class="o">==</span> <span class="p">[]:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">radii</span> <span class="o">=</span> <span class="kc">None</span>
@@ -338,7 +338,7 @@
         <span class="p">)</span>
 
         <span class="c1"># Save data</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl&quot;</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sasa_</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span></div>
 </div>
 
@@ -347,12 +347,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomSasAtomArea">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_sasa.Morfeus3DAtomSasAtomArea">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomSasAtomArea</span><span class="p">(</span><span class="n">_Morfeus3DAtomSASA</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;sas_atom_area&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "sas_atom_area", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 196 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.sasa&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.sasa" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -360,7 +360,7 @@
 <div class="viewcode-block" id="Morfeus3DAtomSasAtomArea.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_sasa.Morfeus3DAtomSasAtomArea.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-sas_atom_area`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-sas_atom_area`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">atom_idx</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">sasa_</span><span class="o">.</span><span class="n">atom_areas</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)}</span>  <span class="c1"># morfeus is 1-indexed</span></div>
@@ -371,13 +371,13 @@
 <div class="viewcode-block" id="Morfeus3DAtomSasFractionAtomArea">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_sasa.Morfeus3DAtomSasFractionAtomArea">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomSasFractionAtomArea</span><span class="p">(</span><span class="n">_Morfeus3DAtomSASA</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;sas_fraction_atom_area&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "sas_fraction_atom_area", calculated with</span>
 <span class="sd">    morfeus.</span>
 
 <span class="sd">    The index of this feature is 197 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.sasa&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.sasa" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -385,7 +385,7 @@
 <div class="viewcode-block" id="Morfeus3DAtomSasFractionAtomArea.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_sasa.Morfeus3DAtomSasFractionAtomArea.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-sas_fraction_atom_area`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-sas_fraction_atom_area`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">atom_idx</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">sasa_</span><span class="o">.</span><span class="n">atom_areas</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">ratio</span> <span class="o">=</span> <span class="n">value</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">sasa_</span><span class="o">.</span><span class="n">area</span>
@@ -410,7 +410,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -427,7 +427,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

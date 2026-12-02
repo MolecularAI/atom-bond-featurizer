@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.multiwfn_spin_population</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Atom and orbital spin population features from ``Multiwfn``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Atom and orbital spin population features from ``Multiwfn``."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">bonafide.features.multiwfn_population_analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">_Multiwfn3DAtomPopulationAnalysis</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">bonafide.utils.typing_protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">_MultiwfnMixinProtocol</span>
@@ -283,19 +283,19 @@
 <div class="viewcode-block" id="_LowdinMixin">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population._LowdinMixin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_LowdinMixin</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Mixin class for the Lowdin atom spin population features.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Mixin class for the Lowdin atom spin population features."""</span>
 
 <div class="viewcode-block" id="_LowdinMixin.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population._LowdinMixin.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">_MultiwfnMixinProtocol</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the features.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the features."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">}</span>
             <span class="k">return</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">scheme_name</span><span class="o">=</span><span class="s2">&quot;lowdin&quot;</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">scheme_name</span><span class="o">=</span><span class="s2">"lowdin"</span><span class="p">)</span></div>
 </div>
 
 
@@ -303,19 +303,19 @@
 <div class="viewcode-block" id="_MullikenMixin">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population._MullikenMixin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_MullikenMixin</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Mixin class for the Mulliken atom spin population features.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Mixin class for the Mulliken atom spin population features."""</span>
 
 <div class="viewcode-block" id="_MullikenMixin.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population._MullikenMixin.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">_MultiwfnMixinProtocol</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the features.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the features."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">}</span>
             <span class="k">return</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">scheme_name</span><span class="o">=</span><span class="s2">&quot;mulliken&quot;</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">scheme_name</span><span class="o">=</span><span class="s2">"mulliken"</span><span class="p">)</span></div>
 </div>
 
 
@@ -323,13 +323,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationLowdin">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationLowdin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationLowdin</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_LowdinMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_lowdin&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_lowdin", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 351 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -341,13 +341,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationLowdinD">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationLowdinD">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationLowdinD</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_LowdinMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_lowdin_d&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_lowdin_d", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 352 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -359,13 +359,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationLowdinF">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationLowdinF">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationLowdinF</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_LowdinMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_lowdin_f&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_lowdin_f", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 353 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -377,13 +377,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationLowdinG">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationLowdinG">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationLowdinG</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_LowdinMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_lowdin_g&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_lowdin_g", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 354 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -395,13 +395,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationLowdinH">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationLowdinH">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationLowdinH</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_LowdinMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_lowdin_h&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_lowdin_h", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 355 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -413,13 +413,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationLowdinP">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationLowdinP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationLowdinP</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_LowdinMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_lowdin_p&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_lowdin_p", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 356 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -431,13 +431,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationLowdinS">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationLowdinS">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationLowdinS</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_LowdinMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_lowdin_s&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_lowdin_s", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 357 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -449,13 +449,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMulliken">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMulliken">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationMulliken</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_MullikenMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_mulliken&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_mulliken", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 358 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -467,13 +467,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenBickelhaupt">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenBickelhaupt">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationMullikenBickelhaupt</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_mulliken_bickelhaupt&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_mulliken_bickelhaupt",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 359 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -481,14 +481,14 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenBickelhaupt.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenBickelhaupt.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-spin_population_mulliken_bickelhaupt`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-spin_population_mulliken_bickelhaupt`` feature."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">}</span>
             <span class="k">return</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">9</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">scheme_name</span><span class="o">=</span><span class="s2">&quot;mulliken_bickelhaupt&quot;</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">scheme_name</span><span class="o">=</span><span class="s2">"mulliken_bickelhaupt"</span><span class="p">)</span></div>
 </div>
 
 
@@ -496,13 +496,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenD">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenD">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationMullikenD</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_MullikenMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_mulliken_d&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_mulliken_d", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 360 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -514,13 +514,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenF">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenF">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationMullikenF</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_MullikenMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_mulliken_f&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_mulliken_f", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 361 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -532,13 +532,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenG">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenG">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationMullikenG</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_MullikenMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_mulliken_g&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_mulliken_g", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 362 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -550,13 +550,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenH">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenH">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationMullikenH</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_MullikenMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_mulliken_h&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_mulliken_h", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 363 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -568,13 +568,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenP">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationMullikenP</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_MullikenMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_mulliken_p&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_mulliken_p", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 364 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -586,13 +586,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenRosSchuit">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenRosSchuit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationMullikenRosSchuit</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_mulliken_ros_schuit&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_mulliken_ros_schuit", calculated</span>
 <span class="sd">    with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 365 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -600,14 +600,14 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenRosSchuit.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenRosSchuit.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-spin_population_mulliken_ros_schuit`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-spin_population_mulliken_ros_schuit`` feature."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">}</span>
             <span class="k">return</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">scheme_name</span><span class="o">=</span><span class="s2">&quot;mulliken_ros_schuit&quot;</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">scheme_name</span><span class="o">=</span><span class="s2">"mulliken_ros_schuit"</span><span class="p">)</span></div>
 </div>
 
 
@@ -615,13 +615,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenS">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenS">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationMullikenS</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">,</span> <span class="n">_MullikenMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_mulliken_s&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_mulliken_s", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 366 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -633,13 +633,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenStoutPolitzer">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenStoutPolitzer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSpinPopulationMullikenStoutPolitzer</span><span class="p">(</span><span class="n">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;spin_population_mulliken_stout_politzer&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "spin_population_mulliken_stout_politzer",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 367 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.population&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.population" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -647,14 +647,14 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSpinPopulationMullikenStoutPolitzer.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_spin_population.Multiwfn3DAtomSpinPopulationMullikenStoutPolitzer.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-spin_population_mulliken_stout_politzer`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-spin_population_mulliken_stout_politzer`` feature."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">}</span>
             <span class="k">return</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">scheme_name</span><span class="o">=</span><span class="s2">&quot;mulliken_stout_politzer&quot;</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">scheme_name</span><span class="o">=</span><span class="s2">"mulliken_stout_politzer"</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
@@ -675,7 +675,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -692,7 +692,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

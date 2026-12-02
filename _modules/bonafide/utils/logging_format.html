@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.utils.logging_format</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Formatting of logging messages for consistent indentation and line length.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Formatting of logging messages for consistent indentation and line length."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">textwrap</span>
@@ -284,7 +284,7 @@
 <div class="viewcode-block" id="IndentationFormatter">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.logging_format.IndentationFormatter">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IndentationFormatter</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Logging formatter that indents continuation lines to align with the start of the message.</span>
+<span class="w">    </span><span class="sd">"""Logging formatter that indents continuation lines to align with the start of the message.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -293,16 +293,16 @@
 <span class="sd">    datefmt : Optional[str], optional</span>
 <span class="sd">        The format string for the date/time, by default ``None``.</span>
 <span class="sd">    style : str, optional</span>
-<span class="sd">        The style of the format string, by default ``&quot;%&quot;``.</span>
+<span class="sd">        The style of the format string, by default ``"%"``.</span>
 <span class="sd">    max_line_length : int, optional</span>
 <span class="sd">        The maximum line length for the formatted message, by default ``150``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">fmt</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">datefmt</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">style</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;%&quot;</span><span class="p">,</span> <span class="s2">&quot;{&quot;</span><span class="p">,</span> <span class="s2">&quot;$&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;%&quot;</span><span class="p">,</span>
+        <span class="n">style</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"%"</span><span class="p">,</span> <span class="s2">"{"</span><span class="p">,</span> <span class="s2">"$"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"%"</span><span class="p">,</span>
         <span class="n">max_line_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">150</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">fmt</span><span class="o">=</span><span class="n">fmt</span><span class="p">,</span> <span class="n">datefmt</span><span class="o">=</span><span class="n">datefmt</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">style</span><span class="p">)</span>
@@ -311,7 +311,7 @@
 <div class="viewcode-block" id="IndentationFormatter.format">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.logging_format.IndentationFormatter.format">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">format</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">LogRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Format logging records.</span>
+<span class="w">        </span><span class="sd">"""Format logging records.</span>
 
 <span class="sd">        Each logical line (between pre-existing line breaks) is wrapped individually.</span>
 <span class="sd">        All continuation lines are indented to align with the start of the message.</span>
@@ -325,16 +325,16 @@
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
 <span class="sd">            The formatted logging message with indented continuation lines.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">original_message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">msg</span><span class="p">)</span>
 
         <span class="c1"># Get indentation</span>
-        <span class="n">record</span><span class="o">.</span><span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">record</span><span class="o">.</span><span class="n">msg</span> <span class="o">=</span> <span class="s2">""</span>
         <span class="n">prefix</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
-        <span class="n">indentation</span> <span class="o">=</span> <span class="s2">&quot; &quot;</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span>
+        <span class="n">indentation</span> <span class="o">=</span> <span class="s2">" "</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span>
 
         <span class="c1"># Split original message by existing newlines</span>
-        <span class="n">logical_lines</span> <span class="o">=</span> <span class="n">original_message</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logical_lines</span> <span class="o">=</span> <span class="n">original_message</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">wrapped_message_lines</span> <span class="o">=</span> <span class="p">[]</span>
 
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">logical_line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">logical_lines</span><span class="p">):</span>
@@ -357,14 +357,14 @@
 
             <span class="c1"># Empty lines</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">wrapped_message_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+                <span class="n">wrapped_message_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
 
         <span class="c1"># Indent all subsequent lines (created by wrap and explicit newlines)</span>
         <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">wrapped_message_lines</span><span class="p">)):</span>
-            <span class="k">if</span> <span class="n">wrapped_message_lines</span><span class="p">[</span><span class="n">idx</span><span class="p">]:</span>  <span class="c1"># don&#39;t indent empty lines</span>
+            <span class="k">if</span> <span class="n">wrapped_message_lines</span><span class="p">[</span><span class="n">idx</span><span class="p">]:</span>  <span class="c1"># don't indent empty lines</span>
                 <span class="n">wrapped_message_lines</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">indentation</span> <span class="o">+</span> <span class="n">wrapped_message_lines</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
 
-        <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">wrapped_message_lines</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">wrapped_message_lines</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
@@ -385,7 +385,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -402,7 +402,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

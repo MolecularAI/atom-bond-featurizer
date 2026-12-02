@@ -274,13 +274,13 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.mendeleev_</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Features from ``mendeleev``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Features from ``mendeleev``."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Union</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mendeleev</span><span class="w"> </span><span class="kn">import</span> <span class="n">element</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mendeleev.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">bonafide.utils.base_featurizer</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseFeaturizer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">bonafide.utils.helper_functions_chemistry</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_periodic_table</span>
@@ -289,28 +289,28 @@
 <div class="viewcode-block" id="_Mendeleev2DAtom">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_._Mendeleev2DAtom">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Mendeleev2DAtom</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 2D atom mendeleev features.</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 2D atom mendeleev features.</span>
 
 <span class="sd">    For details, please refer to the Mendeleev documentation</span>
 <span class="sd">    (https://mendeleev.readthedocs.io/en/stable/, last accessed on 09.09.2025).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">_periodic_table</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">element</span><span class="p">]</span>
+    <span class="n">_periodic_table</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Element</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Mendeleev2DAtom._pull_from_periodic_table">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_._Mendeleev2DAtom._pull_from_periodic_table">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_pull_from_periodic_table</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">element</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the element data from the periodic table.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_pull_from_periodic_table</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get the element data from the periodic table.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        element</span>
+<span class="sd">        Element</span>
 <span class="sd">            The mendeleev element object for the atom of interest.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">_element_symbol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtomWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span><span class="o">.</span><span class="n">GetSymbol</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_periodic_table</span><span class="p">,</span> <span class="n">element_data</span> <span class="o">=</span> <span class="n">from_periodic_table</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_periodic_table</span><span class="p">,</span> <span class="n">_element_symbol</span>
@@ -321,7 +321,7 @@
 <div class="viewcode-block" id="_Mendeleev2DAtom._get_attribute_data">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_._Mendeleev2DAtom._get_attribute_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_attribute_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">none_to_false</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get an atom property as an attribute from the mendeleev element object and write it to</span>
+<span class="w">        </span><span class="sd">"""Get an atom property as an attribute from the mendeleev element object and write it to</span>
 <span class="sd">        the results dictionary.</span>
 
 <span class="sd">        Parameters</span>
@@ -332,9 +332,9 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">element_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pull_from_periodic_table</span><span class="p">()</span>
-        <span class="n">_mendeleev_feature_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">_mendeleev_feature_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">element_data</span><span class="p">,</span> <span class="n">_mendeleev_feature_name</span><span class="p">)</span>
 
         <span class="c1"># Convert numpy float64 to Python float</span>
@@ -345,7 +345,7 @@
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">none_to_false</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="n">value</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="k">elif</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">value</span> <span class="o">=</span> <span class="s2">&quot;_inaccessible&quot;</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="s2">"_inaccessible"</span>
 
         <span class="c1"># Save results in the results dictionary</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">value</span><span class="p">}</span></div>
@@ -354,7 +354,7 @@
 <div class="viewcode-block" id="_Mendeleev2DAtom._get_en_data">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_._Mendeleev2DAtom._get_en_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_en_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the electronegativity data from the mendeleev element object and write it to the</span>
+<span class="w">        </span><span class="sd">"""Get the electronegativity data from the mendeleev element object and write it to the</span>
 <span class="sd">        results dictionary.</span>
 
 <span class="sd">        Parameters</span>
@@ -366,13 +366,16 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;set_as_inaccessible&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">}</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"set_as_inaccessible"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">"_inaccessible"</span><span class="p">}</span>
             <span class="k">return</span>
 
         <span class="n">element_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pull_from_periodic_table</span><span class="p">()</span>
-        <span class="n">value</span> <span class="o">=</span> <span class="n">element_data</span><span class="o">.</span><span class="n">electronegativity</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">element_data</span><span class="o">.</span><span class="n">electronegativity</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
+        <span class="c1"># Some scales (e.g., Sanderson) return a one-element array in newer mendeleev versions</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">):</span>
             <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">value</span><span class="p">}</span></div>
@@ -383,12 +386,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomAtomicRadius">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomAtomicRadius">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomAtomicRadius</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;atomic_radius&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "atomic_radius", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 103 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -396,7 +399,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomAtomicRadius.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomAtomicRadius.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-atomic_radius`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-atomic_radius`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -405,12 +408,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomAtomicRadiusRahm">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomAtomicRadiusRahm">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomAtomicRadiusRahm</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;atomic_radius_rahm&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "atomic_radius_rahm", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 104 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -418,7 +421,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomAtomicRadiusRahm.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomAtomicRadiusRahm.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-atomic_radius_rahm`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-atomic_radius_rahm`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -427,12 +430,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomAtomicVolume">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomAtomicVolume">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomAtomicVolume</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;atomic_volume&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "atomic_volume", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 105 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -440,7 +443,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomAtomicVolume.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomAtomicVolume.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-atomic_volume`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-atomic_volume`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -449,12 +452,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomAtomicWeight">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomAtomicWeight">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomAtomicWeight</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;atomic_weight&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "atomic_weight", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 106 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -462,7 +465,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomAtomicWeight.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomAtomicWeight.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-atomic_weight`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-atomic_weight`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -471,12 +474,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomBlock">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomBlock">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomBlock</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;block&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "block", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 107 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -484,7 +487,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomBlock.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomBlock.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-block`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-block`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -493,12 +496,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomC6">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomC6">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomC6</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;c6&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "c6", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 108 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -506,7 +509,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomC6.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomC6.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-c6`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-c6`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -515,12 +518,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomC6Gb">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomC6Gb">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomC6Gb</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;c6_gb&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "c6_gb", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 109 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -528,7 +531,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomC6Gb.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomC6Gb.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-c6_gb`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-c6_gb`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -537,12 +540,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCas">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCas">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomCas</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;cas&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "cas", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 110 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -550,7 +553,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCas.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCas.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-cas`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-cas`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -559,13 +562,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCovalentRadiusBragg">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCovalentRadiusBragg">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomCovalentRadiusBragg</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;covalent_radius_bragg&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "covalent_radius_bragg", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 111 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -573,7 +576,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCovalentRadiusBragg.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCovalentRadiusBragg.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-covalent_radius_bragg`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-covalent_radius_bragg`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -582,13 +585,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCovalentRadiusCordero">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCovalentRadiusCordero">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomCovalentRadiusCordero</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;covalent_radius_cordero&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "covalent_radius_cordero", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 112 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -596,7 +599,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCovalentRadiusCordero.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCovalentRadiusCordero.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-covalent_radius_cordero`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-covalent_radius_cordero`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -605,13 +608,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCovalentRadiusPyykko">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCovalentRadiusPyykko">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomCovalentRadiusPyykko</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;covalent_radius_pyykko&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "covalent_radius_pyykko", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 113 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -619,7 +622,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCovalentRadiusPyykko.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCovalentRadiusPyykko.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-covalent_radius_pyykko`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-covalent_radius_pyykko`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -628,13 +631,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCovalentRadiusPyykkoDouble">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCovalentRadiusPyykkoDouble">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomCovalentRadiusPyykkoDouble</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;covalent_radius_pyykko_double&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "covalent_radius_pyykko_double", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 114 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -642,7 +645,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCovalentRadiusPyykkoDouble.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCovalentRadiusPyykkoDouble.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-covalent_radius_pyykko_double`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-covalent_radius_pyykko_double`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -651,13 +654,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCovalentRadiusPyykkoTriple">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCovalentRadiusPyykkoTriple">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomCovalentRadiusPyykkoTriple</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;covalent_radius_pyykko_triple&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "covalent_radius_pyykko_triple", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 115 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -665,7 +668,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomCovalentRadiusPyykkoTriple.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomCovalentRadiusPyykkoTriple.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-covalent_radius_pyykko_triple`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-covalent_radius_pyykko_triple`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -674,12 +677,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomDensity">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomDensity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomDensity</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;density&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "density", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 116 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -687,7 +690,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomDensity.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomDensity.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-density`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-density`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -696,13 +699,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomDipolePolarizability">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomDipolePolarizability">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomDipolePolarizability</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;dipole_polarizability&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "dipole_polarizability", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 117 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -710,7 +713,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomDipolePolarizability.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomDipolePolarizability.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-dipole_polarizability`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-dipole_polarizability`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -719,12 +722,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEconf">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEconf">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEconf</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;econf&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "econf", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 118 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -732,7 +735,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEconf.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEconf.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-econf`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-econf`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -741,12 +744,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomElectronAffinity">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomElectronAffinity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomElectronAffinity</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;electron_affinity&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "electron_affinity", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 119 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -754,7 +757,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomElectronAffinity.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomElectronAffinity.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-electron_affinity`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-electron_affinity`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -763,12 +766,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomElectrophilicity">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomElectrophilicity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomElectrophilicity</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;electrophilicity&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "electrophilicity", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 120 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -776,7 +779,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomElectrophilicity.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomElectrophilicity.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-electrophilicity`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-electrophilicity`` feature."""</span>
         <span class="n">element_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pull_from_periodic_table</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">element_data</span><span class="o">.</span><span class="n">electrophilicity</span><span class="p">()}</span></div>
 </div>
@@ -786,12 +789,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnAllen">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnAllen">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEnAllen</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;en_allen&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "en_allen", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 121 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -799,7 +802,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnAllen.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnAllen.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-en_allen`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-en_allen`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -808,12 +811,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnAllredRochow">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnAllredRochow">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEnAllredRochow</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;en_allred_rochow&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "en_allred_rochow", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 122 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -821,8 +824,8 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnAllredRochow.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnAllredRochow.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-en_allred_rochow`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">&quot;allred-rochow&quot;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-en_allred_rochow`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">"allred-rochow"</span><span class="p">)</span></div>
 </div>
 
 
@@ -830,12 +833,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnCottrellSutton">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnCottrellSutton">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEnCottrellSutton</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;en_cottrell_sutton&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "en_cottrell_sutton", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 123 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -843,8 +846,8 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnCottrellSutton.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnCottrellSutton.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-en_cottrell_sutton`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">&quot;cottrell-sutton&quot;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-en_cottrell_sutton`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">"cottrell-sutton"</span><span class="p">)</span></div>
 </div>
 
 
@@ -852,12 +855,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnGhosh">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnGhosh">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEnGhosh</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;en_ghosh&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "en_ghosh", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 124 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -865,7 +868,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnGhosh.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnGhosh.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-en_ghosh`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-en_ghosh`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -874,12 +877,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnGordy">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnGordy">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEnGordy</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;en_gordy&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "en_gordy", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 125 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -887,8 +890,8 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnGordy.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnGordy.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-en_gordy`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">&quot;gordy&quot;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-en_gordy`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">"gordy"</span><span class="p">)</span></div>
 </div>
 
 
@@ -896,13 +899,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnMartynovBatsanov">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnMartynovBatsanov">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEnMartynovBatsanov</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;en_martynov_batsanov&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "en_martynov_batsanov", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 126 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -910,8 +913,8 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnMartynovBatsanov.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnMartynovBatsanov.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-en_martynov_batsanov`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">&quot;martynov-batsanov&quot;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-en_martynov_batsanov`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">"martynov-batsanov"</span><span class="p">)</span></div>
 </div>
 
 
@@ -919,12 +922,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnMiedema">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnMiedema">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEnMiedema</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;en_miedema&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "en_miedema", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 127 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -932,7 +935,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnMiedema.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnMiedema.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-en_miedema`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-en_miedema`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -941,12 +944,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnMulliken">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnMulliken">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEnMulliken</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;en_mulliken&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "en_mulliken", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 128 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -954,7 +957,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnMulliken.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnMulliken.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-en_mulliken`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-en_mulliken`` feature."""</span>
         <span class="n">_formal_charge</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtomWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span><span class="o">.</span><span class="n">GetFormalCharge</span><span class="p">()</span>
 
         <span class="c1"># Not defined for atoms with formal negative charge</span>
@@ -962,7 +965,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">set_as_inaccessible</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="k">return</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">&quot;mulliken&quot;</span><span class="p">,</span> <span class="n">charge</span><span class="o">=</span><span class="n">_formal_charge</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">"mulliken"</span><span class="p">,</span> <span class="n">charge</span><span class="o">=</span><span class="n">_formal_charge</span><span class="p">)</span></div>
 </div>
 
 
@@ -970,12 +973,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnNagle">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnNagle">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEnNagle</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;en_nagle&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "en_nagle", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 129 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -983,8 +986,8 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnNagle.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnNagle.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-en_nagle`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">&quot;nagle&quot;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-en_nagle`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">"nagle"</span><span class="p">)</span></div>
 </div>
 
 
@@ -992,12 +995,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnPauling">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnPauling">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEnPauling</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;en_pauling&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "en_pauling", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 130 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1005,7 +1008,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnPauling.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnPauling.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-en_pauling`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-en_pauling`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1014,12 +1017,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnSanderson">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnSanderson">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEnSanderson</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;en_sanderson&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "en_sanderson", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 131 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1027,8 +1030,8 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEnSanderson.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEnSanderson.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-en_sanderson`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">&quot;sanderson&quot;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-en_sanderson`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_get_en_data</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="s2">"sanderson"</span><span class="p">)</span></div>
 </div>
 
 
@@ -1036,12 +1039,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEvaporationHeat">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEvaporationHeat">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomEvaporationHeat</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;evaporation_heat&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "evaporation_heat", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 132 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1049,7 +1052,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomEvaporationHeat.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomEvaporationHeat.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-evaporation_heat`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-evaporation_heat`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1058,13 +1061,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomFirstIonizationEnergy">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomFirstIonizationEnergy">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomFirstIonizationEnergy</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;first_ionization_energy&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "first_ionization_energy", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 133 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1072,7 +1075,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomFirstIonizationEnergy.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomFirstIonizationEnergy.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-first_ionization_energy`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-first_ionization_energy`` feature."""</span>
         <span class="n">element_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pull_from_periodic_table</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">element_data</span><span class="o">.</span><span class="n">ionenergies</span><span class="p">[</span><span class="mi">1</span><span class="p">]}</span></div>
 </div>
@@ -1082,12 +1085,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomFusionHeat">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomFusionHeat">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomFusionHeat</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;fusion_heat&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "fusion_heat", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 134 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1095,7 +1098,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomFusionHeat.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomFusionHeat.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-fusion_heat`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-fusion_heat`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1104,12 +1107,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomGasBasicity">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomGasBasicity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomGasBasicity</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;gas_basicity&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "gas_basicity", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 135 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1117,7 +1120,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomGasBasicity.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomGasBasicity.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-gas_basicity`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-gas_basicity`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1126,12 +1129,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomGroupId">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomGroupId">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomGroupId</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;group_id&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "group_id", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 136 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1139,7 +1142,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomGroupId.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomGroupId.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-group_id`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-group_id`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1148,12 +1151,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomHardness">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomHardness">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomHardness</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;hardness&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "hardness", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 137 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1161,12 +1164,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomHardness.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomHardness.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-hardness`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-hardness`` feature."""</span>
         <span class="n">_formal_charge</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtomWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span><span class="o">.</span><span class="n">GetFormalCharge</span><span class="p">()</span>
 
         <span class="c1"># Not defined for atoms with formal negative charge</span>
         <span class="k">if</span> <span class="n">_formal_charge</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">"_inaccessible"</span><span class="p">}</span>
             <span class="k">return</span>
 
         <span class="n">element_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pull_from_periodic_table</span><span class="p">()</span>
@@ -1180,12 +1183,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomHeatOfFormation">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomHeatOfFormation">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomHeatOfFormation</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;heat_of_formation&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "heat_of_formation", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 138 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1193,7 +1196,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomHeatOfFormation.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomHeatOfFormation.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-heat_of_formation`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-heat_of_formation`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1202,12 +1205,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomInchi">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomInchi">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomInchi</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;inchi&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "inchi", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 139 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1215,7 +1218,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomInchi.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomInchi.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-inchi`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-inchi`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1224,12 +1227,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomIsMonoisotopic">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomIsMonoisotopic">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomIsMonoisotopic</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;is_monoisotopic&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "is_monoisotopic", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 140 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1237,7 +1240,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomIsMonoisotopic.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomIsMonoisotopic.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-is_monoisotopic`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-is_monoisotopic`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">(</span><span class="n">none_to_false</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
 
@@ -1246,12 +1249,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomIsRadioactive">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomIsRadioactive">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomIsRadioactive</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;is_radioactive&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "is_radioactive", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 141 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1259,7 +1262,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomIsRadioactive.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomIsRadioactive.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-is_radioactive`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-is_radioactive`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1268,12 +1271,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomLatticeConstant">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomLatticeConstant">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomLatticeConstant</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;lattice_constant&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "lattice_constant", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 142 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1281,7 +1284,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomLatticeConstant.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomLatticeConstant.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-lattice_constant`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-lattice_constant`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1290,12 +1293,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomLatticeStructure">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomLatticeStructure">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomLatticeStructure</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;lattice_structure&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "lattice_structure", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 143 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1303,7 +1306,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomLatticeStructure.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomLatticeStructure.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-lattice_structure`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-lattice_structure`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1312,12 +1315,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMeltingPoint">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMeltingPoint">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomMeltingPoint</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;melting_point&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "melting_point", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 144 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1325,7 +1328,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMeltingPoint.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMeltingPoint.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-melting_point`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-melting_point`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1334,12 +1337,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMetallicRadius">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMetallicRadius">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomMetallicRadius</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;metallic_radius&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "metallic_radius", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 145 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1347,7 +1350,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMetallicRadius.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMetallicRadius.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-metallic_radius`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-metallic_radius`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1356,12 +1359,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMetallicRadiusC12">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMetallicRadiusC12">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomMetallicRadiusC12</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;metallic_radius_c12&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "metallic_radius_c12", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 146 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1369,7 +1372,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMetallicRadiusC12.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMetallicRadiusC12.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-metallic_radius_c12`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-metallic_radius_c12`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1378,13 +1381,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMiedemaElectronDensity">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMiedemaElectronDensity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomMiedemaElectronDensity</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;miedema_electron_density&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "miedema_electron_density", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 147 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1392,7 +1395,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMiedemaElectronDensity.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMiedemaElectronDensity.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-miedema_electron_density`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-miedema_electron_density`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1401,13 +1404,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMiedemaMolarVolume">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMiedemaMolarVolume">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomMiedemaMolarVolume</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;miedema_molar_volume&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "miedema_molar_volume", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 148 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1415,7 +1418,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMiedemaMolarVolume.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMiedemaMolarVolume.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-miedema_molar_volume`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-miedema_molar_volume`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1424,12 +1427,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMolarHeatCapacity">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMolarHeatCapacity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomMolarHeatCapacity</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;molar_heat_capacity&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "molar_heat_capacity", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 149 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1437,7 +1440,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomMolarHeatCapacity.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomMolarHeatCapacity.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-molar_heat_capacity`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-molar_heat_capacity`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1446,12 +1449,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomNValenceElectrons">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomNValenceElectrons">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomNValenceElectrons</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;n_valence_electrons&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "n_valence_electrons", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 150 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1459,7 +1462,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomNValenceElectrons.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomNValenceElectrons.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-n_valence_electrons`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-n_valence_electrons`` feature."""</span>
         <span class="n">element_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pull_from_periodic_table</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">element_data</span><span class="o">.</span><span class="n">nvalence</span><span class="p">()}</span></div>
 </div>
@@ -1469,12 +1472,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomName">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomName">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomName</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;name&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "name", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 151 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1482,7 +1485,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomName.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomName.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-name`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-name`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1491,12 +1494,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomPeriod">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomPeriod">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomPeriod</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;period&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "period", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 152 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1504,7 +1507,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomPeriod.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomPeriod.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-period`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-period`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1513,12 +1516,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomPettiforNumber">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomPettiforNumber">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomPettiforNumber</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;pettifor_number&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "pettifor_number", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 153 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1526,7 +1529,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomPettiforNumber.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomPettiforNumber.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-pettifor_number`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-pettifor_number`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1535,12 +1538,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomProtonAffinity">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomProtonAffinity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomProtonAffinity</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;proton_affinity&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "proton_affinity", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 154 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1548,7 +1551,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomProtonAffinity.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomProtonAffinity.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-proton_affinity`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-proton_affinity`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1557,12 +1560,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomSoftness">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomSoftness">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomSoftness</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;softness&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "softness", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 155 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1570,12 +1573,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomSoftness.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomSoftness.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-softness`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-softness`` feature."""</span>
         <span class="n">_formal_charge</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtomWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span><span class="o">.</span><span class="n">GetFormalCharge</span><span class="p">()</span>
 
         <span class="c1"># Not defined for atoms with formal negative charge</span>
         <span class="k">if</span> <span class="n">_formal_charge</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">"_inaccessible"</span><span class="p">}</span>
             <span class="k">return</span>
 
         <span class="n">element_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pull_from_periodic_table</span><span class="p">()</span>
@@ -1589,13 +1592,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomSpecificHeatCapacity">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomSpecificHeatCapacity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomSpecificHeatCapacity</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;specific_heat_capacity&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "specific_heat_capacity", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 156 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1603,7 +1606,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomSpecificHeatCapacity.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomSpecificHeatCapacity.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-specific_heat_capacity`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-specific_heat_capacity`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1612,13 +1615,13 @@
 <div class="viewcode-block" id="Mendeleev2DAtomThermalConductivity">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomThermalConductivity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomThermalConductivity</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;thermal_conductivity&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "thermal_conductivity", calculated with</span>
 <span class="sd">    mendeleev.</span>
 
 <span class="sd">    The index of this feature is 157 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1626,7 +1629,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomThermalConductivity.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomThermalConductivity.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-thermal_conductivity`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-thermal_conductivity`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1635,12 +1638,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadius">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadius">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomVdwRadius</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;vdw_radius&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "vdw_radius", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 158 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1648,7 +1651,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadius.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadius.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-vdw_radius`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-vdw_radius`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1657,12 +1660,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusAlvarez">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusAlvarez">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomVdwRadiusAlvarez</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;vdw_radius_alvarez&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "vdw_radius_alvarez", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 159 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1670,7 +1673,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusAlvarez.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusAlvarez.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-vdw_radius_alvarez`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-vdw_radius_alvarez`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1679,12 +1682,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusBatsanov">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusBatsanov">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomVdwRadiusBatsanov</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;vdw_radius_batsanov&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "vdw_radius_batsanov", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 160 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1692,7 +1695,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusBatsanov.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusBatsanov.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-vdw_radius_batsanov`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-vdw_radius_batsanov`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1701,12 +1704,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusBondi">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusBondi">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomVdwRadiusBondi</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;vdw_radius_bondi&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "vdw_radius_bondi", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 161 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1714,7 +1717,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusBondi.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusBondi.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-vdw_radius_bondi`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-vdw_radius_bondi`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1723,12 +1726,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusDreiding">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusDreiding">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomVdwRadiusDreiding</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;vdw_radius_dreiding&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "vdw_radius_dreiding", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 162 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1736,7 +1739,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusDreiding.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusDreiding.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-vdw_radius_dreiding`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-vdw_radius_dreiding`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1745,12 +1748,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusMm3">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusMm3">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomVdwRadiusMm3</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;vdw_radius_mm3&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "vdw_radius_mm3", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 163 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1758,7 +1761,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusMm3.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusMm3.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-vdw_radius_mm3`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-vdw_radius_mm3`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1767,12 +1770,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusRt">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusRt">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomVdwRadiusRt</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;vdw_radius_rt&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "vdw_radius_rt", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 164 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1780,7 +1783,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusRt.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusRt.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-vdw_radius_rt`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-vdw_radius_rt`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1789,12 +1792,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusUff">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusUff">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomVdwRadiusUff</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;vdw_radius_uff&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "vdw_radius_uff", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 165 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1802,7 +1805,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomVdwRadiusUff.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomVdwRadiusUff.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-vdw_radius_uff`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-vdw_radius_uff`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_attribute_data</span><span class="p">()</span></div>
 </div>
 
@@ -1811,12 +1814,12 @@
 <div class="viewcode-block" id="Mendeleev2DAtomZeff">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomZeff">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Mendeleev2DAtomZeff</span><span class="p">(</span><span class="n">_Mendeleev2DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;zeff&quot;, calculated with mendeleev.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "zeff", calculated with mendeleev.</span>
 
 <span class="sd">    The index of this feature is 166 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;mendeleev&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "mendeleev" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">alle</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="n">method</span><span class="p">:</span> <span class="nb">str</span>
@@ -1827,7 +1830,7 @@
 <div class="viewcode-block" id="Mendeleev2DAtomZeff.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.mendeleev_.Mendeleev2DAtomZeff.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``mendeleev2D-atom-zeff`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``mendeleev2D-atom-zeff`` feature."""</span>
         <span class="n">element_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pull_from_periodic_table</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">element_data</span><span class="o">.</span><span class="n">zeff</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="n">alle</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">alle</span><span class="p">)</span>
@@ -1838,7 +1841,7 @@
 
 <span class="c1"># Easter egg</span>
 <span class="k">if</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Today is a good day, and it is time for a smiles.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Today is a good day, and it is time for a smiles."</span><span class="p">)</span>
 </pre></div>
         </article>
       </div>
@@ -1857,7 +1860,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -1874,7 +1877,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -274,9 +274,9 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.utils.dependencies</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Utility module to check for required dependencies that are accessed through a Python</span>
+<span></span><span class="sd">"""Utility module to check for required dependencies that are accessed through a Python</span>
 <span class="sd">subprocess.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -292,15 +292,15 @@
 <div class="viewcode-block" id="_check_xtb_version">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.dependencies._check_xtb_version">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">_check_xtb_version</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if the correct xtb version is installed.</span>
+<span class="w">    </span><span class="sd">"""Check if the correct xtb version is installed.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    bool</span>
 <span class="sd">        ``True`` if the correct xtb version is installed, ``False`` otherwise.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="p">([</span><span class="s2">&quot;xtb&quot;</span><span class="p">,</span> <span class="s2">&quot;--version&quot;</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="p">([</span><span class="s2">"xtb"</span><span class="p">,</span> <span class="s2">"--version"</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span>
 
@@ -313,7 +313,7 @@
 <div class="viewcode-block" id="check_dependency_path">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.dependencies.check_dependency_path">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_dependency_path</span><span class="p">(</span><span class="n">prg_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if a required program is installed and accessible in the system PATH.</span>
+<span class="w">    </span><span class="sd">"""Check if a required program is installed and accessible in the system PATH.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -324,23 +324,23 @@
 <span class="sd">    -------</span>
 <span class="sd">    str</span>
 <span class="sd">        The path to the program if it is found.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_loc</span> <span class="o">=</span> <span class="n">get_function_or_method_name</span><span class="p">()</span>
 
     <span class="n">path</span> <span class="o">=</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">prg_name</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Required program &#39;</span><span class="si">{</span><span class="n">prg_name</span><span class="si">}</span><span class="s2">&#39; is not installed or not found in PATH. &quot;</span>
-            <span class="s2">&quot;Install it and/or add it to your PATH environment variable.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Required program '</span><span class="si">{</span><span class="n">prg_name</span><span class="si">}</span><span class="s2">' is not installed or not found in PATH. "</span>
+            <span class="s2">"Install it and/or add it to your PATH environment variable."</span>
         <span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Check xtb version (important because Fukui indices are not correctly printed in older</span>
     <span class="c1"># versions)</span>
-    <span class="k">if</span> <span class="n">prg_name</span> <span class="o">==</span> <span class="s2">&quot;xtb&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">prg_name</span> <span class="o">==</span> <span class="s2">"xtb"</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">_check_xtb_version</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
-            <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">&quot;Installed xtb version is not supported. Install xtb version 6.7.1.&quot;</span>
-            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">"Installed xtb version is not supported. Install xtb version 6.7.1."</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">path</span></div>
 
@@ -349,7 +349,7 @@
 <div class="viewcode-block" id="check_dependency_env">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.dependencies.check_dependency_env">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_dependency_env</span><span class="p">(</span><span class="n">python_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">package_names</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">namespace</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if a required package is installed in a given Python environment.</span>
+<span class="w">    </span><span class="sd">"""Check if a required package is installed in a given Python environment.</span>
 
 <span class="sd">    It is first checked if the provided Python interpreter path is valid. Then, a temporary</span>
 <span class="sd">    Python script is created that checks if the required package is installed in the external</span>
@@ -368,34 +368,34 @@
 <span class="sd">    -------</span>
 <span class="sd">    str</span>
 <span class="sd">        The path to the Python interpreter if the package is found.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_loc</span> <span class="o">=</span> <span class="n">get_function_or_method_name</span><span class="p">()</span>
 
     <span class="c1"># Check if provided path is a valid Python interpreter</span>
     <span class="n">python_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="n">python_path</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">python_path</span><span class="p">):</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Provided Python interpreter path &#39;</span><span class="si">{</span><span class="n">python_path</span><span class="si">}</span><span class="s2">&#39; is not valid.&quot;</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Provided Python interpreter path '</span><span class="si">{</span><span class="n">python_path</span><span class="si">}</span><span class="s2">' is not valid."</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Check if the required package is installed</span>
     <span class="k">for</span> <span class="n">package_name</span> <span class="ow">in</span> <span class="n">package_names</span><span class="p">:</span>
         <span class="c1"># Check script</span>
         <span class="n">check_script</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="s2">&quot;try:&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;    from importlib.metadata import distributions&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;except ImportError:&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;    from importlib_metadata import distributions&quot;</span><span class="p">,</span>
-            <span class="s1">&#39;packages = [dist.metadata[&quot;Name&quot;] for dist in distributions()]&#39;</span><span class="p">,</span>
-            <span class="sa">f</span><span class="s2">&quot;if &#39;</span><span class="si">{</span><span class="n">package_name</span><span class="si">}</span><span class="s2">&#39; not in packages:&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;    print(False)&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;else:&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;    print(True)&quot;</span><span class="p">,</span>
+            <span class="s2">"try:"</span><span class="p">,</span>
+            <span class="s2">"    from importlib.metadata import distributions"</span><span class="p">,</span>
+            <span class="s2">"except ImportError:"</span><span class="p">,</span>
+            <span class="s2">"    from importlib_metadata import distributions"</span><span class="p">,</span>
+            <span class="s1">'packages = [dist.metadata["Name"] for dist in distributions()]'</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"if '</span><span class="si">{</span><span class="n">package_name</span><span class="si">}</span><span class="s2">' not in packages:"</span><span class="p">,</span>
+            <span class="s2">"    print(False)"</span><span class="p">,</span>
+            <span class="s2">"else:"</span><span class="p">,</span>
+            <span class="s2">"    print(True)"</span><span class="p">,</span>
         <span class="p">]</span>
-        <span class="n">check_script_str</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">check_script</span><span class="p">)</span>
+        <span class="n">check_script_str</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">check_script</span><span class="p">)</span>
 
         <span class="c1"># Write the script to a temporary file</span>
-        <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;.py&quot;</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">".py"</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">check_script_str</span><span class="p">)</span>
             <span class="n">tmp</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span>
 
@@ -403,13 +403,13 @@
         <span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="p">([</span><span class="n">python_path</span><span class="p">,</span> <span class="n">tmp</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
         <span class="c1"># Check result</span>
-        <span class="k">if</span> <span class="n">res</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot;True&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">res</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">"True"</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Required package &#39;</span><span class="si">{</span><span class="n">package_name</span><span class="si">}</span><span class="s2">&#39; is not installed in the &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;environment of &#39;</span><span class="si">{</span><span class="n">python_path</span><span class="si">}</span><span class="s2">&#39;.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Required package '</span><span class="si">{</span><span class="n">package_name</span><span class="si">}</span><span class="s2">' is not installed in the "</span>
+                <span class="sa">f</span><span class="s2">"environment of '</span><span class="si">{</span><span class="n">python_path</span><span class="si">}</span><span class="s2">'."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">python_path</span></div>
 
@@ -431,7 +431,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -448,7 +448,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.dscribe_</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Features from ``DScribe``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Features from ``DScribe``."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span>
 
@@ -290,7 +290,7 @@
 <div class="viewcode-block" id="_Dscribe3DAtom">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.dscribe_._Dscribe3DAtom">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Dscribe3DAtom</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D atom DScribe features.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D atom DScribe features."""</span>
 
     <span class="c1"># Common attributes for child classes</span>
     <span class="n">species</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span>
@@ -325,23 +325,23 @@
     <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Dscribe3DAtom._write_input_file">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.dscribe_._Dscribe3DAtom._write_input_file">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_write_input_file</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write an XYZ file as input for DScribe.</span>
+<span class="w">        </span><span class="sd">"""Write an XYZ file as input for DScribe.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
         <span class="n">write_xyz_file_from_coordinates_array</span><span class="p">(</span>
             <span class="n">elements</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="p">,</span>
             <span class="n">coordinates</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span><span class="p">,</span>
-            <span class="n">file_path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span> <span class="o">+</span> <span class="s2">&quot;.xyz&quot;</span><span class="p">,</span>
+            <span class="n">file_path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span> <span class="o">+</span> <span class="s2">".xyz"</span><span class="p">,</span>
         <span class="p">)</span></div>
 </div>
 
@@ -350,13 +350,13 @@
 <div class="viewcode-block" id="Dscribe3DAtomAtomCenteredSymmetryFunction">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.dscribe_.Dscribe3DAtomAtomCenteredSymmetryFunction">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Dscribe3DAtomAtomCenteredSymmetryFunction</span><span class="p">(</span><span class="n">_Dscribe3DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;atom_centered_symmetry_function&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "atom_centered_symmetry_function", calculated</span>
 <span class="sd">    with dscribe.</span>
 
 <span class="sd">    The index of this feature is 93 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;dscribe.acsf&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "dscribe.acsf" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -364,17 +364,17 @@
 <div class="viewcode-block" id="Dscribe3DAtomAtomCenteredSymmetryFunction.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.dscribe_.Dscribe3DAtomAtomCenteredSymmetryFunction.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``dscribe3D-atom-atom_centered_symmetry_function`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``dscribe3D-atom-atom_centered_symmetry_function`` feature."""</span>
         <span class="c1"># Write input file for ase/DScribe</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_input_file</span><span class="p">()</span>
 
         <span class="c1"># Read in molecule</span>
-        <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz&quot;</span><span class="p">)</span>
+        <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz"</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ase_mol</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
             <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">ase_mol</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="c1"># Define chemical symbols to include</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">species</span> <span class="o">==</span> <span class="s2">&quot;auto&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">species</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
             <span class="n">chem_symbol_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ase_mol</span><span class="o">.</span><span class="n">get_chemical_symbols</span><span class="p">()))</span>  <span class="c1"># type: ignore[no-untyped-call]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">chem_symbol_list</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">species</span>  <span class="c1"># type: ignore[assignment]</span>
@@ -391,7 +391,7 @@
         <span class="n">feature_matrix</span> <span class="o">=</span> <span class="n">acsf</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">ase_mol</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">feature_matrix</span><span class="p">):</span>
-            <span class="n">vec</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">])</span>
+            <span class="n">vec</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">vec</span><span class="p">}</span></div>
 </div>
 
@@ -400,12 +400,12 @@
 <div class="viewcode-block" id="Dscribe3DAtomAtomicCoulombVector">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.dscribe_.Dscribe3DAtomAtomicCoulombVector">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Dscribe3DAtomAtomicCoulombVector</span><span class="p">(</span><span class="n">_Dscribe3DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;atomic_coulomb_vector&quot;, calculated with dscribe.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "atomic_coulomb_vector", calculated with dscribe.</span>
 
 <span class="sd">    The index of this feature is 94 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;dscribe.coulomb_matrix&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "dscribe.coulomb_matrix" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -413,21 +413,21 @@
 <div class="viewcode-block" id="Dscribe3DAtomAtomicCoulombVector.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.dscribe_.Dscribe3DAtomAtomicCoulombVector.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``dscribe3D-atom-atomic_coulomb_vector`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``dscribe3D-atom-atomic_coulomb_vector`` feature."""</span>
         <span class="c1"># Write input file for ase/DScribe</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_input_file</span><span class="p">()</span>
 
         <span class="c1"># Read in molecule</span>
-        <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz&quot;</span><span class="p">)</span>
+        <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz"</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ase_mol</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
             <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">ase_mol</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="n">n_atoms</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ase_mol</span><span class="o">.</span><span class="n">get_chemical_symbols</span><span class="p">())</span>  <span class="c1"># type: ignore[no-untyped-call]</span>
 
         <span class="c1"># Get the Coulomb matrix, either from the cache or by calculating it</span>
-        <span class="n">_feature_name</span> <span class="o">=</span> <span class="s2">&quot;dscribe3d-global-coulomb_matrix&quot;</span>
+        <span class="n">_feature_name</span> <span class="o">=</span> <span class="s2">"dscribe3d-global-coulomb_matrix"</span>
         <span class="k">if</span> <span class="n">_feature_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">]:</span>
-            <span class="n">cm</span> <span class="o">=</span> <span class="n">CoulombMatrix</span><span class="p">(</span><span class="n">n_atoms_max</span><span class="o">=</span><span class="n">n_atoms</span><span class="p">,</span> <span class="n">permutation</span><span class="o">=</span><span class="s2">&quot;none&quot;</span><span class="p">)</span>
+            <span class="n">cm</span> <span class="o">=</span> <span class="n">CoulombMatrix</span><span class="p">(</span><span class="n">n_atoms_max</span><span class="o">=</span><span class="n">n_atoms</span><span class="p">,</span> <span class="n">permutation</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
             <span class="n">coulomb_matrix</span> <span class="o">=</span> <span class="n">cm</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">ase_mol</span><span class="p">)</span>
             <span class="n">coulomb_matrix</span> <span class="o">=</span> <span class="n">coulomb_matrix</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n_atoms</span><span class="p">,</span> <span class="n">n_atoms</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="n">_feature_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">coulomb_matrix</span>
@@ -435,7 +435,7 @@
             <span class="n">coulomb_matrix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="n">_feature_name</span><span class="p">]</span>
 
         <span class="c1"># Get the distance matrix, either from the cache or by calculating it</span>
-        <span class="n">_feature_name</span> <span class="o">=</span> <span class="s2">&quot;rdkit3d-global-distance_matrix&quot;</span>
+        <span class="n">_feature_name</span> <span class="o">=</span> <span class="s2">"rdkit3d-global-distance_matrix"</span>
         <span class="k">if</span> <span class="n">_feature_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">]:</span>
             <span class="n">distance_matrix</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">Get3DDistanceMatrix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="n">_feature_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">distance_matrix</span>
@@ -451,7 +451,7 @@
             <span class="n">scale_vector</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">arr</span><span class="o">=</span><span class="n">scale_vector</span><span class="p">,</span> <span class="n">obj</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
 
             <span class="n">values</span> <span class="o">=</span> <span class="n">coulomb_vector</span> <span class="o">*</span> <span class="n">scale_vector</span>
-            <span class="n">vec</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">values</span><span class="p">])</span>
+            <span class="n">vec</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">values</span><span class="p">])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">vec</span><span class="p">}</span></div>
 </div>
 
@@ -460,13 +460,13 @@
 <div class="viewcode-block" id="Dscribe3DAtomLocalManyBodyTensorRepresentation">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.dscribe_.Dscribe3DAtomLocalManyBodyTensorRepresentation">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Dscribe3DAtomLocalManyBodyTensorRepresentation</span><span class="p">(</span><span class="n">_Dscribe3DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;local_many_body_tensor_representation&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "local_many_body_tensor_representation",</span>
 <span class="sd">    calculated with dscribe.</span>
 
 <span class="sd">    The index of this feature is 95 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;dscribe.lmbtr&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "dscribe.lmbtr" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -474,34 +474,34 @@
 <div class="viewcode-block" id="Dscribe3DAtomLocalManyBodyTensorRepresentation.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.dscribe_.Dscribe3DAtomLocalManyBodyTensorRepresentation.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``dscribe3D-atom-local_many_body_tensor_representation`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``dscribe3D-atom-local_many_body_tensor_representation`` feature."""</span>
         <span class="c1"># Write input file for ase/DScribe</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_input_file</span><span class="p">()</span>
 
         <span class="c1"># Read in molecule</span>
-        <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz&quot;</span><span class="p">)</span>
+        <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz"</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ase_mol</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
             <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">ase_mol</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="c1"># Define chemical symbols to include</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">species</span> <span class="o">==</span> <span class="s2">&quot;auto&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">species</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
             <span class="n">chem_symbol_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ase_mol</span><span class="o">.</span><span class="n">get_chemical_symbols</span><span class="p">()))</span>  <span class="c1"># type: ignore[no-untyped-call]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">chem_symbol_list</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">species</span>  <span class="c1"># type: ignore[assignment]</span>
 
         <span class="c1"># Calculate features and write them to the results dictionary</span>
         <span class="n">lmbtr</span> <span class="o">=</span> <span class="n">LMBTR</span><span class="p">(</span>
-            <span class="n">geometry</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;function&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry_function</span><span class="p">},</span>
+            <span class="n">geometry</span><span class="o">=</span><span class="p">{</span><span class="s2">"function"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry_function</span><span class="p">},</span>
             <span class="n">grid</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid_min</span><span class="p">,</span>
-                <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid_max</span><span class="p">,</span>
-                <span class="s2">&quot;sigma&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid_sigma</span><span class="p">,</span>
-                <span class="s2">&quot;n&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid_n</span><span class="p">,</span>
+                <span class="s2">"min"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid_min</span><span class="p">,</span>
+                <span class="s2">"max"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid_max</span><span class="p">,</span>
+                <span class="s2">"sigma"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid_sigma</span><span class="p">,</span>
+                <span class="s2">"n"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid_n</span><span class="p">,</span>
             <span class="p">},</span>
             <span class="n">weighting</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;function&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">weighting_function</span><span class="p">,</span>
-                <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">weighting_scale</span><span class="p">,</span>
-                <span class="s2">&quot;threshold&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">weighting_threshold</span><span class="p">,</span>
+                <span class="s2">"function"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">weighting_function</span><span class="p">,</span>
+                <span class="s2">"scale"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">weighting_scale</span><span class="p">,</span>
+                <span class="s2">"threshold"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">weighting_threshold</span><span class="p">,</span>
             <span class="p">},</span>
             <span class="n">normalize_gaussians</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">normalize_gaussians</span><span class="p">,</span>
             <span class="n">normalization</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">normalization</span><span class="p">,</span>
@@ -510,7 +510,7 @@
         <span class="n">feature_matrix</span> <span class="o">=</span> <span class="n">lmbtr</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">ase_mol</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">feature_matrix</span><span class="p">):</span>
-            <span class="n">vec</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">])</span>
+            <span class="n">vec</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">vec</span><span class="p">}</span></div>
 </div>
 
@@ -519,13 +519,13 @@
 <div class="viewcode-block" id="Dscribe3DAtomSmoothOverlapOfAtomicPositions">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.dscribe_.Dscribe3DAtomSmoothOverlapOfAtomicPositions">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Dscribe3DAtomSmoothOverlapOfAtomicPositions</span><span class="p">(</span><span class="n">_Dscribe3DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;smooth_overlap_of_atomic_positions&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "smooth_overlap_of_atomic_positions", calculated</span>
 <span class="sd">    with dscribe.</span>
 
 <span class="sd">    The index of this feature is 96 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;dscribe.soap&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "dscribe.soap" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -533,17 +533,17 @@
 <div class="viewcode-block" id="Dscribe3DAtomSmoothOverlapOfAtomicPositions.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.dscribe_.Dscribe3DAtomSmoothOverlapOfAtomicPositions.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``dscribe3D-atom-smooth_overlap_of_atomic_positions`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``dscribe3D-atom-smooth_overlap_of_atomic_positions`` feature."""</span>
         <span class="c1"># Write input file for ase/DScribe</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_input_file</span><span class="p">()</span>
 
         <span class="c1"># Read in molecule</span>
-        <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz&quot;</span><span class="p">)</span>
+        <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz"</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ase_mol</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
             <span class="n">ase_mol</span> <span class="o">=</span> <span class="n">ase_mol</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="c1"># Define chemical symbols to include</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">species</span> <span class="o">==</span> <span class="s2">&quot;auto&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">species</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
             <span class="n">chem_symbol_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ase_mol</span><span class="o">.</span><span class="n">get_chemical_symbols</span><span class="p">()))</span>  <span class="c1"># type: ignore[no-untyped-call]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">chem_symbol_list</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">species</span>  <span class="c1"># type: ignore[assignment]</span>
@@ -561,7 +561,7 @@
         <span class="n">feature_matrix</span> <span class="o">=</span> <span class="n">soap</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">ase_mol</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">feature_matrix</span><span class="p">):</span>
-            <span class="n">vec</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">])</span>
+            <span class="n">vec</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">vec</span><span class="p">}</span></div>
 </div>
 
@@ -583,7 +583,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -600,7 +600,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

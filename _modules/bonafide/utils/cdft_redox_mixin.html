@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.utils.cdft_redox_mixin</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Helper methods for calculating C-DFT redox descriptors.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Helper methods for calculating C-DFT redox descriptors."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">cast</span>
 
@@ -286,7 +286,7 @@
 <div class="viewcode-block" id="CdftLocalRedoxMixin">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.cdft_redox_mixin.CdftLocalRedoxMixin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CdftLocalRedoxMixin</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Mixin class to provide functionality required for calculating local C-DFT descriptors based</span>
+<span class="w">    </span><span class="sd">"""Mixin class to provide functionality required for calculating local C-DFT descriptors based</span>
 <span class="sd">    on the ionization potential and electron affinity.</span>
 
 <span class="sd">    Attributes</span>
@@ -307,7 +307,7 @@
 <span class="sd">    global_feature_cache : List[Dict[str, Optional[Union[str, bool, int, float]]]]</span>
 <span class="sd">        The cache of global features for each conformer. The individual list entries are</span>
 <span class="sd">        dictionaries with the feature names as keys and feature values as values.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">conformer_idx</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">energy_n</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span>
@@ -318,25 +318,25 @@
 <div class="viewcode-block" id="CdftLocalRedoxMixin._check_energy_data">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.cdft_redox_mixin.CdftLocalRedoxMixin._check_energy_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_energy_data</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the required energy data is available for all three redox states.</span>
+<span class="w">        </span><span class="sd">"""Check if the required energy data is available for all three redox states.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        Optional[str]</span>
 <span class="sd">            An error message if any of the required energy data is missing, otherwise ``None``.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="n">_state_map</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;n&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">energy_n</span><span class="p">,</span> <span class="s2">&quot;n-1&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">energy_n_minus1</span><span class="p">,</span> <span class="s2">&quot;n+1&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">energy_n_plus1</span><span class="p">}</span>
+        <span class="n">_state_map</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">energy_n</span><span class="p">,</span> <span class="s2">"n-1"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">energy_n_minus1</span><span class="p">,</span> <span class="s2">"n+1"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">energy_n_plus1</span><span class="p">}</span>
 
         <span class="k">for</span> <span class="n">state_id</span><span class="p">,</span> <span class="n">energy</span> <span class="ow">in</span> <span class="n">_state_map</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="k">if</span> <span class="n">energy</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;for requesting data from &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39;, energy data for all &quot;</span>
-                    <span class="s2">&quot;three redox states (actual molecule, one-electron-reduced, &quot;</span>
-                    <span class="s2">&quot;one-electron-oxidized form) is required but is not available for the &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">state_id</span><span class="si">}</span><span class="s2">&#39; state. Attach precomputed energy data or calculate it from &quot;</span>
-                    <span class="s2">&quot;scratch (see the attach_energy() and calculate_electronic_structure() &quot;</span>
-                    <span class="s2">&quot;methods)&quot;</span>
+                    <span class="sa">f</span><span class="s2">"for requesting data from '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">', energy data for all "</span>
+                    <span class="s2">"three redox states (actual molecule, one-electron-reduced, "</span>
+                    <span class="s2">"one-electron-oxidized form) is required but is not available for the "</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">state_id</span><span class="si">}</span><span class="s2">' state. Attach precomputed energy data or calculate it from "</span>
+                    <span class="s2">"scratch (see the attach_energy() and calculate_electronic_structure() "</span>
+                    <span class="s2">"methods)"</span>
                 <span class="p">)</span>
                 <span class="k">break</span>
 
@@ -346,16 +346,16 @@
 <div class="viewcode-block" id="CdftLocalRedoxMixin._calculate_global_descriptors_redox">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.cdft_redox_mixin.CdftLocalRedoxMixin._calculate_global_descriptors_redox">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_global_descriptors_redox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the global C-DFT descriptors and store them in the global feature cache.</span>
+<span class="w">        </span><span class="sd">"""Calculate the global C-DFT descriptors and store them in the global feature cache.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        Optional[str]</span>
 <span class="sd">            An error message if the calculation of the global descriptors failed, otherwise</span>
 <span class="sd">            ``None``.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the global descriptors have already been calculated</span>
-        <span class="k">if</span> <span class="s2">&quot;global-ionization_potential&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="s2">"global-ionization_potential"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">]:</span>
             <span class="k">return</span> <span class="kc">None</span>
 
         <span class="c1"># Calculate all data</span>
@@ -380,21 +380,21 @@
             <span class="k">return</span> <span class="n">error_message</span>
 
         <span class="c1"># Write the data to the global feature cache</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-ionization_potential&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-ionization_potential"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">ionization_potential</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-electron_affinity&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-electron_affinity"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">electron_affinity</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-chem_potential_redox&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-chem_potential_redox"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">chem_potential</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-hardness_redox&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">hardness</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-softness_redox&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">softness</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-electrophilicity_redox&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-hardness_redox"</span><span class="p">]</span> <span class="o">=</span> <span class="n">hardness</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-softness_redox"</span><span class="p">]</span> <span class="o">=</span> <span class="n">softness</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-electrophilicity_redox"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">electrophilicity</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-nucleophilicity_redox&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-nucleophilicity_redox"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">nucleophilicity</span>
         <span class="p">)</span>
 
@@ -419,7 +419,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -436,7 +436,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

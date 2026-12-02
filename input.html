@@ -301,7 +301,7 @@ molecule) in a single file/object, and BONAFIDE will process the entire ensemble
 <h2>Reading a SMILES string<a class="headerlink" href="#reading-a-smiles-string" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">bonafide</span><span class="w"> </span><span class="kn">import</span> <span class="n">AtomBondFeaturizer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">AtomBondFeaturizer</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">&quot;O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl&quot;</span><span class="p">,</span> <span class="s2">&quot;diclofenac&quot;</span><span class="p">,</span> <span class="n">output_directory</span><span class="o">=</span><span class="s2">&quot;results/diclo_output&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">"O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl"</span><span class="p">,</span> <span class="s2">"diclofenac"</span><span class="p">,</span> <span class="n">output_directory</span><span class="o">=</span><span class="s2">"results/diclo_output"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -320,7 +320,7 @@ separated by a space, for example, <code class="docutils literal notranslate"><s
 <code class="docutils literal notranslate"><span class="pre">prune_by_energy</span></code> parameter.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">bonafide</span><span class="w"> </span><span class="kn">import</span> <span class="n">AtomBondFeaturizer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">AtomBondFeaturizer</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">&quot;diclo.xyz&quot;</span><span class="p">,</span> <span class="s2">&quot;diclofenac&quot;</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">&quot;file&quot;</span><span class="p">,</span> <span class="n">read_energy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">"diclo.xyz"</span><span class="p">,</span> <span class="s2">"diclofenac"</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">"file"</span><span class="p">,</span> <span class="n">read_energy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Alternatively, it is possible to add conformer energies with the <a class="reference internal" href="bonafide_user.html#bonafide.bonafide.AtomBondFeaturizer.attach_energy" title="bonafide.bonafide.AtomBondFeaturizer.attach_energy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">attach_energy()</span></code></a> method after reading the input file (see
@@ -338,12 +338,12 @@ formatting requirements apply as for files (see above).</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem</span><span class="w"> </span><span class="kn">import</span> <span class="n">AllChem</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">bonafide</span><span class="w"> </span><span class="kn">import</span> <span class="n">AtomBondFeaturizer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Define example mol object with 5 conformers</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="s2">&quot;O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="s2">"O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">AddHs</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">AllChem</span><span class="o">.</span><span class="n">EmbedMultipleConfs</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="n">numConfs</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Execute BONAFIDE</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">AtomBondFeaturizer</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="s2">&quot;diclofenac&quot;</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">&quot;mol_object&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="s2">"diclofenac"</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">"mol_object"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -357,7 +357,7 @@ indices). For 3D structures, it is also possible to look at the molecule and the
 ensemble, respectively, in an interactive 3D viewer by setting <code class="docutils literal notranslate"><span class="pre">in_3D=True</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">bonafide</span><span class="w"> </span><span class="kn">import</span> <span class="n">AtomBondFeaturizer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">AtomBondFeaturizer</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">&quot;O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl&quot;</span><span class="p">,</span> <span class="s2">&quot;diclofenac&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">"O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl"</span><span class="p">,</span> <span class="s2">"diclofenac"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">show_molecule</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -370,7 +370,7 @@ ensemble, respectively, in an interactive 3D viewer by setting <code class="docu
 <strong>all relevant information about the molecule</strong> (and its potential conformers).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">bonafide</span><span class="w"> </span><span class="kn">import</span> <span class="n">AtomBondFeaturizer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">AtomBondFeaturizer</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">&quot;O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl&quot;</span><span class="p">,</span> <span class="s2">&quot;diclofenac&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">"O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl"</span><span class="p">,</span> <span class="s2">"diclofenac"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">mol_vault</span>
 <span class="gp">...</span>
 </pre></div>
@@ -413,7 +413,7 @@ ensemble, respectively, in an interactive 3D viewer by setting <code class="docu
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -452,7 +452,7 @@ ensemble, respectively, in an interactive 3D viewer by setting <code class="docu
   </div>
 </div><script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

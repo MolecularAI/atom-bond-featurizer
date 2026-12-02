@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.multiwfn_surface</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Molecular surface features from ``Multiwfn``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Molecular surface features from ``Multiwfn``."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -288,24 +288,24 @@
 <div class="viewcode-block" id="_Multiwfn3DAtomSurface">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface._Multiwfn3DAtomSurface">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Multiwfn3DAtomSurface</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D atom surface Multiwfn features.</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D atom surface Multiwfn features.</span>
 
 <span class="sd">    For details, please refer to the Multiwfn manual (http://sobereva.com/multiwfn/, last accessed</span>
 <span class="sd">    on 12.09.2025).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">grid_point_spacing</span><span class="p">:</span> <span class="nb">float</span>
     <span class="n">surface_definition</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">surface_iso_value</span><span class="p">:</span> <span class="nb">float</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Multiwfn3DAtomSurface._run_multiwfn">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface._Multiwfn3DAtomSurface._run_multiwfn">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_multiwfn</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mapping_function_idx</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">id_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run Multiwfn.</span>
+<span class="w">        </span><span class="sd">"""Run Multiwfn.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -319,7 +319,7 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Select surface analysis</span>
         <span class="n">multiwfn_commands</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
         <span class="n">multiwfn_commands</span> <span class="o">=</span> <span class="p">[</span><span class="mi">12</span><span class="p">]</span>
@@ -337,27 +337,27 @@
         <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="n">mapping_function_idx</span><span class="p">])</span>
 
         <span class="c1"># Exit program</span>
-        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;q&quot;</span><span class="p">])</span>
+        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">])</span>
 
         <span class="c1"># Set up environment variables</span>
         <span class="n">environment_variables</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">&quot;multiwfn&quot;</span><span class="p">]</span>
+            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">"multiwfn"</span><span class="p">]</span>
         <span class="p">}</span>
 
         <span class="c1"># Run Multiwfn</span>
         <span class="n">multiwfn_driver</span><span class="p">(</span>
             <span class="n">cmds</span><span class="o">=</span><span class="n">multiwfn_commands</span><span class="p">,</span>
             <span class="n">input_file_path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n</span><span class="p">),</span>
-            <span class="n">output_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">output_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">environment_variables</span><span class="o">=</span><span class="n">environment_variables</span><span class="p">,</span>
-            <span class="n">namespace</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+            <span class="n">namespace</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
         <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_Multiwfn3DAtomSurface._read_output_file">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface._Multiwfn3DAtomSurface._read_output_file">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">id_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">feature_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is used to read the data for the average local ionization energy features.</span>
 
@@ -372,18 +372,18 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Extract data</span>
@@ -391,12 +391,12 @@
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
             <span class="k">if</span> <span class="nb">all</span><span class="p">(</span>
                 <span class="p">[</span>
-                    <span class="s2">&quot;Atom#&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;Area(Ang^2)&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;Min value&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;Max value&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;Average&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;Variance&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Atom#"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Area(Ang^2)"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Min value"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Max value"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Average"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Variance"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
                 <span class="p">]</span>
             <span class="p">):</span>
                 <span class="n">start_idx</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
@@ -404,15 +404,15 @@
         <span class="c1"># Check if start_idx was found</span>
         <span class="k">if</span> <span class="n">start_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">&#39; does &quot;</span>
-                <span class="s2">&quot;not contain the requested data; probably the calculation failed. Check the &quot;</span>
-                <span class="s2">&quot;output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through 'Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">' does "</span>
+                <span class="s2">"not contain the requested data; probably the calculation failed. Check the "</span>
+                <span class="s2">"output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Save values to results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
 
             <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
@@ -421,16 +421,16 @@
             <span class="n">avg_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_min&quot;</span><span class="p">:</span> <span class="n">min_val</span><span class="p">,</span>
-                <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_max&quot;</span><span class="p">:</span> <span class="n">max_val</span><span class="p">,</span>
-                <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_mean&quot;</span><span class="p">:</span> <span class="n">avg_val</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_min"</span><span class="p">:</span> <span class="n">min_val</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_max"</span><span class="p">:</span> <span class="n">max_val</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_mean"</span><span class="p">:</span> <span class="n">avg_val</span><span class="p">,</span>
             <span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="_Multiwfn3DAtomSurface._read_output_file2">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface._Multiwfn3DAtomSurface._read_output_file2">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file2</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">id_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">feature_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is used to read the data for all surface features except for the average local</span>
 <span class="sd">        ionization energy and the electrostatic potential features.</span>
@@ -446,18 +446,18 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Extract data</span>
@@ -467,10 +467,10 @@
             <span class="c1"># Start index 1</span>
             <span class="k">if</span> <span class="nb">all</span><span class="p">(</span>
                 <span class="p">[</span>
-                    <span class="s2">&quot;Atom#&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;All/Positive/Negative area (Ang^2)&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;Minimal value&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;Maximal value&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Atom#"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"All/Positive/Negative area (Ang^2)"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Minimal value"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Maximal value"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
                 <span class="p">]</span>
             <span class="p">):</span>
                 <span class="n">start_idx_1</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
@@ -478,9 +478,9 @@
             <span class="c1"># Start index 2</span>
             <span class="k">if</span> <span class="nb">all</span><span class="p">(</span>
                 <span class="p">[</span>
-                    <span class="s2">&quot;Atom#&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;All/Positive/Negative average&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;All/Positive/Negative variance&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Atom#"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"All/Positive/Negative average"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"All/Positive/Negative variance"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
                 <span class="p">]</span>
             <span class="p">):</span>
                 <span class="n">start_idx_2</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
@@ -488,15 +488,15 @@
         <span class="c1"># Check if start indices were found</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">([</span><span class="n">start_idx_1</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span> <span class="n">start_idx_2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">]):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">&#39; does &quot;</span>
-                <span class="s2">&quot;not contain the requested data; probably the calculation failed. Check the &quot;</span>
-                <span class="s2">&quot;output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through 'Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">' does "</span>
+                <span class="s2">"not contain the requested data; probably the calculation failed. Check the "</span>
+                <span class="s2">"output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Save min and max values to results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx_1</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
 
             <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
@@ -504,19 +504,19 @@
             <span class="n">max_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_min&quot;</span><span class="p">:</span> <span class="n">min_val</span><span class="p">,</span>
-                <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_max&quot;</span><span class="p">:</span> <span class="n">max_val</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_min"</span><span class="p">:</span> <span class="n">min_val</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_max"</span><span class="p">:</span> <span class="n">max_val</span><span class="p">,</span>
             <span class="p">}</span>
 
         <span class="c1"># Save average values to results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx_2</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
 
             <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
             <span class="n">avg_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_mean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_mean"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="n">avg_val</span>
             <span class="p">)</span></div>
 
@@ -524,7 +524,7 @@
 <div class="viewcode-block" id="_Multiwfn3DAtomSurface._read_output_file3">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface._Multiwfn3DAtomSurface._read_output_file3">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file3</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">id_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">feature_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is used to read the data for the electrostatic potential features.</span>
 
@@ -539,18 +539,18 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Extract data</span>
@@ -561,10 +561,10 @@
             <span class="c1"># Start index 1</span>
             <span class="k">if</span> <span class="nb">all</span><span class="p">(</span>
                 <span class="p">[</span>
-                    <span class="s2">&quot;Atom#&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;All/Positive/Negative area (Ang^2)&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;Minimal value&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;Maximal value&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Atom#"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"All/Positive/Negative area (Ang^2)"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Minimal value"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Maximal value"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
                 <span class="p">]</span>
             <span class="p">):</span>
                 <span class="n">start_idx_1</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
@@ -572,15 +572,15 @@
             <span class="c1"># Start index 2</span>
             <span class="k">if</span> <span class="nb">all</span><span class="p">(</span>
                 <span class="p">[</span>
-                    <span class="s2">&quot;Atom#&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;All/Positive/Negative average&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;All/Positive/Negative variance&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Atom#"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"All/Positive/Negative average"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"All/Positive/Negative variance"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
                 <span class="p">]</span>
             <span class="p">):</span>
                 <span class="n">start_idx_2</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
             <span class="c1"># Start index 3</span>
-            <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="s2">&quot;Atom#&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">&quot;Pi&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">&quot;nu&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">&quot;nu*sigma^2&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="s2">"Atom#"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">"Pi"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">"nu"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">"nu*sigma^2"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">]):</span>
                 <span class="n">start_idx_3</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
         <span class="c1"># Check if start indices were found</span>
@@ -592,15 +592,15 @@
             <span class="p">]</span>
         <span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">&#39; does &quot;</span>
-                <span class="s2">&quot;not contain the requested data; probably the calculation failed. Check the &quot;</span>
-                <span class="s2">&quot;output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through 'Multiwfn3DAtomSurface</span><span class="si">{</span><span class="n">id_string</span><span class="si">}</span><span class="s2">' does "</span>
+                <span class="s2">"not contain the requested data; probably the calculation failed. Check the "</span>
+                <span class="s2">"output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Save min and max values to results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx_1</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
 
             <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
@@ -608,25 +608,25 @@
             <span class="n">max_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_min&quot;</span><span class="p">:</span> <span class="n">min_val</span><span class="p">,</span>
-                <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_max&quot;</span><span class="p">:</span> <span class="n">max_val</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_min"</span><span class="p">:</span> <span class="n">min_val</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_max"</span><span class="p">:</span> <span class="n">max_val</span><span class="p">,</span>
             <span class="p">}</span>
 
         <span class="c1"># Save average values to results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx_2</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
 
             <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
             <span class="n">avg_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_mean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_mean"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="n">avg_val</span>
             <span class="p">)</span>
 
         <span class="c1"># Save pi, nu, and nu*sigma^2 values to results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx_3</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
 
             <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
@@ -637,24 +637,24 @@
             <span class="c1"># Make nan to _inaccessible (only possible for nu and nu_mul)</span>
             <span class="n">nu</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">nu_</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-                <span class="n">nu</span> <span class="o">=</span> <span class="s2">&quot;_inaccessible&quot;</span>
+                <span class="n">nu</span> <span class="o">=</span> <span class="s2">"_inaccessible"</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">nu</span> <span class="o">=</span> <span class="n">nu_</span>
 
             <span class="n">nu_mul</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">nu_mul_</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-                <span class="n">nu_mul</span> <span class="o">=</span> <span class="s2">&quot;_inaccessible&quot;</span>
+                <span class="n">nu_mul</span> <span class="o">=</span> <span class="s2">"_inaccessible"</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">nu_mul</span> <span class="o">=</span> <span class="n">nu_mul_</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span>
-                <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_internal_charge_separation&quot;</span>
+                <span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_internal_charge_separation"</span>
             <span class="p">]</span> <span class="o">=</span> <span class="n">pi</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span>
-                <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_balance_of_charges&quot;</span>
+                <span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_balance_of_charges"</span>
             <span class="p">]</span> <span class="o">=</span> <span class="n">nu</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span>
-                <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_balance_of_charges_times_variance&quot;</span>
+                <span class="sa">f</span><span class="s2">"multiwfn3D-atom-surface_</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_balance_of_charges_times_variance"</span>
             <span class="p">]</span> <span class="o">=</span> <span class="n">nu_mul</span></div>
 </div>
 
@@ -663,13 +663,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMax">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMax">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMax</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_average_local_ionization_energy_max&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_average_local_ionization_energy_max",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 368 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -677,10 +677,10 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMax.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMax.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_average_local_ionization_energy_max``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;AverageLocalIonizationEnergy&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;average_local_ionization_energy&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_average_local_ionization_energy_max``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"AverageLocalIonizationEnergy"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"average_local_ionization_energy"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -690,13 +690,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMean">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMean">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMean</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_average_local_ionization_energy_mean&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_average_local_ionization_energy_mean",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 369 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -704,10 +704,10 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMean.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMean.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_average_local_ionization_energy_mean``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;AverageLocalIonizationEnergy&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;average_local_ionization_energy&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_average_local_ionization_energy_mean``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"AverageLocalIonizationEnergy"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"average_local_ionization_energy"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -717,13 +717,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMin">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMin</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_average_local_ionization_energy_min&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_average_local_ionization_energy_min",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 370 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -731,10 +731,10 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMin.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceAverageLocalIonizationEnergyMin.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_average_local_ionization_energy_min``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;AverageLocalIonizationEnergy&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;average_local_ionization_energy&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_average_local_ionization_energy_min``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"AverageLocalIonizationEnergy"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"average_local_ionization_energy"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -744,13 +744,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMax">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMax">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMax</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;surface_electron_delocalization_range_function_max&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "surface_electron_delocalization_range_function_max", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 371 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">length_scale</span><span class="p">:</span> <span class="nb">float</span>
 
@@ -760,13 +760,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMax.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMax.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_electron_delocalization_range_function_max``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectronDelocalizationRangeFunction&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electron_delocalization_range_function&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_electron_delocalization_range_function_max``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectronDelocalizationRangeFunction"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electron_delocalization_range_function"</span>
 
         <span class="c1"># Add additional option to mapping_function_idx parameter</span>
-        <span class="n">mapping_function_idx</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;5</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">length_scale</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">mapping_function_idx</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"5</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">length_scale</span><span class="si">}</span><span class="s2">"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="n">mapping_function_idx</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -776,13 +776,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMean">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMean">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMean</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;surface_electron_delocalization_range_function_mean&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "surface_electron_delocalization_range_function_mean", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 372 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">length_scale</span><span class="p">:</span> <span class="nb">float</span>
 
@@ -792,13 +792,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMean.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMean.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_electron_delocalization_range_function_mean``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectronDelocalizationRangeFunction&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electron_delocalization_range_function&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_electron_delocalization_range_function_mean``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectronDelocalizationRangeFunction"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electron_delocalization_range_function"</span>
 
         <span class="c1"># Add additional option to mapping_function_idx parameter</span>
-        <span class="n">mapping_function_idx</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;5</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">length_scale</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">mapping_function_idx</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"5</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">length_scale</span><span class="si">}</span><span class="s2">"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="n">mapping_function_idx</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -808,13 +808,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMin">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMin</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;surface_electron_delocalization_range_function_min&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "surface_electron_delocalization_range_function_min", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 373 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">length_scale</span><span class="p">:</span> <span class="nb">float</span>
 
@@ -824,13 +824,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMin.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDelocalizationRangeFunctionMin.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_electron_delocalization_range_function_min``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectronDelocalizationRangeFunction&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electron_delocalization_range_function&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_electron_delocalization_range_function_min``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectronDelocalizationRangeFunction"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electron_delocalization_range_function"</span>
 
         <span class="c1"># Add additional option to mapping_function_idx parameter</span>
-        <span class="n">mapping_function_idx</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;5</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">length_scale</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">mapping_function_idx</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"5</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">length_scale</span><span class="si">}</span><span class="s2">"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="n">mapping_function_idx</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -840,13 +840,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDensityMax">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDensityMax">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectronDensityMax</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_electron_density_max&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_electron_density_max", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 374 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -854,9 +854,9 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDensityMax.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDensityMax.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_electron_density_max`` feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectronDensity&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electron_density&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_electron_density_max`` feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectronDensity"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electron_density"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -866,13 +866,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDensityMean">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDensityMean">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectronDensityMean</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_electron_density_mean&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_electron_density_mean", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 375 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -880,9 +880,9 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDensityMean.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDensityMean.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_electron_density_mean`` feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectronDensity&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electron_density&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_electron_density_mean`` feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectronDensity"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electron_density"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -892,13 +892,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDensityMin">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDensityMin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectronDensityMin</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_electron_density_min&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_electron_density_min", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 376 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -906,9 +906,9 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectronDensityMin.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectronDensityMin.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_electron_density_min`` feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectronDensity&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electron_density&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_electron_density_min`` feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectronDensity"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electron_density"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -918,13 +918,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectrostaticPotentialBalanceOfCharges">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectrostaticPotentialBalanceOfCharges">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectrostaticPotentialBalanceOfCharges</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;surface_electrostatic_potential_balance_of_charges&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "surface_electrostatic_potential_balance_of_charges", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 377 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -932,10 +932,10 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectrostaticPotentialBalanceOfCharges.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectrostaticPotentialBalanceOfCharges.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_electrostatic_potential_balance_of_charges``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectrostaticPotential&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electrostatic_potential&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_electrostatic_potential_balance_of_charges``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectrostaticPotential"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electrostatic_potential"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -947,14 +947,14 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectrostaticPotentialBalanceOfChargesTimesVariance</span><span class="p">(</span>
     <span class="n">_Multiwfn3DAtomSurface</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;surface_electrostatic_potential_balance_of_charges_times_variance&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "surface_electrostatic_potential_balance_of_charges_times_variance", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 378 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -962,11 +962,11 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectrostaticPotentialBalanceOfChargesTimesVariance.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectrostaticPotentialBalanceOfChargesTimesVariance.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the</span>
+<span class="w">        </span><span class="sd">"""Calculate the</span>
 <span class="sd">        ``multiwfn3D-atom-surface_electrostatic_potential_balance_of_charges_times_variance``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectrostaticPotential&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electrostatic_potential&quot;</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectrostaticPotential"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electrostatic_potential"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -976,13 +976,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectrostaticPotentialInternalChargeSeparation">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectrostaticPotentialInternalChargeSeparation">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectrostaticPotentialInternalChargeSeparation</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;surface_electrostatic_potential_internal_charge_separation&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "surface_electrostatic_potential_internal_charge_separation", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 379 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -990,11 +990,11 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectrostaticPotentialInternalChargeSeparation.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectrostaticPotentialInternalChargeSeparation.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the</span>
+<span class="w">        </span><span class="sd">"""Calculate the</span>
 <span class="sd">        ``multiwfn3D-atom-surface_electrostatic_potential_internal_charge_separation``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectrostaticPotential&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electrostatic_potential&quot;</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectrostaticPotential"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electrostatic_potential"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1004,13 +1004,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectrostaticPotentialMax">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectrostaticPotentialMax">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectrostaticPotentialMax</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_electrostatic_potential_max&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_electrostatic_potential_max", calculated</span>
 <span class="sd">    with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 380 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1018,9 +1018,9 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectrostaticPotentialMax.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectrostaticPotentialMax.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_electrostatic_potential_max`` feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectrostaticPotential&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electrostatic_potential&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_electrostatic_potential_max`` feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectrostaticPotential"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electrostatic_potential"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1030,13 +1030,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectrostaticPotentialMean">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectrostaticPotentialMean">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectrostaticPotentialMean</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_electrostatic_potential_mean&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_electrostatic_potential_mean",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 381 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1044,9 +1044,9 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectrostaticPotentialMean.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectrostaticPotentialMean.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_electrostatic_potential_mean`` feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectrostaticPotential&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electrostatic_potential&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_electrostatic_potential_mean`` feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectrostaticPotential"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electrostatic_potential"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1056,13 +1056,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectrostaticPotentialMin">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectrostaticPotentialMin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceElectrostaticPotentialMin</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_electrostatic_potential_min&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_electrostatic_potential_min", calculated</span>
 <span class="sd">    with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 382 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1070,9 +1070,9 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceElectrostaticPotentialMin.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceElectrostaticPotentialMin.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_electrostatic_potential_min`` feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;ElectrostaticPotential&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;electrostatic_potential&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_electrostatic_potential_min`` feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"ElectrostaticPotential"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"electrostatic_potential"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file3</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1082,13 +1082,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAffinityMax">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAffinityMax">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceLocalElectronAffinityMax</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_local_electron_affinity_max&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_local_electron_affinity_max", calculated</span>
 <span class="sd">    with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 383 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1096,9 +1096,9 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAffinityMax.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAffinityMax.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_local_electron_affinity_max`` feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;LocalElectronAffinity&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;local_electron_affinity&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_local_electron_affinity_max`` feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"LocalElectronAffinity"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"local_electron_affinity"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1108,13 +1108,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAffinityMean">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAffinityMean">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceLocalElectronAffinityMean</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_local_electron_affinity_mean&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_local_electron_affinity_mean",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 384 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1122,9 +1122,9 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAffinityMean.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAffinityMean.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_local_electron_affinity_mean`` feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;LocalElectronAffinity&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;local_electron_affinity&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_local_electron_affinity_mean`` feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"LocalElectronAffinity"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"local_electron_affinity"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1134,13 +1134,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAffinityMin">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAffinityMin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceLocalElectronAffinityMin</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_local_electron_affinity_min&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_local_electron_affinity_min", calculated</span>
 <span class="sd">    with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 385 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1148,9 +1148,9 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAffinityMin.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAffinityMin.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_local_electron_affinity_min`` feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;LocalElectronAffinity&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;local_electron_affinity&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_local_electron_affinity_min`` feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"LocalElectronAffinity"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"local_electron_affinity"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1160,13 +1160,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMax">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMax">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMax</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_local_electron_attachment_energy_max&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_local_electron_attachment_energy_max",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 386 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1174,10 +1174,10 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMax.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMax.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_local_electron_attachment_energy_max``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;LocalElectronAttachmentEnergy&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;local_electron_attachment_energy&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_local_electron_attachment_energy_max``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"LocalElectronAttachmentEnergy"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"local_electron_attachment_energy"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=-</span><span class="mi">4</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1187,13 +1187,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMean">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMean">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMean</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_local_electron_attachment_energy_mean&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_local_electron_attachment_energy_mean",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 387 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1201,10 +1201,10 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMean.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMean.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_local_electron_attachment_energy_mean``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;LocalElectronAttachmentEnergy&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;local_electron_attachment_energy&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_local_electron_attachment_energy_mean``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"LocalElectronAttachmentEnergy"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"local_electron_attachment_energy"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=-</span><span class="mi">4</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1214,13 +1214,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMin">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMin</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_local_electron_attachment_energy_min&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_local_electron_attachment_energy_min",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 388 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1228,10 +1228,10 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMin.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceLocalElectronAttachmentEnergyMin.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_local_electron_attachment_energy_min``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;LocalElectronAttachmentEnergy&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;local_electron_attachment_energy&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_local_electron_attachment_energy_min``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"LocalElectronAttachmentEnergy"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"local_electron_attachment_energy"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=-</span><span class="mi">4</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1241,13 +1241,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMax">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMax">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMax</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_orbital_overlap_length_function_max&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_orbital_overlap_length_function_max",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 389 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">orbital_overlap_edr_option</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
 
@@ -1257,15 +1257,15 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMax.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMax.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_orbital_overlap_length_function_max``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;OrbitalOverlapLengthFunction&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;orbital_overlap_length_function&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_orbital_overlap_length_function_max``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"OrbitalOverlapLengthFunction"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"orbital_overlap_length_function"</span>
 
         <span class="c1"># Add additional option to mapping_function_idx parameter</span>
         <span class="n">mapping_function_idx</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;6</span><span class="se">\n</span><span class="s2">1</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"6</span><span class="se">\n</span><span class="s2">1</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
         <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="n">mapping_function_idx</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
@@ -1277,13 +1277,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMean">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMean">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMean</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_orbital_overlap_length_function_mean&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_orbital_overlap_length_function_mean",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 390 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">orbital_overlap_edr_option</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
 
@@ -1293,15 +1293,15 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMean.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMean.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_orbital_overlap_length_function_mean``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;OrbitalOverlapLengthFunction&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;orbital_overlap_length_function&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_orbital_overlap_length_function_mean``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"OrbitalOverlapLengthFunction"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"orbital_overlap_length_function"</span>
 
         <span class="c1"># Add additional option to mapping_function_idx parameter</span>
         <span class="n">mapping_function_idx</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;6</span><span class="se">\n</span><span class="s2">1</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"6</span><span class="se">\n</span><span class="s2">1</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
         <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="n">mapping_function_idx</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
@@ -1313,13 +1313,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMin">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMin</span><span class="p">(</span><span class="n">_Multiwfn3DAtomSurface</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;surface_orbital_overlap_length_function_min&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "surface_orbital_overlap_length_function_min",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 391 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">orbital_overlap_edr_option</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
 
@@ -1329,15 +1329,15 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMin.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceOrbitalOverlapLengthFunctionMin.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-surface_orbital_overlap_length_function_min``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;OrbitalOverlapLengthFunction&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;orbital_overlap_length_function&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-surface_orbital_overlap_length_function_min``</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"OrbitalOverlapLengthFunction"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"orbital_overlap_length_function"</span>
 
         <span class="c1"># Add additional option to mapping_function_idx parameter</span>
         <span class="n">mapping_function_idx</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;6</span><span class="se">\n</span><span class="s2">1</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"6</span><span class="se">\n</span><span class="s2">1</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">orbital_overlap_edr_option</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
         <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="n">mapping_function_idx</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
@@ -1351,14 +1351,14 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceSignSecondLargestEigenvalueElectronDensityHessianMax</span><span class="p">(</span>
     <span class="n">_Multiwfn3DAtomSurface</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;surface_sign_second_largest_eigenvalue_electron_density_hessian_max&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "surface_sign_second_largest_eigenvalue_electron_density_hessian_max", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 392 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1366,11 +1366,11 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceSignSecondLargestEigenvalueElectronDensityHessianMax.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceSignSecondLargestEigenvalueElectronDensityHessianMax.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the</span>
+<span class="w">        </span><span class="sd">"""Calculate the</span>
 <span class="sd">        ``multiwfn3D-atom-surface_sign_second_largest_eigenvalue_electron_density_hessian_max``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;SignSecondLargestEigenvalueElectronDensityHessian&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;sign_second_largest_eigenvalue_electron_density_hessian&quot;</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"SignSecondLargestEigenvalueElectronDensityHessian"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"sign_second_largest_eigenvalue_electron_density_hessian"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1382,14 +1382,14 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceSignSecondLargestEigenvalueElectronDensityHessianMean</span><span class="p">(</span>
     <span class="n">_Multiwfn3DAtomSurface</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;surface_sign_second_largest_eigenvalue_electron_density_hessian_mean&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "surface_sign_second_largest_eigenvalue_electron_density_hessian_mean", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 393 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1397,11 +1397,11 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceSignSecondLargestEigenvalueElectronDensityHessianMean.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceSignSecondLargestEigenvalueElectronDensityHessianMean.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the</span>
+<span class="w">        </span><span class="sd">"""Calculate the</span>
 <span class="sd">        ``multiwfn3D-atom-surface_sign_second_largest_eigenvalue_electron_density_hessian_mean``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;SignSecondLargestEigenvalueElectronDensityHessian&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;sign_second_largest_eigenvalue_electron_density_hessian&quot;</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"SignSecondLargestEigenvalueElectronDensityHessian"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"sign_second_largest_eigenvalue_electron_density_hessian"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1413,14 +1413,14 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomSurfaceSignSecondLargestEigenvalueElectronDensityHessianMin</span><span class="p">(</span>
     <span class="n">_Multiwfn3DAtomSurface</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;surface_sign_second_largest_eigenvalue_electron_density_hessian_min&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "surface_sign_second_largest_eigenvalue_electron_density_hessian_min", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 394 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.surface&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.surface" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1428,11 +1428,11 @@
 <div class="viewcode-block" id="Multiwfn3DAtomSurfaceSignSecondLargestEigenvalueElectronDensityHessianMin.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_surface.Multiwfn3DAtomSurfaceSignSecondLargestEigenvalueElectronDensityHessianMin.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the</span>
+<span class="w">        </span><span class="sd">"""Calculate the</span>
 <span class="sd">        ``multiwfn3D-atom-surface_sign_second_largest_eigenvalue_electron_density_hessian_min``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">&quot;SignSecondLargestEigenvalueElectronDensityHessian&quot;</span>
-        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">&quot;sign_second_largest_eigenvalue_electron_density_hessian&quot;</span>
+<span class="sd">        feature."""</span>
+        <span class="n">id_string</span> <span class="o">=</span> <span class="s2">"SignSecondLargestEigenvalueElectronDensityHessian"</span>
+        <span class="n">feature_name</span> <span class="o">=</span> <span class="s2">"sign_second_largest_eigenvalue_electron_density_hessian"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">mapping_function_idx</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">(</span><span class="n">id_string</span><span class="o">=</span><span class="n">id_string</span><span class="p">,</span> <span class="n">feature_name</span><span class="o">=</span><span class="n">feature_name</span><span class="p">)</span></div>
 </div>
@@ -1455,7 +1455,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -1472,7 +1472,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

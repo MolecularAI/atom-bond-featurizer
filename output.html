@@ -292,13 +292,13 @@ from a SMILES string and how to return the output.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">bonafide</span><span class="w"> </span><span class="kn">import</span> <span class="n">AtomBondFeaturizer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">AtomBondFeaturizer</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Get the list of the desired features indices</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fdf</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">list_atom_features</span><span class="p">(</span><span class="n">origin</span><span class="o">=</span><span class="s2">&quot;RDKit&quot;</span><span class="p">,</span> <span class="n">dimensionality</span><span class="o">=</span><span class="s2">&quot;2D&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fdf</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">list_atom_features</span><span class="p">(</span><span class="n">origin</span><span class="o">=</span><span class="s2">"RDKit"</span><span class="p">,</span> <span class="n">dimensionality</span><span class="o">=</span><span class="s2">"2D"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fidx_list</span> <span class="o">=</span> <span class="n">fdf</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fidx_list</span><span class="p">))</span>
 <span class="go">45</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Read in the molecule and calculate the features</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">&quot;O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl&quot;</span><span class="p">,</span> <span class="s2">&quot;diclofenac&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">featurize_atoms</span><span class="p">(</span><span class="n">atom_indices</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">,</span> <span class="n">feature_indices</span><span class="o">=</span><span class="n">fidx_list</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">"O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl"</span><span class="p">,</span> <span class="s2">"diclofenac"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">featurize_atoms</span><span class="p">(</span><span class="n">atom_indices</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">feature_indices</span><span class="o">=</span><span class="n">fidx_list</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Get the output as a pandas DataFrame</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">return_atom_features</span><span class="p">()</span>
 <span class="gp">...</span>
@@ -352,7 +352,7 @@ be _inaccessible.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -369,7 +369,7 @@ be _inaccessible.</p>
   </div>
 </div><script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

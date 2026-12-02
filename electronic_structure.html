@@ -301,11 +301,11 @@ passing the respective string identifier to the <code class="docutils literal no
 be used accordingly to calculate respective features.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">bonafide</span><span class="w"> </span><span class="kn">import</span> <span class="n">AtomBondFeaturizer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">AtomBondFeaturizer</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">&quot;diclo.xyz&quot;</span><span class="p">,</span> <span class="s2">&quot;diclofenac&quot;</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">&quot;file&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">"diclo.xyz"</span><span class="p">,</span> <span class="s2">"diclofenac"</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">"file"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Attach energies for the actual molecule</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">attach_energy</span><span class="p">([(</span><span class="o">-</span><span class="mf">55.759066148201</span><span class="p">,</span> <span class="s2">&quot;eh&quot;</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">55.759066573014</span><span class="p">,</span> <span class="s2">&quot;eh&quot;</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">55.754661166000</span><span class="p">,</span> <span class="s2">&quot;eh&quot;</span><span class="p">)],</span> <span class="n">state</span><span class="o">=</span><span class="s2">&quot;n&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">attach_energy</span><span class="p">([(</span><span class="o">-</span><span class="mf">55.759066148201</span><span class="p">,</span> <span class="s2">"eh"</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">55.759066573014</span><span class="p">,</span> <span class="s2">"eh"</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">55.754661166000</span><span class="p">,</span> <span class="s2">"eh"</span><span class="p">)],</span> <span class="n">state</span><span class="o">=</span><span class="s2">"n"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Attach energies for the one-electron reduced molecule</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">attach_energy</span><span class="p">([(</span><span class="o">-</span><span class="mf">55.933808034517</span><span class="p">,</span> <span class="s2">&quot;eh&quot;</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">55.933808212075</span><span class="p">,</span> <span class="s2">&quot;eh&quot;</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">55.927604286309</span><span class="p">,</span> <span class="s2">&quot;eh&quot;</span><span class="p">)],</span> <span class="n">state</span><span class="o">=</span><span class="s2">&quot;n+1&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">attach_energy</span><span class="p">([(</span><span class="o">-</span><span class="mf">55.933808034517</span><span class="p">,</span> <span class="s2">"eh"</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">55.933808212075</span><span class="p">,</span> <span class="s2">"eh"</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">55.927604286309</span><span class="p">,</span> <span class="s2">"eh"</span><span class="p">)],</span> <span class="n">state</span><span class="o">=</span><span class="s2">"n+1"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -326,8 +326,8 @@ specifying the path to the file as a string (in case of a single conformer) or b
 file paths (in case of an ensemble of conformers).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">bonafide</span><span class="w"> </span><span class="kn">import</span> <span class="n">AtomBondFeaturizer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">AtomBondFeaturizer</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">&quot;diclo.xyz&quot;</span><span class="p">,</span> <span class="s2">&quot;diclofenac&quot;</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">&quot;file&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">attach_electronic_structure</span><span class="p">([</span><span class="s2">&quot;diclo_00.molden&quot;</span><span class="p">,</span> <span class="s2">&quot;diclo_01.molden&quot;</span><span class="p">,</span> <span class="s2">&quot;diclo_02.molden&quot;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">"diclo.xyz"</span><span class="p">,</span> <span class="s2">"diclofenac"</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">"file"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">attach_electronic_structure</span><span class="p">([</span><span class="s2">"diclo_00.molden"</span><span class="p">,</span> <span class="s2">"diclo_01.molden"</span><span class="p">,</span> <span class="s2">"diclo_02.molden"</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>For some descriptors from conceptual DFT, it is required to not only have data for the actual
@@ -359,10 +359,10 @@ charge</strong> and <strong>multiplicity</strong> of the molecule with the <a cl
 </div></blockquote>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">bonafide</span><span class="w"> </span><span class="kn">import</span> <span class="n">AtomBondFeaturizer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">AtomBondFeaturizer</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">&quot;diclo.xyz&quot;</span><span class="p">,</span> <span class="s2">&quot;diclofenac&quot;</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">&quot;file&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">"diclo.xyz"</span><span class="p">,</span> <span class="s2">"diclofenac"</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">"file"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">set_charge</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">set_multiplicity</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">calculate_electronic_structure</span><span class="p">(</span><span class="s2">&quot;xtb&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">calculate_electronic_structure</span><span class="p">(</span><span class="s2">"xtb"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>By default, the parameter <code class="docutils literal notranslate"><span class="pre">redox</span></code> of the <a class="reference internal" href="bonafide_user.html#bonafide.bonafide.AtomBondFeaturizer.calculate_electronic_structure" title="bonafide.bonafide.AtomBondFeaturizer.calculate_electronic_structure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">calculate_electronic_structure()</span></code></a> method is set to “n”, which
@@ -378,6 +378,16 @@ three states is calculated.</p>
 <p>After the single-point energy calculation(s) are completed, the energy and electronic structure data
 are <strong>automatically attached to the conformer ensemble</strong> and can be used for the calculation of
 descriptors.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">stop_on_error</span></code> parameter controls what happens if the <strong>calculation fails</strong> for a conformer.
+By default (<code class="docutils literal notranslate"><span class="pre">stop_on_error=False</span></code>), the error is only logged, the calculation continues with the
+next conformer, and the conformers for which the calculation failed are set to be invalid and
+ignored during featurization. If <code class="docutils literal notranslate"><span class="pre">stop_on_error=True</span></code>, the calculation is stopped at the failed
+conformer. The data of the successfully calculated conformers is still attached, while the failed
+conformer and all following conformers get no energy and electronic structure data and are
+therefore set to be invalid.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">calculate_electronic_structure</span><span class="p">(</span><span class="s2">"xtb"</span><span class="p">,</span> <span class="n">redox</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">stop_on_error</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
 <p>As for the <a class="reference internal" href="bonafide_user.html#bonafide.bonafide.AtomBondFeaturizer.read_input" title="bonafide.bonafide.AtomBondFeaturizer.read_input"><code class="xref py py-meth docutils literal notranslate"><span class="pre">read_input()</span></code></a> and
 <a class="reference internal" href="bonafide_user.html#bonafide.bonafide.AtomBondFeaturizer.attach_energy" title="bonafide.bonafide.AtomBondFeaturizer.attach_energy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">attach_energy()</span></code></a> methods (see above), it
 is possible to <strong>prune the conformer ensemble</strong> based on relative energies by setting the
@@ -430,7 +440,7 @@ cheminformatics package (see the <a class="reference external" href="https://dig
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -471,7 +481,7 @@ cheminformatics package (see the <a class="reference external" href="https://dig
   </div>
 </div><script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

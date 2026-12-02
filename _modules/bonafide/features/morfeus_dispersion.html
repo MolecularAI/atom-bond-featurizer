@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.morfeus_dispersion</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Dispersion features from ``MORFEUS``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Dispersion features from ``MORFEUS``."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -293,12 +293,12 @@
 <div class="viewcode-block" id="_Morfeus3DAtomDispersion">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_dispersion._Morfeus3DAtomDispersion">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Morfeus3DAtomDispersion</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D atom MORFEUS dispersion features.</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D atom MORFEUS dispersion features.</span>
 
 <span class="sd">    For details, please refer to the MORFEUS documentation</span>
 <span class="sd">    (https://digital-chemistry-laboratory.github.io/morfeus/index.html, last accessed on</span>
 <span class="sd">    09.09.2025).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">dispersion_</span><span class="p">:</span> <span class="n">Dispersion</span>
 
@@ -309,19 +309,19 @@
     <span class="n">radii_type</span><span class="p">:</span> <span class="nb">str</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Morfeus3DAtomDispersion._run_morfeus">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_dispersion._Morfeus3DAtomDispersion._run_morfeus">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_morfeus</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run MORFEUS and populate the dispersion attribute (``dispersion_``).</span>
+<span class="w">        </span><span class="sd">"""Run MORFEUS and populate the dispersion attribute (``dispersion_``).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        bool</span>
 <span class="sd">            Whether MORFEUS ran (successfully).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Modify the user input if necessary to comply with MORFEUS requirements</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">radii</span> <span class="o">==</span> <span class="p">[]:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">radii</span> <span class="o">=</span> <span class="kc">None</span>
@@ -336,7 +336,7 @@
             <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">excluded_atoms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">excluded_atoms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_atom_indices</span><span class="p">(</span>
                 <span class="n">atom_indices_list</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">excluded_atoms</span><span class="p">,</span>
-                <span class="n">parameter_name</span><span class="o">=</span><span class="s2">&quot;excluded_atoms&quot;</span><span class="p">,</span>
+                <span class="n">parameter_name</span><span class="o">=</span><span class="s2">"excluded_atoms"</span><span class="p">,</span>
                 <span class="n">all_indices</span><span class="o">=</span><span class="n">_atom_indices</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">excluded_atoms</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -348,7 +348,7 @@
             <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">included_atoms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">included_atoms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_atom_indices</span><span class="p">(</span>
                 <span class="n">atom_indices_list</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">included_atoms</span><span class="p">,</span>
-                <span class="n">parameter_name</span><span class="o">=</span><span class="s2">&quot;included_atoms&quot;</span><span class="p">,</span>
+                <span class="n">parameter_name</span><span class="o">=</span><span class="s2">"included_atoms"</span><span class="p">,</span>
                 <span class="n">all_indices</span><span class="o">=</span><span class="n">_atom_indices</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">included_atoms</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -367,7 +367,7 @@
         <span class="p">)</span>
 
         <span class="c1"># Save data</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl&quot;</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dispersion_</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="kc">True</span></div>
@@ -378,7 +378,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_validate_atom_indices</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">atom_indices_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">parameter_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">all_indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate user-provided atom indices.</span>
+<span class="w">        </span><span class="sd">"""Validate user-provided atom indices.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -394,11 +394,11 @@
 <span class="sd">        Optional[List[int]]</span>
 <span class="sd">            Returns the validated list of atom indices (converted to 1-indexed) or ``None`` if</span>
 <span class="sd">            validation fails.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">atom_indices_list</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">all_indices</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;</span><span class="si">{</span><span class="n">parameter_name</span><span class="si">}</span><span class="s2">&#39;: atom index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> is out of range.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Invalid input to '</span><span class="si">{</span><span class="n">parameter_name</span><span class="si">}</span><span class="s2">': atom index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> is out of range."</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="kc">None</span>
 
@@ -411,12 +411,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomPInt">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_dispersion.Morfeus3DAtomPInt">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomPInt</span><span class="p">(</span><span class="n">_Morfeus3DAtomDispersion</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;p_int&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "p_int", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 188 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.dispersion&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.dispersion" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -424,7 +424,7 @@
 <div class="viewcode-block" id="Morfeus3DAtomPInt.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_dispersion.Morfeus3DAtomPInt.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-p_int`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-p_int`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">atom_idx</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dispersion_</span><span class="o">.</span><span class="n">atom_p_int</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -438,12 +438,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomPMax">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_dispersion.Morfeus3DAtomPMax">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomPMax</span><span class="p">(</span><span class="n">_Morfeus3DAtomDispersion</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;p_max&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "p_max", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 189 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.dispersion&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.dispersion" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -451,7 +451,7 @@
 <div class="viewcode-block" id="Morfeus3DAtomPMax.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_dispersion.Morfeus3DAtomPMax.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-p_max`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-p_max`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">atom_idx</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dispersion_</span><span class="o">.</span><span class="n">atom_p_max</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -465,12 +465,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomPMin">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_dispersion.Morfeus3DAtomPMin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomPMin</span><span class="p">(</span><span class="n">_Morfeus3DAtomDispersion</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;p_min&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "p_min", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 190 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.dispersion&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.dispersion" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -478,7 +478,7 @@
 <div class="viewcode-block" id="Morfeus3DAtomPMin.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_dispersion.Morfeus3DAtomPMin.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-p_min`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-p_min`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">atom_idx</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dispersion_</span><span class="o">.</span><span class="n">atom_p_min</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -505,7 +505,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -522,7 +522,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

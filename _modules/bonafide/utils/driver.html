@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.utils.driver</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Drivers for xtb, Multiwfn, kallisto, and any other external programs.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Drivers for xtb, Multiwfn, kallisto, and any other external programs."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -294,7 +294,7 @@
     <span class="n">input_dict</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]],</span>
     <span class="n">environment_variables</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run ``xtb`` with the provided input parameters and environment variables.</span>
+<span class="w">    </span><span class="sd">"""Run ``xtb`` with the provided input parameters and environment variables.</span>
 
 <span class="sd">    The xtb command is constructed based on the input dictionary, and the environment variables</span>
 <span class="sd">    are set before running xtb. After the run, the environment is reset.</span>
@@ -304,8 +304,8 @@
 <span class="sd">    input_dict : Dict[str, Optional[Union[int, float, str]]]</span>
 <span class="sd">        A dictionary containing the input parameters for xtb. It should include:</span>
 
-<span class="sd">        * &quot;input_file_path&quot;: Path to the input file for xtb.</span>
-<span class="sd">        * &quot;output_file_path&quot;: Path to save the output of xtb.</span>
+<span class="sd">        * "input_file_path": Path to the input file for xtb.</span>
+<span class="sd">        * "output_file_path": Path to save the output of xtb.</span>
 <span class="sd">        * Other xtb options as key-value pairs.</span>
 <span class="sd">    environment_variables : Dict[str, Optional[str]]</span>
 <span class="sd">        A dictionary containing the environment variables to set before running xtb with the</span>
@@ -316,17 +316,17 @@
 <span class="sd">    Tuple[int, str]</span>
 <span class="sd">        A tuple containing the return code of the xtb command and any error message produced</span>
 <span class="sd">        during execution.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Check if xtb program is available</span>
-    <span class="n">_call</span> <span class="o">=</span> <span class="s2">&quot;xtb&quot;</span>
+    <span class="n">_call</span> <span class="o">=</span> <span class="s2">"xtb"</span>
     <span class="n">_</span> <span class="o">=</span> <span class="n">check_dependency_path</span><span class="p">(</span><span class="n">prg_name</span><span class="o">=</span><span class="n">_call</span><span class="p">)</span>
 
     <span class="c1"># Build xtb command</span>
-    <span class="n">xtb_command</span> <span class="o">=</span> <span class="p">[</span><span class="n">_call</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;input_file_path&quot;</span><span class="p">])]</span>
+    <span class="n">xtb_command</span> <span class="o">=</span> <span class="p">[</span><span class="n">_call</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">input_dict</span><span class="p">[</span><span class="s2">"input_file_path"</span><span class="p">])]</span>
     <span class="k">for</span> <span class="n">option</span><span class="p">,</span> <span class="n">argument</span> <span class="ow">in</span> <span class="n">input_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">option</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;input_file_path&quot;</span><span class="p">,</span> <span class="s2">&quot;output_file_path&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">option</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"input_file_path"</span><span class="p">,</span> <span class="s2">"output_file_path"</span><span class="p">]:</span>
             <span class="k">continue</span>
-        <span class="n">xtb_command</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;--</span><span class="si">{</span><span class="n">option</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">xtb_command</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"--</span><span class="si">{</span><span class="n">option</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">argument</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">xtb_command</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">argument</span><span class="p">))</span>
 
@@ -340,7 +340,7 @@
     <span class="n">stderr</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
 
     <span class="c1"># Write output file</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;output_file_path&quot;</span><span class="p">]),</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">input_dict</span><span class="p">[</span><span class="s2">"output_file_path"</span><span class="p">]),</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
 
     <span class="c1"># Reset environment</span>
@@ -353,8 +353,8 @@
 <div class="viewcode-block" id="_modify_settings_ini">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.driver._modify_settings_ini">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">_modify_settings_ini</span><span class="p">(</span><span class="n">nprocs</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">modify_ispecial</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Modify the Multiwfn-specific settings file (settings.ini) to set the number of threads.</span>
-<span class="sd">    Additionally, the &quot;ispecial&quot; setting can be set to 1 if requested by the feature factory.</span>
+<span class="w">    </span><span class="sd">"""Modify the Multiwfn-specific settings file (settings.ini) to set the number of threads.</span>
+<span class="sd">    Additionally, the "ispecial" setting can be set to 1 if requested by the feature factory.</span>
 
 <span class="sd">    If the file does not exist, this function remains without any effect.</span>
 
@@ -363,32 +363,32 @@
 <span class="sd">    nprocs : int</span>
 <span class="sd">        The number of processors to set in the settings file.</span>
 <span class="sd">    modify_ispecial : bool</span>
-<span class="sd">        Whether to modify the &#39;ispecial&#39; setting to 1.</span>
+<span class="sd">        Whether to modify the 'ispecial' setting to 1.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    None</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(),</span> <span class="s2">&quot;settings.ini&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(),</span> <span class="s2">"settings.ini"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_path</span><span class="p">):</span>
         <span class="k">return</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
-    <span class="n">_start_threads</span> <span class="o">=</span> <span class="s2">&quot;  nthreads=&quot;</span>
-    <span class="n">_start_ispecial</span> <span class="o">=</span> <span class="s2">&quot;  ispecial=&quot;</span>
+    <span class="n">_start_threads</span> <span class="o">=</span> <span class="s2">"  nthreads="</span>
+    <span class="n">_start_ispecial</span> <span class="o">=</span> <span class="s2">"  ispecial="</span>
     <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">_start_threads</span><span class="p">):</span>
             <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-            <span class="n">lines</span><span class="p">[</span><span class="n">line_idx</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_start_threads</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">nprocs</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="n">lines</span><span class="p">[</span><span class="n">line_idx</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_start_threads</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">nprocs</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
 
         <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">_start_ispecial</span><span class="p">)</span> <span class="ow">and</span> <span class="n">modify_ispecial</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-            <span class="n">lines</span><span class="p">[</span><span class="n">line_idx</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_start_ispecial</span><span class="si">}</span><span class="s2"> 1 </span><span class="si">{</span><span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="n">lines</span><span class="p">[</span><span class="n">line_idx</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_start_ispecial</span><span class="si">}</span><span class="s2"> 1 </span><span class="si">{</span><span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">))</span></div>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">))</span></div>
 
 
 
@@ -402,7 +402,11 @@
     <span class="n">namespace</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">modify_ispecial</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run ``Multiwfn`` with the provided commands and environment variables.</span>
+<span class="w">    </span><span class="sd">"""Run ``Multiwfn`` with the provided commands and environment variables.</span>
+
+<span class="sd">    Multiwfn cannot handle file paths longer than 200 characters. Therefore, the input file is</span>
+<span class="sd">    always passed to Multiwfn as a short relative symbolic link in the current working directory</span>
+<span class="sd">    (a copy is used if the link cannot be created). The link is removed after the calculation.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -418,17 +422,17 @@
 <span class="sd">    namespace : str</span>
 <span class="sd">        The namespace of the currently handled molecule for logging purposes.</span>
 <span class="sd">    modify_ispecial : bool, optional</span>
-<span class="sd">        Whether to modify the &#39;ispecial&#39; setting in the Multiwfn settings file to 1. Default is</span>
+<span class="sd">        Whether to modify the 'ispecial' setting in the Multiwfn settings file to 1. Default is</span>
 <span class="sd">        ``False``.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    None</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_loc</span> <span class="o">=</span> <span class="n">get_function_or_method_name</span><span class="p">()</span>
 
     <span class="c1"># Check if Multiwfn program is available</span>
-    <span class="n">_call</span> <span class="o">=</span> <span class="s2">&quot;Multiwfn_noGUI&quot;</span>
+    <span class="n">_call</span> <span class="o">=</span> <span class="s2">"Multiwfn_noGUI"</span>
     <span class="n">program_path</span> <span class="o">=</span> <span class="n">check_dependency_path</span><span class="p">(</span><span class="n">prg_name</span><span class="o">=</span><span class="n">_call</span><span class="p">)</span>
 
     <span class="c1"># Handle environment variables</span>
@@ -436,41 +440,69 @@
     <span class="n">env</span><span class="o">.</span><span class="n">set_environment</span><span class="p">()</span>
 
     <span class="c1"># Get Multiwfn settings file</span>
-    <span class="n">_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">program_path</span><span class="p">),</span> <span class="s2">&quot;settings.ini&quot;</span><span class="p">)</span>
+    <span class="n">_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">program_path</span><span class="p">),</span> <span class="s2">"settings.ini"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_path</span><span class="p">):</span>
         <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">_path</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>
 
         <span class="c1"># Modify settings file and add the requested number of processors</span>
-        <span class="n">_modify_settings_ini</span><span class="p">(</span><span class="n">nprocs</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="s2">&quot;NUM_THREADS&quot;</span><span class="p">),</span> <span class="n">modify_ispecial</span><span class="o">=</span><span class="n">modify_ispecial</span><span class="p">)</span>
+        <span class="n">_modify_settings_ini</span><span class="p">(</span><span class="n">nprocs</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="s2">"NUM_THREADS"</span><span class="p">),</span> <span class="n">modify_ispecial</span><span class="o">=</span><span class="n">modify_ispecial</span><span class="p">)</span>
 
     <span class="k">else</span><span class="p">:</span>
         <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Multiwfn settings file (settings.ini) not found at &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">_path</span><span class="si">}</span><span class="s2">&#39;. Ensure that Multiwfn is installed correctly and run with the correct &quot;</span>
-            <span class="s2">&quot;settings.&quot;</span>
+            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Multiwfn settings file (settings.ini) not found at "</span>
+            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">_path</span><span class="si">}</span><span class="s2">'. Ensure that Multiwfn is installed correctly and run with the correct "</span>
+            <span class="s2">"settings."</span>
         <span class="p">)</span>
 
+    <span class="c1"># Get link to input file</span>
+    <span class="n">input_file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">input_file_path</span><span class="p">)</span>
+    <span class="n">_input_alias</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"_bonafide_mwfn_inp</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">input_file_path</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">symlink</span><span class="p">(</span><span class="n">input_file_path</span><span class="p">,</span> <span class="n">_input_alias</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">FileExistsError</span><span class="p">:</span>
+        <span class="n">env</span><span class="o">.</span><span class="n">reset_environment</span><span class="p">()</span>
+        <span class="n">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span><span class="s2">"settings.ini"</span><span class="p">])</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Cannot create the Multiwfn input file alias '</span><span class="si">{</span><span class="n">_input_alias</span><span class="si">}</span><span class="s2">' because it already "</span>
+            <span class="sa">f</span><span class="s2">"exists in '</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span><span class="si">}</span><span class="s2">' (possibly left over from an interrupted run). Remove it "</span>
+            <span class="s2">"and try again."</span>
+        <span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">FileExistsError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Creating a symbolic link to the Multiwfn input file "</span>
+            <span class="sa">f</span><span class="s2">"failed (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">). The file is copied to the working directory instead."</span>
+        <span class="p">)</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">input_file_path</span><span class="p">,</span> <span class="n">_input_alias</span><span class="p">)</span>
+
     <span class="c1"># Build Multiwfn command and run it</span>
-    <span class="n">command_string</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">cmds</span><span class="p">))</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
-    <span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span>
-        <span class="p">[</span><span class="n">_call</span><span class="p">,</span> <span class="n">input_file_path</span><span class="p">],</span>
-        <span class="nb">input</span><span class="o">=</span><span class="n">command_string</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span>
-        <span class="n">stdout</span><span class="o">=</span><span class="n">PIPE</span><span class="p">,</span>
-        <span class="n">stderr</span><span class="o">=</span><span class="n">PIPE</span><span class="p">,</span>
-        <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="p">)</span>
+    <span class="n">command_string</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">cmds</span><span class="p">))</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">_call</span><span class="p">,</span> <span class="n">_input_alias</span><span class="p">],</span>
+            <span class="nb">input</span><span class="o">=</span><span class="n">command_string</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span>
+            <span class="n">stdout</span><span class="o">=</span><span class="n">PIPE</span><span class="p">,</span>
+            <span class="n">stderr</span><span class="o">=</span><span class="n">PIPE</span><span class="p">,</span>
+            <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">lexists</span><span class="p">(</span><span class="n">_input_alias</span><span class="p">):</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">_input_alias</span><span class="p">)</span>
 
     <span class="c1"># Write output file</span>
-    <span class="n">command_string_</span> <span class="o">=</span> <span class="n">command_string</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot; </span><span class="se">\\</span><span class="s2">n &quot;</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-        <span class="n">header</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;# Multiwfn commands: </span><span class="si">{</span><span class="n">command_string_</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+    <span class="n">command_string_</span> <span class="o">=</span> <span class="n">command_string</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">" </span><span class="se">\\</span><span class="s2">n "</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">header</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"# Multiwfn commands: </span><span class="si">{</span><span class="n">command_string_</span><span class="si">}</span><span class="se">\n</span><span class="s2"># Multiwfn input file path: </span><span class="si">{</span><span class="n">input_file_path</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
         <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">header</span> <span class="o">+</span> <span class="n">res</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
 
     <span class="c1"># Reset environment</span>
     <span class="n">env</span><span class="o">.</span><span class="n">reset_environment</span><span class="p">()</span>
 
     <span class="c1"># Clean up</span>
-    <span class="n">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;settings.ini&quot;</span><span class="p">])</span></div>
+    <span class="n">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span><span class="s2">"settings.ini"</span><span class="p">])</span></div>
 
 
 
@@ -479,7 +511,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">kallisto_driver</span><span class="p">(</span>
     <span class="n">input_section</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">input_file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">output_file_name</span><span class="p">:</span> <span class="nb">str</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run ``kallisto`` with the provided input section.</span>
+<span class="w">    </span><span class="sd">"""Run ``kallisto`` with the provided input section.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -494,15 +526,15 @@
 <span class="sd">    -------</span>
 <span class="sd">    Tuple[str, str]</span>
 <span class="sd">        A tuple containing the standard output and standard error from the kallisto call.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Check if kallisto is available</span>
-    <span class="n">_call</span> <span class="o">=</span> <span class="s2">&quot;kallisto&quot;</span>
+    <span class="n">_call</span> <span class="o">=</span> <span class="s2">"kallisto"</span>
     <span class="n">_</span> <span class="o">=</span> <span class="n">check_dependency_path</span><span class="p">(</span><span class="n">prg_name</span><span class="o">=</span><span class="n">_call</span><span class="p">)</span>
 
     <span class="c1"># Run kallisto</span>
     <span class="n">kallisto_command</span> <span class="o">=</span> <span class="p">[</span><span class="n">_call</span><span class="p">]</span>
     <span class="n">kallisto_command</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">input_section</span><span class="p">)</span>
-    <span class="n">kallisto_command</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;--out&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">,</span> <span class="n">input_file_path</span><span class="p">])</span>
+    <span class="n">kallisto_command</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">"--out"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">,</span> <span class="n">input_file_path</span><span class="p">])</span>
 
     <span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span>
         <span class="n">kallisto_command</span><span class="p">,</span>
@@ -514,14 +546,14 @@
     <span class="n">stderr</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
 
     <span class="c1"># Post-modify output file with kallisto call</span>
-    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">):</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">):</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;# kallisto program call: </span><span class="si">{</span><span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">kallisto_command</span><span class="p">)</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"# kallisto program call: </span><span class="si">{</span><span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">kallisto_command</span><span class="p">)</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">lines</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">f</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">stdout</span><span class="p">,</span> <span class="n">stderr</span></div>
@@ -538,7 +570,7 @@
     <span class="n">dependencies</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[],</span>
     <span class="o">**</span><span class="n">run_kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CompletedProcess</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run an external program with the provided input as subprocess.</span>
+<span class="w">    </span><span class="sd">"""Run an external program with the provided input as subprocess.</span>
 
 <span class="sd">    This could either be a Python script (with ``.py`` extension) which is executed in a separate</span>
 <span class="sd">    Python environment or any other external program (e.g., a compiled binary).</span>
@@ -562,62 +594,62 @@
 <span class="sd">    -------</span>
 <span class="sd">    CompletedProcess</span>
 <span class="sd">        The ``CompletedProcess`` instance from the ``subprocess.run`` call.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_loc</span> <span class="o">=</span> <span class="n">get_function_or_method_name</span><span class="p">()</span>
 
     <span class="c1"># Check input type</span>
     <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">program_path</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">_inpt</span> <span class="o">!=</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;program_path&#39;: must be of type str but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Invalid input to 'program_path': must be of type str but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">program_input</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">_inpt</span> <span class="o">!=</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;program_input&#39;: must be of type str but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Invalid input to 'program_input': must be of type str but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">input_file_extension</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">_inpt</span> <span class="o">!=</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;input_file_extension&#39;: must be of type str &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Invalid input to 'input_file_extension': must be of type str "</span>
+            <span class="sa">f</span><span class="s2">"but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">namespace</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">_inpt</span> <span class="o">!=</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;namespace&#39;: must be of type str but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Invalid input to 'namespace': must be of type str but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dependencies</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;dependencies&#39;: must be of type list but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Invalid input to 'dependencies': must be of type list but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">dependencies</span><span class="p">:</span>
         <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_inpt</span> <span class="o">!=</span> <span class="nb">str</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;dependencies&#39;: all list entries must be of type str &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Invalid input to 'dependencies': all list entries must be of type str "</span>
+                <span class="sa">f</span><span class="s2">"but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Check dependency</span>
-    <span class="k">if</span> <span class="n">input_file_extension</span> <span class="o">==</span> <span class="s2">&quot;.py&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">input_file_extension</span> <span class="o">==</span> <span class="s2">".py"</span><span class="p">:</span>
         <span class="n">program_path</span> <span class="o">=</span> <span class="n">check_dependency_env</span><span class="p">(</span>
             <span class="n">python_path</span><span class="o">=</span><span class="n">program_path</span><span class="p">,</span> <span class="n">package_names</span><span class="o">=</span><span class="n">dependencies</span><span class="p">,</span> <span class="n">namespace</span><span class="o">=</span><span class="n">namespace</span>
         <span class="p">)</span>
@@ -625,7 +657,7 @@
         <span class="n">program_path</span> <span class="o">=</span> <span class="n">check_dependency_path</span><span class="p">(</span><span class="n">prg_name</span><span class="o">=</span><span class="n">program_path</span><span class="p">)</span>
 
     <span class="c1"># Write the script to a temporary file</span>
-    <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="n">input_file_extension</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="n">input_file_extension</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">program_input</span><span class="p">)</span>
         <span class="n">tmp</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span>
 
@@ -634,11 +666,11 @@
         <span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="p">([</span><span class="n">program_path</span><span class="p">,</span> <span class="n">tmp</span><span class="p">],</span> <span class="o">**</span><span class="n">run_kwargs</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;An unexpected error occurred while running the external program &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;at &#39;</span><span class="si">{</span><span class="n">program_path</span><span class="si">}</span><span class="s2">&#39;: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"An unexpected error occurred while running the external program "</span>
+            <span class="sa">f</span><span class="s2">"at '</span><span class="si">{</span><span class="n">program_path</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">res</span></div>
 
@@ -660,7 +692,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -677,7 +709,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

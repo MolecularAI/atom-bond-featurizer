@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.multiwfn_population_analysis</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Base class for all population analyses features from ``Multiwfn``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Base class for all population analyses features from ``Multiwfn``."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -289,14 +289,14 @@
 <div class="viewcode-block" id="_Multiwfn3DAtomPopulationAnalysis">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_population_analysis._Multiwfn3DAtomPopulationAnalysis">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Multiwfn3DAtomPopulationAnalysis</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D atom population analysis Multiwfn features.</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D atom population analysis Multiwfn features.</span>
 
 <span class="sd">    For details, please refer to the Multiwfn manual (http://sobereva.com/multiwfn/, last accessed</span>
 <span class="sd">    on 12.09.2025).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Multiwfn3DAtomPopulationAnalysis._run_multiwfn">
@@ -307,7 +307,7 @@
         <span class="n">from_eem</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">from_resp_chelpg</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run Multiwfn.</span>
+<span class="w">        </span><span class="sd">"""Run Multiwfn.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -322,7 +322,7 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Select population analysis</span>
         <span class="n">multiwfn_commands</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
         <span class="n">multiwfn_commands</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">]</span>
@@ -331,23 +331,23 @@
         <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">command_list</span><span class="p">)</span>
 
         <span class="c1"># Exit program</span>
-        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;n&quot;</span><span class="p">)</span>
+        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"n"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">from_eem</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;q&quot;</span><span class="p">])</span>
+        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">])</span>
 
         <span class="c1"># Set up environment variables</span>
         <span class="n">environment_variables</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">&quot;multiwfn&quot;</span><span class="p">]</span>
+            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">"multiwfn"</span><span class="p">]</span>
         <span class="p">}</span>
 
         <span class="c1"># Run Multiwfn</span>
         <span class="n">multiwfn_driver</span><span class="p">(</span>
             <span class="n">cmds</span><span class="o">=</span><span class="n">multiwfn_commands</span><span class="p">,</span>
             <span class="n">input_file_path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n</span><span class="p">),</span>
-            <span class="n">output_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">output_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">environment_variables</span><span class="o">=</span><span class="n">environment_variables</span><span class="p">,</span>
-            <span class="n">namespace</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+            <span class="n">namespace</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
             <span class="n">modify_ispecial</span><span class="o">=</span><span class="n">from_resp_chelpg</span><span class="p">,</span>
         <span class="p">)</span></div>
 
@@ -355,7 +355,7 @@
 <div class="viewcode-block" id="_Multiwfn3DAtomPopulationAnalysis._read_output_file">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_population_analysis._Multiwfn3DAtomPopulationAnalysis._read_output_file">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feature_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is used to read the data for the Becke, CM5, scaled CM5, Hirsheld, corrected</span>
 <span class="sd">        Hirshfeld, and Voronoi deformation density charges.</span>
@@ -368,50 +368,50 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Find relevant position in the file</span>
         <span class="n">start_idx</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Final atomic charges&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Final atomic charges"</span><span class="p">):</span>
                 <span class="n">start_idx</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
                 <span class="k">break</span>
 
         <span class="c1"># Check if start_idx was found</span>
         <span class="k">if</span> <span class="n">start_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; does not &quot;</span>
-                <span class="s2">&quot;contain the requested data; probably the calculation failed. &quot;</span>
-                <span class="s2">&quot;Check the output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' does not "</span>
+                <span class="s2">"contain the requested data; probably the calculation failed. "</span>
+                <span class="s2">"Check the output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Save values to results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
 
-            <span class="n">val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;):&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-            <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;Atom&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"):"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"Atom"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="_Multiwfn3DAtomPopulationAnalysis._read_output_file2">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_population_analysis._Multiwfn3DAtomPopulationAnalysis._read_output_file2">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file2</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scheme_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is only used for closed-shell molecules (multiplicity = 1). The respective</span>
 <span class="sd">        method for open-shell molecules is ``_read_output_file3()``. ``_read_output_file2()``</span>
@@ -427,32 +427,35 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Find relevant positions in the file</span>
         <span class="n">start_idx_1</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">start_idx_2</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">&quot; Population of each type of angular moment orbitals:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">" Population of each type of angular moment orbitals:</span><span class="se">\n</span><span class="s2">"</span><span class="p">:</span>
                 <span class="n">start_idx_1</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
-            <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">&quot; Population of atoms:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">" Population of atoms:</span><span class="se">\n</span><span class="s2">"</span><span class="p">:</span>
                 <span class="n">start_idx_2</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
         <span class="k">if</span> <span class="n">start_idx_2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">&quot; 20 Minimal Basis Iterative Stockholder (MBIS) charge</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">line</span>
+                    <span class="o">==</span> <span class="s2">" 23 Asymmetric Elliptical Minimal Basis Iterative Stockholder (AEMBIS)</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="p">):</span>
                     <span class="n">start_idx_2</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
                     <span class="k">break</span>
 
@@ -460,29 +463,29 @@
         <span class="c1"># If start_idx_2 is found, start_idx_1 is also there in case required)</span>
         <span class="k">if</span> <span class="n">start_idx_2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; does not &quot;</span>
-                <span class="s2">&quot;contain the requested data; probably the calculation failed. Check the &quot;</span>
-                <span class="s2">&quot;output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' does not "</span>
+                <span class="s2">"contain the requested data; probably the calculation failed. Check the "</span>
+                <span class="s2">"output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Save values to results dictionary</span>
-        <span class="n">re_s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;s:\s*([-\d.]+)\s+&quot;</span><span class="p">)</span>
-        <span class="n">re_p</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;p:\s*([-\d.]+)\s+&quot;</span><span class="p">)</span>
-        <span class="n">re_d</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;d:\s*([-\d.]+)\s+&quot;</span><span class="p">)</span>
-        <span class="n">re_f</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;f:\s*([-\d.]+)\s+&quot;</span><span class="p">)</span>
-        <span class="n">re_g</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;g:\s*([-\d.]+)\s+&quot;</span><span class="p">)</span>
-        <span class="n">re_h</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;h:\s*([-\d.]+)\s+&quot;</span><span class="p">)</span>
+        <span class="n">re_s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"s:\s*([-\d.]+)\s+"</span><span class="p">)</span>
+        <span class="n">re_p</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"p:\s*([-\d.]+)\s+"</span><span class="p">)</span>
+        <span class="n">re_d</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"d:\s*([-\d.]+)\s+"</span><span class="p">)</span>
+        <span class="n">re_f</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"f:\s*([-\d.]+)\s+"</span><span class="p">)</span>
+        <span class="n">re_g</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"g:\s*([-\d.]+)\s+"</span><span class="p">)</span>
+        <span class="n">re_h</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"h:\s*([-\d.]+)\s+"</span><span class="p">)</span>
 
-        <span class="n">re_pop</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Population:\s*([-\d.]+)\s+&quot;</span><span class="p">)</span>
-        <span class="n">re_charge</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;charge:\s*([-\d.]+)\s+&quot;</span><span class="p">)</span>
+        <span class="n">re_pop</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Population:\s*([-\d.]+)\s+"</span><span class="p">)</span>
+        <span class="n">re_charge</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"charge:\s*([-\d.]+)\s+"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">start_idx_1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx_1</span><span class="p">:]:</span>
-                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Sum&quot;</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Sum"</span><span class="p">):</span>
                     <span class="k">break</span>
 
-                <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;Atom &quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"Atom "</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
                 <span class="n">s_pop</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">re_s</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">line</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
                 <span class="n">p_pop</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">re_p</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">line</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
                 <span class="n">d_pop</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">re_d</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">line</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
@@ -490,23 +493,23 @@
                 <span class="n">g_pop</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">re_g</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">line</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
                 <span class="n">h_pop</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">re_h</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">line</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_s&quot;</span><span class="p">:</span> <span class="n">s_pop</span><span class="p">,</span>
-                    <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_p&quot;</span><span class="p">:</span> <span class="n">p_pop</span><span class="p">,</span>
-                    <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_d&quot;</span><span class="p">:</span> <span class="n">d_pop</span><span class="p">,</span>
-                    <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_f&quot;</span><span class="p">:</span> <span class="n">f_pop</span><span class="p">,</span>
-                    <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_g&quot;</span><span class="p">:</span> <span class="n">g_pop</span><span class="p">,</span>
-                    <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_h&quot;</span><span class="p">:</span> <span class="n">h_pop</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_s"</span><span class="p">:</span> <span class="n">s_pop</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_p"</span><span class="p">:</span> <span class="n">p_pop</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_d"</span><span class="p">:</span> <span class="n">d_pop</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_f"</span><span class="p">:</span> <span class="n">f_pop</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_g"</span><span class="p">:</span> <span class="n">g_pop</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_h"</span><span class="p">:</span> <span class="n">h_pop</span><span class="p">,</span>
                 <span class="p">}</span>
 
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx_2</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Total net charge:&quot;</span><span class="p">):</span>
-                <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;Atom &quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Total net charge:"</span><span class="p">):</span>
+                <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"Atom "</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
                 <span class="n">pop</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">re_pop</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">line</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
                 <span class="n">charge</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">re_charge</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">line</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
                 <span class="k">if</span> <span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pop</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-partial_charge_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">charge</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pop</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">"multiwfn3D-atom-partial_charge_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">charge</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">break</span></div>
 
@@ -514,7 +517,7 @@
 <div class="viewcode-block" id="_Multiwfn3DAtomPopulationAnalysis._read_output_file3">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_population_analysis._Multiwfn3DAtomPopulationAnalysis._read_output_file3">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file3</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scheme_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is only used for open-shell molecules (multiplicity != 1). The respective</span>
 <span class="sd">        method for closed-shell molecules is ``_read_output_file2()``. ``_read_output_file3()``</span>
@@ -530,32 +533,35 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Find relevant positions in the file</span>
         <span class="n">start_idx_1</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">start_idx_2</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">&quot; Population of each type of angular moment atomic orbitals:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">" Population of each type of angular moment atomic orbitals:</span><span class="se">\n</span><span class="s2">"</span><span class="p">:</span>
                 <span class="n">start_idx_1</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">2</span>
-            <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">&quot; Population of atoms:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">" Population of atoms:</span><span class="se">\n</span><span class="s2">"</span><span class="p">:</span>
                 <span class="n">start_idx_2</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">2</span>
 
         <span class="k">if</span> <span class="n">start_idx_2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">&quot; 20 Minimal Basis Iterative Stockholder (MBIS) charge</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">line</span>
+                    <span class="o">==</span> <span class="s2">" 23 Asymmetric Elliptical Minimal Basis Iterative Stockholder (AEMBIS)</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="p">):</span>
                     <span class="n">start_idx_2</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">2</span>
                     <span class="k">break</span>
 
@@ -563,9 +569,9 @@
         <span class="c1"># If start_idx_2 is found, start_idx_1 is also there)</span>
         <span class="k">if</span> <span class="n">start_idx_2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; does not &quot;</span>
-                <span class="s2">&quot;contain the requested data; probably the calculation failed. Check the &quot;</span>
-                <span class="s2">&quot;output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' does not "</span>
+                <span class="s2">"contain the requested data; probably the calculation failed. Check the "</span>
+                <span class="s2">"output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
@@ -573,12 +579,12 @@
         <span class="k">if</span> <span class="n">start_idx_1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">helper_dict</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx_1</span><span class="p">:]:</span>
-                <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">&quot; </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">" </span><span class="se">\n</span><span class="s2">"</span><span class="p">:</span>
                     <span class="k">break</span>
 
-                <span class="k">if</span> <span class="s2">&quot;(&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
-                    <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
-                    <span class="n">ang_moment</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;)&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">if</span> <span class="s2">"("</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+                    <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="n">ang_moment</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">")"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">ang_moment</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
 
@@ -591,10 +597,10 @@
                 <span class="k">if</span> <span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">helper_dict</span><span class="p">:</span>
                     <span class="n">helper_dict</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
                 <span class="n">helper_dict</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="n">ang_moment</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">pop</span><span class="p">,</span>
-                    <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">_alpha&quot;</span><span class="p">:</span> <span class="n">pop_alpha</span><span class="p">,</span>
-                    <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">_beta&quot;</span><span class="p">:</span> <span class="n">pop_beta</span><span class="p">,</span>
-                    <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-spin_population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">spin_pop</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">pop</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">_alpha"</span><span class="p">:</span> <span class="n">pop_alpha</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">_beta"</span><span class="p">:</span> <span class="n">pop_beta</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"multiwfn3D-atom-spin_population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">spin_pop</span><span class="p">,</span>
                 <span class="p">}</span>
 
             <span class="c1"># Write the data to the results dictionary</span>
@@ -602,19 +608,19 @@
                 <span class="k">if</span> <span class="n">atom_idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 
-                <span class="k">for</span> <span class="n">ang_moment</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;s&quot;</span><span class="p">,</span> <span class="s2">&quot;p&quot;</span><span class="p">,</span> <span class="s2">&quot;d&quot;</span><span class="p">,</span> <span class="s2">&quot;f&quot;</span><span class="p">,</span> <span class="s2">&quot;g&quot;</span><span class="p">,</span> <span class="s2">&quot;h&quot;</span><span class="p">]:</span>
+                <span class="k">for</span> <span class="n">ang_moment</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"s"</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">,</span> <span class="s2">"g"</span><span class="p">,</span> <span class="s2">"h"</span><span class="p">]:</span>
                     <span class="k">if</span> <span class="n">ang_moment</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">][</span>
-                            <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">&quot;</span>
+                            <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">"</span>
                         <span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">][</span>
-                            <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">_alpha&quot;</span>
+                            <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">_alpha"</span>
                         <span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">][</span>
-                            <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">_beta&quot;</span>
+                            <span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">_beta"</span>
                         <span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">][</span>
-                            <span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-spin_population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">&quot;</span>
+                            <span class="sa">f</span><span class="s2">"multiwfn3D-atom-spin_population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">ang_moment</span><span class="si">}</span><span class="s2">"</span>
                         <span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
                         <span class="k">continue</span>
 
@@ -623,10 +629,10 @@
 
         <span class="c1"># Extract the total atom populations and charges and write them to the results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx_2</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Total net charge:&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Total net charge:"</span><span class="p">):</span>
                 <span class="k">break</span>
 
-            <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
 
             <span class="n">_splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
             <span class="n">charge</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">_splitted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
@@ -637,21 +643,21 @@
             <span class="k">if</span> <span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-partial_charge_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">charge</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">"multiwfn3D-atom-partial_charge_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">charge</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span>
                 <span class="n">number</span><span class="o">=</span><span class="n">pop_alpha</span> <span class="o">+</span> <span class="n">pop_beta</span><span class="p">,</span> <span class="n">ndigits</span><span class="o">=</span><span class="mi">5</span>
             <span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_alpha&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_alpha"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="n">pop_alpha</span>
             <span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_beta&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pop_beta</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">&quot;multiwfn3D-atom-spin_population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">spin</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">"multiwfn3D-atom-population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">_beta"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pop_beta</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sa">f</span><span class="s2">"multiwfn3D-atom-spin_population_</span><span class="si">{</span><span class="n">scheme_name</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">spin</span></div>
 
 
 <div class="viewcode-block" id="_Multiwfn3DAtomPopulationAnalysis._read_output_file4">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_population_analysis._Multiwfn3DAtomPopulationAnalysis._read_output_file4">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file4</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feature_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is used to read the data for the CHELPG, Merz-Kollmann, and RESP charges.</span>
 
@@ -663,49 +669,49 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Find relevant position in the file</span>
         <span class="n">start_idx</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">&quot;   Center       Charge</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span> <span class="o">==</span> <span class="s2">"   Center       Charge</span><span class="se">\n</span><span class="s2">"</span><span class="p">:</span>
                 <span class="n">start_idx</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
         <span class="c1"># Check if start_idx was found</span>
         <span class="k">if</span> <span class="n">start_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; does not &quot;</span>
-                <span class="s2">&quot;contain the requested data; probably the calculation failed. Check the &quot;</span>
-                <span class="s2">&quot;output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' does not "</span>
+                <span class="s2">"contain the requested data; probably the calculation failed. Check the "</span>
+                <span class="s2">"output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Save values to results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Sum of charges:&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Sum of charges:"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
                 <span class="k">break</span>
 
-            <span class="n">val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;)&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-            <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">")"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="_Multiwfn3DAtomPopulationAnalysis._read_output_file5">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_population_analysis._Multiwfn3DAtomPopulationAnalysis._read_output_file5">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file5</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feature_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is used to read the data for the EEM charges.</span>
 
@@ -717,48 +723,48 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Parse the output file</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">:</span>
             <span class="c1"># Error handling if EEM parameters are unavailable for a specific atom type</span>
-            <span class="k">if</span> <span class="s2">&quot;Error: Parameter for atom&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
-                <span class="n">_splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">"Error: Parameter for atom"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+                <span class="n">_splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)</span>
                 <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">_splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span>
-                <span class="n">atom_symbol</span> <span class="o">=</span> <span class="n">_splitted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;)&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                <span class="n">atom_symbol</span> <span class="o">=</span> <span class="n">_splitted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">")"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
                 <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;EEM parameters for atom with index </span><span class="si">{</span><span class="n">atom_idx</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">atom_symbol</span><span class="si">}</span><span class="s2">) are &quot;</span>
-                    <span class="s2">&quot;unavailable. Choose a different set of EEM parameters in &quot;</span>
-                    <span class="s2">&quot;&#39;multiwfn.population.eem_parameters&#39; (see the print_options() and &quot;</span>
-                    <span class="s2">&quot;set_options() methods)&quot;</span>
+                    <span class="sa">f</span><span class="s2">"EEM parameters for atom with index </span><span class="si">{</span><span class="n">atom_idx</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">atom_symbol</span><span class="si">}</span><span class="s2">) are "</span>
+                    <span class="s2">"unavailable. Choose a different set of EEM parameters in "</span>
+                    <span class="s2">"'multiwfn.population.eem_parameters' (see the print_options() and "</span>
+                    <span class="s2">"set_options() methods)"</span>
                 <span class="p">)</span>
-                <span class="n">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;*.sdf&quot;</span><span class="p">])</span>
+                <span class="n">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span><span class="s2">"*.sdf"</span><span class="p">])</span>
                 <span class="k">return</span>
 
             <span class="c1"># Get the values and write them to the results dictionary</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Electronegativity:&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Electronegativity:"</span><span class="p">):</span>
                 <span class="k">break</span>
 
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;EEM charge of atom&quot;</span><span class="p">):</span>
-                <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;atom&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-                <span class="n">val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"EEM charge of atom"</span><span class="p">):</span>
+                <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"atom"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                <span class="n">val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span>
 
         <span class="c1"># Clean up</span>
-        <span class="n">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;*.sdf&quot;</span><span class="p">])</span></div>
+        <span class="n">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span><span class="s2">"*.sdf"</span><span class="p">])</span></div>
 </div>
 
 </pre></div>
@@ -779,7 +785,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -796,7 +802,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

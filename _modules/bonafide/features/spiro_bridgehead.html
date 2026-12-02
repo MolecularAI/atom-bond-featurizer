@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.spiro_bridgehead</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Features for spiro and bridgehead atoms.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Features for spiro and bridgehead atoms."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Set</span><span class="p">,</span> <span class="n">Tuple</span>
 
@@ -284,18 +284,18 @@
 <div class="viewcode-block" id="_Bonafide2DAtomIsSpiroBridgehead">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.spiro_bridgehead._Bonafide2DAtomIsSpiroBridgehead">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Bonafide2DAtomIsSpiroBridgehead</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 2D atom features &quot;is_spiro&quot; and &quot;is_bridgehead&quot;.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 2D atom features "is_spiro" and "is_bridgehead"."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Bonafide2DAtomIsSpiroBridgehead.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.spiro_bridgehead._Bonafide2DAtomIsSpiroBridgehead.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-is_spiro`` and ``bonafide2D-atom-is_bridgehead``</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-is_spiro`` and ``bonafide2D-atom-is_bridgehead``</span>
 <span class="sd">        feature.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">spiro_atoms</span><span class="p">,</span> <span class="n">bridgehead_atoms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_spiro_bridgehead</span><span class="p">()</span>
 
         <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
@@ -310,15 +310,15 @@
                 <span class="n">_is_bridgehead</span> <span class="o">=</span> <span class="kc">True</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">&quot;bonafide2D-atom-is_spiro&quot;</span><span class="p">:</span> <span class="n">_is_spiro</span><span class="p">,</span>
-                <span class="s2">&quot;bonafide2D-atom-is_bridgehead&quot;</span><span class="p">:</span> <span class="n">_is_bridgehead</span><span class="p">,</span>
+                <span class="s2">"bonafide2D-atom-is_spiro"</span><span class="p">:</span> <span class="n">_is_spiro</span><span class="p">,</span>
+                <span class="s2">"bonafide2D-atom-is_bridgehead"</span><span class="p">:</span> <span class="n">_is_bridgehead</span><span class="p">,</span>
             <span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="_Bonafide2DAtomIsSpiroBridgehead._get_spiro_bridgehead">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.spiro_bridgehead._Bonafide2DAtomIsSpiroBridgehead._get_spiro_bridgehead">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_spiro_bridgehead</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the atom indices of spiro and bridgehead atoms in a molecule.</span>
+<span class="w">        </span><span class="sd">"""Get the atom indices of spiro and bridgehead atoms in a molecule.</span>
 
 <span class="sd">        This is done based on the following heuristics:</span>
 
@@ -331,11 +331,11 @@
 <span class="sd">        -------</span>
 <span class="sd">        Tuple[Set[int], Set[int]]</span>
 <span class="sd">            A tuple containing two sets: the atom indices of spiro and bridgehead atoms.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Get the RDKit ring info analysis, either from the cache or by calculating it</span>
         <span class="c1"># Only cache AtomRings() instead of entire GetRingInfo() object to avoid potential memory</span>
         <span class="c1"># errors</span>
-        <span class="n">_feature_name</span> <span class="o">=</span> <span class="s2">&quot;rdkit2d-global-atom_ring_info&quot;</span>
+        <span class="n">_feature_name</span> <span class="o">=</span> <span class="s2">"rdkit2d-global-atom_ring_info"</span>
         <span class="k">if</span> <span class="n">_feature_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">]:</span>
             <span class="n">ring_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetRingInfo</span><span class="p">()</span><span class="o">.</span><span class="n">AtomRings</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="n">_feature_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">ring_info</span>
@@ -381,12 +381,12 @@
 <div class="viewcode-block" id="Bonafide2DAtomIsSpiro">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.spiro_bridgehead.Bonafide2DAtomIsSpiro">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomIsSpiro</span><span class="p">(</span><span class="n">_Bonafide2DAtomIsSpiroBridgehead</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;is_spiro&quot;, implemented within this package.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "is_spiro", implemented within this package.</span>
 
 <span class="sd">    The index of this feature is 29 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -398,12 +398,12 @@
 <div class="viewcode-block" id="Bonafide2DAtomIsBridgehead">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.spiro_bridgehead.Bonafide2DAtomIsBridgehead">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomIsBridgehead</span><span class="p">(</span><span class="n">_Bonafide2DAtomIsSpiroBridgehead</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;is_bridgehead&quot;, implemented within this package.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "is_bridgehead", implemented within this package.</span>
 
 <span class="sd">    The index of this feature is 28 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span></div>
@@ -428,7 +428,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -445,7 +445,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

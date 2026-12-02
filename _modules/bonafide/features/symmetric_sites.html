@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.symmetric_sites</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Identification of symmetry equivalent positions in 2D mol objects.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Identification of symmetry equivalent positions in 2D mol objects."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
@@ -287,13 +287,13 @@
 <div class="viewcode-block" id="Bonafide2DAtomIsSymmetricTo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.symmetric_sites.Bonafide2DAtomIsSymmetricTo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomIsSymmetricTo</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;is_symmetric_to&quot;, implemented within this</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "is_symmetric_to", implemented within this</span>
 <span class="sd">    package.</span>
 
 <span class="sd">    The index of this feature is 30 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.symmetry&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.symmetry" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">includeAtomMaps</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="n">includeChirality</span><span class="p">:</span> <span class="nb">bool</span>
@@ -308,13 +308,13 @@
     <span class="n">resonance_UNCONSTRAINED_CATIONS</span><span class="p">:</span> <span class="nb">bool</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Bonafide2DAtomIsSymmetricTo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.symmetric_sites.Bonafide2DAtomIsSymmetricTo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-is_symmetric_to`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-is_symmetric_to`` feature."""</span>
         <span class="c1"># Get the symmetric atom sites</span>
         <span class="n">sites</span> <span class="o">=</span> <span class="n">get_symmetric_atom_sites</span><span class="p">(</span>
             <span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span>
@@ -341,16 +341,16 @@
             <span class="k">for</span> <span class="n">atom_idx</span> <span class="ow">in</span> <span class="n">idx_list</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">atom_idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sites</span><span class="p">:</span>
                     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduce_to_canonical</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-                        <span class="n">new_sites</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;_inaccessible&quot;</span>
+                        <span class="n">new_sites</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"_inaccessible"</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">new_sites</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">idx_list</span>
 
         <span class="c1"># Write values to the results dictionary</span>
         <span class="k">for</span> <span class="n">atom_idx</span><span class="p">,</span> <span class="n">idx_list2</span> <span class="ow">in</span> <span class="n">new_sites</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">idx_list2</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">idx_list2</span> <span class="o">==</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">}</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">idx_list2</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">idx_list2</span> <span class="o">==</span> <span class="s2">"_inaccessible"</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">"_inaccessible"</span><span class="p">}</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">idx_list2</span><span class="p">])}</span></div>
+                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">idx_list2</span><span class="p">])}</span></div>
 </div>
 
 
@@ -358,13 +358,13 @@
 <div class="viewcode-block" id="Bonafide2DBondIsSymmetricTo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.symmetric_sites.Bonafide2DBondIsSymmetricTo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DBondIsSymmetricTo</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;is_symmetric_to&quot;, implemented within this</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "is_symmetric_to", implemented within this</span>
 <span class="sd">    package.</span>
 
 <span class="sd">    The index of this feature is 52 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.symmetry&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.symmetry" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">includeAtomMaps</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="n">includeChirality</span><span class="p">:</span> <span class="nb">bool</span>
@@ -379,13 +379,13 @@
     <span class="n">resonance_UNCONSTRAINED_CATIONS</span><span class="p">:</span> <span class="nb">bool</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Bonafide2DBondIsSymmetricTo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.symmetric_sites.Bonafide2DBondIsSymmetricTo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-bond-is_symmetric_to`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-bond-is_symmetric_to`` feature."""</span>
         <span class="c1"># Get the symmetric atom sites</span>
         <span class="n">atom_sites</span> <span class="o">=</span> <span class="n">get_symmetric_atom_sites</span><span class="p">(</span>
             <span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span>
@@ -412,7 +412,7 @@
 
             <span class="n">bond_id</span> <span class="o">=</span> <span class="p">[</span><span class="n">rank_begin_idx</span><span class="p">,</span> <span class="n">rank_end_idx</span><span class="p">]</span>
             <span class="n">bond_id</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
-            <span class="n">bond_id_str</span> <span class="o">=</span> <span class="s2">&quot;-&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">bond_id</span><span class="p">])</span>
+            <span class="n">bond_id_str</span> <span class="o">=</span> <span class="s2">"-"</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">bond_id</span><span class="p">])</span>
 
             <span class="n">bond_sites_</span><span class="p">[</span><span class="n">bond_id_str</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bond</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">())</span>
 
@@ -427,23 +427,23 @@
             <span class="k">for</span> <span class="n">bond_idx</span> <span class="ow">in</span> <span class="n">idx_list</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">bond_idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">bond_sites</span><span class="p">:</span>
                     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduce_to_canonical</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-                        <span class="n">new_sites</span><span class="p">[</span><span class="n">bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;_inaccessible&quot;</span>
+                        <span class="n">new_sites</span><span class="p">[</span><span class="n">bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"_inaccessible"</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">new_sites</span><span class="p">[</span><span class="n">bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">idx_list</span>
 
         <span class="c1"># Write values to the results dictionary</span>
         <span class="k">for</span> <span class="n">bond_idx</span><span class="p">,</span> <span class="n">idx_list2</span> <span class="ow">in</span> <span class="n">new_sites</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">idx_list2</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">idx_list2</span> <span class="o">==</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">}</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">idx_list2</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">idx_list2</span> <span class="o">==</span> <span class="s2">"_inaccessible"</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">"_inaccessible"</span><span class="p">}</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">idx_list2</span><span class="p">])}</span></div>
+                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">idx_list2</span><span class="p">])}</span></div>
 
 
 <div class="viewcode-block" id="Bonafide2DBondIsSymmetricTo._get_rank_idx">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.symmetric_sites.Bonafide2DBondIsSymmetricTo._get_rank_idx">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_rank_idx</span><span class="p">(</span><span class="n">rank_dict</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span> <span class="n">idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the rank index for a given atom index from the rank dictionary.</span>
+<span class="w">        </span><span class="sd">"""Get the rank index for a given atom index from the rank dictionary.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -456,7 +456,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        int</span>
 <span class="sd">            The rank index corresponding to the given atom index.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">rank_idx</span><span class="p">,</span> <span class="n">atom_indices</span> <span class="ow">in</span> <span class="n">rank_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="k">if</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">atom_indices</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">rank_idx</span>
@@ -482,7 +482,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -499,7 +499,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

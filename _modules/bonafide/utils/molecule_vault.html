@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.utils.molecule_vault</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Data class for storing all the information on a molecule and its conformers.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Data class for storing all the information on a molecule and its conformers."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -308,7 +308,7 @@
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.molecule_vault.MolVault">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">MolVault</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A dataclass for storing all information on the molecule under consideration including its</span>
+<span class="w">    </span><span class="sd">"""A dataclass for storing all information on the molecule under consideration including its</span>
 <span class="sd">    conformers.</span>
 
 <span class="sd">    The calculated atom and bond features are stored as atom and bond properties, respectively, of</span>
@@ -318,15 +318,15 @@
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
 <span class="sd">    input_type : str</span>
-<span class="sd">        The type of input data, either &quot;smiles&quot;, &quot;xyz&quot;, &quot;sdf&quot;, or &quot;mol_object&quot;.</span>
+<span class="sd">        The type of input data, either "smiles", "xyz", "sdf", or "mol_object".</span>
 <span class="sd">    mol_inputs : Union[List[str], Tuple[Chem.rdchem.Mol, List[Chem.rdchem.Mol]]]</span>
 <span class="sd">        The formatted molecule input data to initialize the molecule vault. The data type depends</span>
 <span class="sd">        on the input type:</span>
 
-<span class="sd">        * input_type=&quot;smiles&quot;: A list of length 1 containing the SMILES string of the molecule.</span>
-<span class="sd">        * input_type=&quot;xyz&quot;: A list of XYZ blocks as strings, one for each conformer.</span>
-<span class="sd">        * input_type=&quot;sdf&quot;: A list of RDKit molecule objects, one for each conformer.</span>
-<span class="sd">        * input_type=&quot;mol_object&quot;: A tuple of length 2, where the first entry the input RDKit</span>
+<span class="sd">        * input_type="smiles": A list of length 1 containing the SMILES string of the molecule.</span>
+<span class="sd">        * input_type="xyz": A list of XYZ blocks as strings, one for each conformer.</span>
+<span class="sd">        * input_type="sdf": A list of RDKit molecule objects, one for each conformer.</span>
+<span class="sd">        * input_type="mol_object": A tuple of length 2, where the first entry the input RDKit</span>
 <span class="sd">          molecule object and the second entry is a list of RDKit molecule objects, one for each</span>
 <span class="sd">          conformer.</span>
 <span class="sd">    namespace : str</span>
@@ -335,7 +335,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    None</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">mol_inputs</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">]]]</span>
     <span class="n">namespace</span><span class="p">:</span> <span class="nb">str</span>
@@ -344,7 +344,7 @@
 <div class="viewcode-block" id="MolVault.__post_init__">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.molecule_vault.MolVault.__post_init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Post-initialization of additional attributes.</span>
+<span class="w">        </span><span class="sd">"""Post-initialization of additional attributes.</span>
 
 <span class="sd">        Attributes</span>
 <span class="sd">        ----------</span>
@@ -387,7 +387,7 @@
 <span class="sd">            The names of each conformer, generated using the input name as given by the user and</span>
 <span class="sd">            the conformer index.</span>
 <span class="sd">        dimensionality : str</span>
-<span class="sd">            The dimensionality of the molecule in the molecule vault (&quot;2D&quot; or &quot;3D&quot;).</span>
+<span class="sd">            The dimensionality of the molecule in the molecule vault ("2D" or "3D").</span>
 <span class="sd">        electronic_struc_types_n : List[Optional[str]]</span>
 <span class="sd">            The file extension of the electronic structure files for each conformer.</span>
 <span class="sd">        electronic_struc_types_n_minus1 : List[Optional[str]]</span>
@@ -439,7 +439,7 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">conformer_names</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -487,37 +487,37 @@
 <div class="viewcode-block" id="MolVault.__repr__">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.molecule_vault.MolVault.__repr__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;A custom string representation of the ``MolVault`` object.</span>
+<span class="w">        </span><span class="sd">"""A custom string representation of the ``MolVault`` object.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
 <span class="sd">            The formatted string representation of the ``MolVault`` object.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">repr_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">repr_str</span> <span class="o">=</span> <span class="s2">""</span>
         <span class="k">for</span> <span class="n">att</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">att</span> <span class="o">==</span> <span class="s2">&quot;elements&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">att</span> <span class="o">==</span> <span class="s2">"elements"</span><span class="p">:</span>
                 <span class="n">val</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">el</span><span class="p">)</span> <span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">val</span><span class="o">.</span><span class="n">tolist</span><span class="p">()]</span>
-            <span class="n">repr_str</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_make_bold_start</span><span class="si">}{</span><span class="n">att</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">_make_bold_end</span><span class="si">}</span><span class="s2"> &quot;</span>
-            <span class="n">repr_str</span> <span class="o">+=</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="n">repr_str</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_make_bold_start</span><span class="si">}{</span><span class="n">att</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">_make_bold_end</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="n">repr_str</span> <span class="o">+=</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
         <span class="k">return</span> <span class="n">repr_str</span></div>
 
 
 <div class="viewcode-block" id="MolVault.initialize_mol">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.molecule_vault.MolVault.initialize_mol">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">initialize_mol</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the molecule from the input data, either from XYZ or SDF blocks, from a</span>
+<span class="w">        </span><span class="sd">"""Initialize the molecule from the input data, either from XYZ or SDF blocks, from a</span>
 <span class="sd">        SMILES string, or from RDKit molecule objects. This includes the initialization of all</span>
 <span class="sd">        conformers (in case of XYZ, SDF, or RDKit molecule object input).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Pre-process mol_inputs attribute for mol_object input</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">&quot;mol_object&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">"mol_object"</span><span class="p">:</span>
             <span class="n">_init_mol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_inputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">mol_inputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_inputs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># type: ignore[assignment]</span>
 
@@ -527,36 +527,36 @@
             <span class="n">mol</span> <span class="o">=</span> <span class="kc">None</span>
 
             <span class="c1"># From XYZ file</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">&quot;xyz&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">"xyz"</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromXYZBlock</span><span class="p">(</span><span class="n">mol_entity</span><span class="p">)</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                        <span class="s2">&quot;Generation of RDKit mol object from XYZ block failed for conformer &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">.&quot;</span>
+                        <span class="s2">"Generation of RDKit mol object from XYZ block failed for conformer "</span>
+                        <span class="sa">f</span><span class="s2">"with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">."</span>
                     <span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">is_valid</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">mol</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                            <span class="s2">&quot;Generation of RDKit mol object from XYZ block resulted in None &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span>
+                            <span class="s2">"Generation of RDKit mol object from XYZ block resulted in None "</span>
+                            <span class="sa">f</span><span class="s2">"for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span>
                         <span class="p">)</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">is_valid</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-                        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Generation of RDKit mol object from &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;XYZ block successful for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span>
+                            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Generation of RDKit mol object from "</span>
+                            <span class="sa">f</span><span class="s2">"XYZ block successful for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span>
                         <span class="p">)</span>
 
-                <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">=</span> <span class="s2">&quot;3D&quot;</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">=</span> <span class="s2">"3D"</span>
 
             <span class="c1"># From SD file</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">&quot;sdf&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">"sdf"</span><span class="p">:</span>
                 <span class="n">mol</span> <span class="o">=</span> <span class="n">mol_entity</span>
 
                 <span class="c1"># Overwrite the mol object in the mol_inputs attribute to contain the actual</span>
@@ -567,8 +567,8 @@
 
                 <span class="n">_sdf_string</span> <span class="o">=</span> <span class="n">_sdf_string_</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()</span>
                 <span class="n">_sdf_lines</span> <span class="o">=</span> <span class="n">_sdf_string</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
-                <span class="n">_sdf_lines</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;RDKit-processed user input for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span>
-                <span class="n">_sdf_string</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_sdf_lines</span><span class="p">)</span>
+                <span class="n">_sdf_lines</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"RDKit-processed user input for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span>
+                <span class="n">_sdf_string</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_sdf_lines</span><span class="p">)</span>
 
                 <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol_inputs</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span>  <span class="c1"># for type checker</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">mol_inputs</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">_sdf_string</span>
@@ -580,41 +580,41 @@
                     <span class="p">)</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Sanitization of the RDKit mol object generated from the SDF block &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;of conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">.&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Sanitization of the RDKit mol object generated from the SDF block "</span>
+                        <span class="sa">f</span><span class="s2">"of conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">."</span>
                     <span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">is_valid</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
                 <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Generation of RDKit mol object from SDF block &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;successful for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Generation of RDKit mol object from SDF block "</span>
+                    <span class="sa">f</span><span class="s2">"successful for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span>
                 <span class="p">)</span>
 
-                <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">=</span> <span class="s2">&quot;3D&quot;</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">=</span> <span class="s2">"3D"</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">bonds_determined</span> <span class="o">=</span> <span class="kc">True</span>
 
             <span class="c1"># From SMILES</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">&quot;smiles&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">"smiles"</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">smiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_inputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
                 <span class="n">mol</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="n">read_smiles</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">smiles</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">is_valid</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Generation of RDKit mol object from &quot;</span>
-                        <span class="s2">&quot;SMILES string successful.&quot;</span>
+                        <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Generation of RDKit mol object from "</span>
+                        <span class="s2">"SMILES string successful."</span>
                     <span class="p">)</span>
 
-                    <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">=</span> <span class="s2">&quot;2D&quot;</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">=</span> <span class="s2">"2D"</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="mi">0</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">bonds_determined</span> <span class="o">=</span> <span class="kc">True</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;kj_mol&quot;</span><span class="p">))</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n_minus1</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;kj_mol&quot;</span><span class="p">))</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n_plus1</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;kj_mol&quot;</span><span class="p">))</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"kj_mol"</span><span class="p">))</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n_minus1</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"kj_mol"</span><span class="p">))</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n_plus1</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"kj_mol"</span><span class="p">))</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">electronic_strucs_n</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">electronic_strucs_n_minus1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">electronic_strucs_n_plus1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
@@ -625,17 +625,17 @@
                     <span class="bp">self</span><span class="o">.</span><span class="n">charge</span> <span class="o">=</span> <span class="n">get_charge_from_mol_object</span><span class="p">(</span><span class="n">mol</span><span class="o">=</span><span class="n">mol</span><span class="p">)</span>
 
             <span class="c1"># From RDKit molecule object</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">&quot;mol_object&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">"mol_object"</span><span class="p">:</span>
                 <span class="n">mol</span> <span class="o">=</span> <span class="n">mol_entity</span>
 
                 <span class="k">if</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetNumConformers</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">=</span> <span class="s2">&quot;3D&quot;</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">=</span> <span class="s2">"3D"</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">=</span> <span class="s2">&quot;2D&quot;</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">=</span> <span class="s2">"2D"</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="mi">0</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;kj_mol&quot;</span><span class="p">))</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n_minus1</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;kj_mol&quot;</span><span class="p">))</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n_plus1</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;kj_mol&quot;</span><span class="p">))</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"kj_mol"</span><span class="p">))</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n_minus1</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"kj_mol"</span><span class="p">))</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">energies_n_plus1</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"kj_mol"</span><span class="p">))</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">electronic_strucs_n</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">electronic_strucs_n_minus1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">electronic_strucs_n_plus1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
@@ -651,13 +651,13 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">smiles</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolToSmiles</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="n">canonical</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
                 <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Generation of RDKit mol object from RDKit &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;mol object successful for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Generation of RDKit mol object from RDKit "</span>
+                    <span class="sa">f</span><span class="s2">"mol object successful for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span>
                 <span class="p">)</span>
 
             <span class="c1"># Save data</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">mol_objects</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">conformer_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">__conf-</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">conformer_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">__conf-</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_input_mol_objects</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Chem</span><span class="o">.</span><span class="n">Mol</span><span class="p">(</span><span class="n">mol</span><span class="p">))</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">atom_feature_cache_n</span><span class="o">.</span><span class="n">append</span><span class="p">({})</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">atom_feature_cache_n_minus1</span><span class="o">.</span><span class="n">append</span><span class="p">({})</span>
@@ -671,10 +671,10 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">is_valid</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 
         <span class="c1"># Post-processing for mol_object and smiles input</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">&quot;mol_object&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">"mol_object"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">mol_inputs</span> <span class="o">=</span> <span class="p">[</span><span class="n">_init_mol</span><span class="p">]</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_input_mol_objects</span> <span class="o">=</span> <span class="n">_init_mol</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">&quot;smiles&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">"smiles"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_input_mol_objects</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_mol_objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="c1"># Clean properties after reading in the molecule (reading sdf sets properties)</span>
@@ -684,14 +684,14 @@
 <div class="viewcode-block" id="MolVault.get_elements">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.molecule_vault.MolVault.get_elements">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_elements</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the elements of the molecule.</span>
+<span class="w">        </span><span class="sd">"""Get the elements of the molecule.</span>
 
 <span class="sd">        The zeroth conformer is used to extract the elements.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">elements</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
             <span class="n">elements</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">atom</span><span class="o">.</span><span class="n">GetSymbol</span><span class="p">())</span>
@@ -701,13 +701,13 @@
 <div class="viewcode-block" id="MolVault.read_mol_energies">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.molecule_vault.MolVault.read_mol_energies">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read_mol_energies</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the energies of the conformers from the input data, either from XYZ or SDF data.</span>
+<span class="w">        </span><span class="sd">"""Read the energies of the conformers from the input data, either from XYZ or SDF data.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">):</span>
             <span class="n">energy_as_submitted</span> <span class="o">=</span> <span class="kc">None</span>
@@ -715,39 +715,39 @@
             <span class="n">energy</span> <span class="o">=</span> <span class="kc">None</span>
 
             <span class="c1"># From XYZ file</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">&quot;xyz&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">"xyz"</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">energy_as_submitted</span><span class="p">,</span> <span class="n">unit_as_submitted</span><span class="p">,</span> <span class="n">energy</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="p">(</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">_extract_energy_from_xyz_block</span><span class="p">(</span><span class="n">xyz_block</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol_inputs</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>  <span class="c1"># type: ignore[arg-type]</span>
                     <span class="p">)</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                        <span class="s2">&quot;Extraction of energy from XYZ block failed for conformer with &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">.&quot;</span>
+                        <span class="s2">"Extraction of energy from XYZ block failed for conformer with "</span>
+                        <span class="sa">f</span><span class="s2">"index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">."</span>
                     <span class="p">)</span>
-                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                            <span class="s2">&quot;Extraction of energy from XYZ block resulted in None for &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">.&quot;</span>
+                            <span class="s2">"Extraction of energy from XYZ block resulted in None for "</span>
+                            <span class="sa">f</span><span class="s2">"conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">."</span>
                         <span class="p">)</span>
-                        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Extraction of energy from XYZ block &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;successful for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span>
+                            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Extraction of energy from XYZ block "</span>
+                            <span class="sa">f</span><span class="s2">"successful for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span>
                         <span class="p">)</span>
 
             <span class="c1"># From SD file or RDKit molecule object</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;sdf&quot;</span><span class="p">,</span> <span class="s2">&quot;mol_object&quot;</span><span class="p">]:</span>
-                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">&quot;sdf&quot;</span><span class="p">:</span>
-                    <span class="n">_id_str</span> <span class="o">=</span> <span class="s2">&quot;SDF&quot;</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"sdf"</span><span class="p">,</span> <span class="s2">"mol_object"</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">"sdf"</span><span class="p">:</span>
+                    <span class="n">_id_str</span> <span class="o">=</span> <span class="s2">"SDF"</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">_id_str</span> <span class="o">=</span> <span class="s2">&quot;RDKit&quot;</span>
+                    <span class="n">_id_str</span> <span class="o">=</span> <span class="s2">"RDKit"</span>
 
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">energy_as_submitted</span><span class="p">,</span> <span class="n">unit_as_submitted</span><span class="p">,</span> <span class="n">energy</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="p">(</span>
@@ -755,28 +755,28 @@
                     <span class="p">)</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Extraction of energy from </span><span class="si">{</span><span class="n">_id_str</span><span class="si">}</span><span class="s2"> mol failed for conformer with &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">.&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Extraction of energy from </span><span class="si">{</span><span class="n">_id_str</span><span class="si">}</span><span class="s2"> mol failed for conformer with "</span>
+                        <span class="sa">f</span><span class="s2">"index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">."</span>
                     <span class="p">)</span>
-                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                            <span class="sa">f</span><span class="s2">&quot;Extraction of energy from </span><span class="si">{</span><span class="n">_id_str</span><span class="si">}</span><span class="s2"> mol resulted in None for &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">.&quot;</span>
+                            <span class="sa">f</span><span class="s2">"Extraction of energy from </span><span class="si">{</span><span class="n">_id_str</span><span class="si">}</span><span class="s2"> mol resulted in None for "</span>
+                            <span class="sa">f</span><span class="s2">"conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">."</span>
                         <span class="p">)</span>
-                        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                        <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Extraction of energy from </span><span class="si">{</span><span class="n">_id_str</span><span class="si">}</span><span class="s2"> &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;mol successful for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">,</span>
+                            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Extraction of energy from </span><span class="si">{</span><span class="n">_id_str</span><span class="si">}</span><span class="s2"> "</span>
+                            <span class="sa">f</span><span class="s2">"mol successful for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
                         <span class="p">)</span>
 
             <span class="c1"># Save data</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_input_energies_n</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">energy_as_submitted</span><span class="p">,</span> <span class="n">unit_as_submitted</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">energies_n</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">energy</span><span class="p">,</span> <span class="s2">&quot;kj_mol&quot;</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">energies_n</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">energy</span><span class="p">,</span> <span class="s2">"kj_mol"</span><span class="p">))</span>
             <span class="k">if</span> <span class="n">energy</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">is_valid</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
 
@@ -788,13 +788,13 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">render_mol</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">idx_type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">in_3D</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">image_size</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">PngImagePlugin</span><span class="o">.</span><span class="n">PngImageFile</span><span class="p">,</span> <span class="n">ipywidgets</span><span class="o">.</span><span class="n">VBox</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Display the molecule in a Jupyter notebook, optionally with atom or bond indices added</span>
+<span class="w">        </span><span class="sd">"""Display the molecule in a Jupyter notebook, optionally with atom or bond indices added</span>
 <span class="sd">        to the structure.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        idx_type : Optional[str]</span>
-<span class="sd">            The type of indices to add to the structure, either &quot;atom&quot;, &quot;bond&quot;, or ``None``.</span>
+<span class="sd">            The type of indices to add to the structure, either "atom", "bond", or ``None``.</span>
 <span class="sd">        in_3D : bool</span>
 <span class="sd">            Whether to display the molecule in 3D (``True``) or as a 2D depiction (``False``).</span>
 <span class="sd">        image_size : Tuple[int, int]</span>
@@ -804,7 +804,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        Union[PngImagePlugin.PngImageFile, ipywidgets.VBox]</span>
 <span class="sd">            A 2D or 3D depiction of the molecule, either as an image or an interactive 3D view.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">in_3D</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="c1"># Get all MOL blocks of the conformers</span>
             <span class="n">mol_blocks</span> <span class="o">=</span> <span class="p">[]</span>
@@ -827,10 +827,10 @@
         <span class="n">options</span><span class="o">.</span><span class="n">setAnnotationColour</span><span class="p">((</span><span class="mi">0</span> <span class="o">/</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span> <span class="o">/</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span> <span class="o">/</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">140</span> <span class="o">/</span> <span class="mi">255</span><span class="p">))</span>
 
         <span class="c1"># Add indices</span>
-        <span class="k">if</span> <span class="n">idx_type</span> <span class="o">==</span> <span class="s2">&quot;atom&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">idx_type</span> <span class="o">==</span> <span class="s2">"atom"</span><span class="p">:</span>
             <span class="n">options</span><span class="o">.</span><span class="n">addAtomIndices</span> <span class="o">=</span> <span class="kc">True</span>
             <span class="n">options</span><span class="o">.</span><span class="n">addBondIndices</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">elif</span> <span class="n">idx_type</span> <span class="o">==</span> <span class="s2">&quot;bond&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">idx_type</span> <span class="o">==</span> <span class="s2">"bond"</span><span class="p">:</span>
             <span class="n">options</span><span class="o">.</span><span class="n">addAtomIndices</span> <span class="o">=</span> <span class="kc">False</span>
             <span class="n">options</span><span class="o">.</span><span class="n">addBondIndices</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">else</span><span class="p">:</span>
@@ -845,7 +845,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">prune_ensemble_by_energy</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">energy_cutoff</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="nb">str</span><span class="p">],</span> <span class="n">_called_from</span><span class="p">:</span> <span class="nb">str</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Remove conformers from the ensemble that have a relative energy above a certain cutoff</span>
+<span class="w">        </span><span class="sd">"""Remove conformers from the ensemble that have a relative energy above a certain cutoff</span>
 <span class="sd">        value.</span>
 
 <span class="sd">        Parameters</span>
@@ -856,36 +856,36 @@
 <span class="sd">        _called_from : str</span>
 <span class="sd">            The name of the method from which this method was called. This is only used for</span>
 <span class="sd">            logging purposes.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if energies are available</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">energies_n_read</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;The molecule vault does not contain energy information on the individual &quot;</span>
-                <span class="s2">&quot;conformers. Therefore, the conformer ensemble cannot be pruned. Read in energies &quot;</span>
-                <span class="s2">&quot;through the input file (read_input() method) or calculate the energies from &quot;</span>
-                <span class="s2">&quot;scratch (calculate_electronic_structure() method) before requesting pruning.&quot;</span>
+                <span class="s2">"The molecule vault does not contain energy information on the individual "</span>
+                <span class="s2">"conformers. Therefore, the conformer ensemble cannot be pruned. Read in energies "</span>
+                <span class="s2">"through the input file (read_input() method) or calculate the energies from "</span>
+                <span class="s2">"scratch (calculate_electronic_structure() method) before requesting pruning."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Check input type</span>
         <span class="n">_inpt</span><span class="p">:</span> <span class="n">Any</span>
         <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">energy_cutoff</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_inpt</span> <span class="o">!=</span> <span class="nb">tuple</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;Invalid input to &#39;prune_by_energy&#39;: must be of type tuple &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="s2">"Invalid input to 'prune_by_energy': must be of type tuple "</span>
+                <span class="sa">f</span><span class="s2">"but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">energy_cutoff</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;Invalid input to &#39;prune_by_energy&#39;: must be a 2-tuple &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;but obtained a tuple of length </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">energy_cutoff</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="s2">"Invalid input to 'prune_by_energy': must be a 2-tuple "</span>
+                <span class="sa">f</span><span class="s2">"but obtained a tuple of length </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">energy_cutoff</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="n">cutoff_value</span> <span class="o">=</span> <span class="n">energy_cutoff</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">unit</span> <span class="o">=</span> <span class="n">energy_cutoff</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
@@ -893,33 +893,33 @@
         <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">cutoff_value</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cutoff_value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;Invalid input to &#39;prune_by_energy&#39;: the first entry of the 2-tuple must be of &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;type int or float but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="s2">"Invalid input to 'prune_by_energy': the first entry of the 2-tuple must be of "</span>
+                <span class="sa">f</span><span class="s2">"type int or float but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">unit</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;Invalid input to &#39;prune_by_energy&#39;: the second entry of the 2-tuple must be of &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;type str but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="s2">"Invalid input to 'prune_by_energy': the second entry of the 2-tuple must be of "</span>
+                <span class="sa">f</span><span class="s2">"type str but obtained </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Handle energy input (check unit and convert to kJ/mol)</span>
-        <span class="n">_energy_value_pair</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">cutoff_value</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">_energy_value_pair</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cutoff_value</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">cutoff_value_</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="n">extract_energy_from_string</span><span class="p">(</span><span class="n">line</span><span class="o">=</span><span class="n">_energy_value_pair</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Reading of input to &#39;prune_by_energy&#39; failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">.&quot;</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Reading of input to 'prune_by_energy' failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">."</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
 
         <span class="c1"># Get relative energies</span>
         <span class="n">rel_energies</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_relative_energies</span><span class="p">()</span>
@@ -929,22 +929,22 @@
             <span class="k">if</span> <span class="n">rel_energy</span> <span class="o">&gt;</span> <span class="n">cutoff_value_</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">is_valid</span><span class="p">[</span><span class="n">conf_idx</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
                 <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Conformer pruning: the conformer with &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> has a relative energy of </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">rel_energy</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kJ/mol and &quot;</span>
-                    <span class="s2">&quot;was therefore set to be invalid.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Conformer pruning: the conformer with "</span>
+                    <span class="sa">f</span><span class="s2">"index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> has a relative energy of </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">rel_energy</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kJ/mol and "</span>
+                    <span class="s2">"was therefore set to be invalid."</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Conformer pruning: the conformer with &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> has a relative energy of </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">rel_energy</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kJ/mol and &quot;</span>
-                    <span class="s2">&quot;was therefore kept valid.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_called_from</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Conformer pruning: the conformer with "</span>
+                    <span class="sa">f</span><span class="s2">"index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> has a relative energy of </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">rel_energy</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kJ/mol and "</span>
+                    <span class="s2">"was therefore kept valid."</span>
                 <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="MolVault.compare_conformers">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.molecule_vault.MolVault.compare_conformers">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compare_conformers</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if all conformers in the molecule vault are identical by substructure matching.</span>
+<span class="w">        </span><span class="sd">"""Check if all conformers in the molecule vault are identical by substructure matching.</span>
 
 <span class="sd">        This is done by comparing all conformers to the first conformer in the molecule vault. If</span>
 <span class="sd">        a mismatch is found, a warning is logged but no further actions are taken. However, such</span>
@@ -953,8 +953,8 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="n">_found_mismatch</span> <span class="o">=</span> <span class="kc">False</span>
 
@@ -967,27 +967,27 @@
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">match</span><span class="p">)</span> <span class="o">!=</span> <span class="n">ref_n_atoms</span><span class="p">:</span>
                 <span class="n">_found_mismatch</span> <span class="o">=</span> <span class="kc">True</span>
                 <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">The conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> does not match &quot;</span>
-                    <span class="s2">&quot;the conformer with index 0. Ensure that all conformers represent the same &quot;</span>
-                    <span class="s2">&quot;molecule and that this mismatch will not break downstream tasks.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">The conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> does not match "</span>
+                    <span class="s2">"the conformer with index 0. Ensure that all conformers represent the same "</span>
+                    <span class="s2">"molecule and that this mismatch will not break downstream tasks."</span>
                 <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">_found_mismatch</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">All conformers in the molecule vault are &quot;</span>
-                <span class="s2">&quot;identical as determined by substructure matching.&quot;</span>
+                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">All conformers in the molecule vault are "</span>
+                <span class="s2">"identical as determined by substructure matching."</span>
             <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="MolVault.clean_properties">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.molecule_vault.MolVault.clean_properties">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">clean_properties</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Remove undesired properties from the atom and bond objects of the molecule objects.</span>
+<span class="w">        </span><span class="sd">"""Remove undesired properties from the atom and bond objects of the molecule objects.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">mol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">:</span>
             <span class="c1"># Atoms</span>
             <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
@@ -1005,7 +1005,7 @@
 <div class="viewcode-block" id="MolVault.clear_feature_cache_">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.molecule_vault.MolVault.clear_feature_cache_">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">clear_feature_cache_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feature_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">origins</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Remove cached feature data from the individual atom and bond feature caches.</span>
+<span class="w">        </span><span class="sd">"""Remove cached feature data from the individual atom and bond feature caches.</span>
 
 <span class="sd">        The ``feature_type`` and ``origins``parameters define which cached features are removed. If</span>
 <span class="sd">        ``origins`` is ``None``, all cached features are removed. For atoms, the caches for the</span>
@@ -1017,7 +1017,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        feature_type : str</span>
-<span class="sd">            The type of the feature(s) to be cleared, either &quot;atom&quot; or &quot;bond&quot;.</span>
+<span class="sd">            The type of the feature(s) to be cleared, either "atom" or "bond".</span>
 <span class="sd">        origins : Optional[List[str]]</span>
 <span class="sd">            A list of the names of the feature origins to be cleared. If ``None``, all cached</span>
 <span class="sd">            features are removed.</span>
@@ -1025,18 +1025,18 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Format size of molecule vault</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>  <span class="c1"># for type checker</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">&quot;smiles&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_type</span> <span class="o">==</span> <span class="s2">"smiles"</span><span class="p">:</span>
             <span class="n">_size</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">_size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span>
 
         <span class="c1"># Atoms</span>
-        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">&quot;atom&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">"atom"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_size</span><span class="p">):</span>
                 <span class="c1"># Remove all data</span>
                 <span class="k">if</span> <span class="n">origins</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1050,17 +1050,17 @@
                             <span class="n">atom</span><span class="o">.</span><span class="n">ClearProp</span><span class="p">(</span><span class="n">prop</span><span class="p">)</span>
 
                     <span class="n">_infmsg</span> <span class="o">=</span> <span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">All cached &#39;atom&#39; features were removed&quot;</span>
+                        <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">All cached 'atom' features were removed"</span>
                     <span class="p">)</span>
-                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">&quot;2D&quot;</span><span class="p">:</span>
-                        <span class="n">_infmsg</span> <span class="o">+=</span> <span class="s2">&quot;.&quot;</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">"2D"</span><span class="p">:</span>
+                        <span class="n">_infmsg</span> <span class="o">+=</span> <span class="s2">"."</span>
                     <span class="k">else</span><span class="p">:</span>
-                        <span class="n">_infmsg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span>
+                        <span class="n">_infmsg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span>
 
                 <span class="c1"># Remove selected data</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">for</span> <span class="n">origin</span> <span class="ow">in</span> <span class="n">origins</span><span class="p">:</span>
-                        <span class="n">_pattern</span> <span class="o">=</span> <span class="sa">rf</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">(2|3)D-</span><span class="si">{</span><span class="n">feature_type</span><span class="si">}</span><span class="s2">-&quot;</span>
+                        <span class="n">_pattern</span> <span class="o">=</span> <span class="sa">rf</span><span class="s2">"</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">(2|3)D-</span><span class="si">{</span><span class="n">feature_type</span><span class="si">}</span><span class="s2">-"</span>
 
                         <span class="c1"># Cache of the actual molecule</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">atom_feature_cache_n</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
@@ -1090,16 +1090,16 @@
                                     <span class="n">atom</span><span class="o">.</span><span class="n">ClearProp</span><span class="p">(</span><span class="n">prop</span><span class="p">)</span>
 
                         <span class="n">_infmsg</span> <span class="o">=</span> <span class="p">(</span>
-                            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">&#39;Atom&#39; features calculated &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;with &#39;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">&#39; were removed&quot;</span>
+                            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">'Atom' features calculated "</span>
+                            <span class="sa">f</span><span class="s2">"with '</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">' were removed"</span>
                         <span class="p">)</span>
-                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">&quot;2D&quot;</span><span class="p">:</span>
-                            <span class="n">_infmsg</span> <span class="o">+=</span> <span class="s2">&quot;.&quot;</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">"2D"</span><span class="p">:</span>
+                            <span class="n">_infmsg</span> <span class="o">+=</span> <span class="s2">"."</span>
                         <span class="k">else</span><span class="p">:</span>
-                            <span class="n">_infmsg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span>
+                            <span class="n">_infmsg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span>
 
         <span class="c1"># Bonds</span>
-        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">&quot;bond&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">"bond"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_size</span><span class="p">):</span>
                 <span class="c1"># Remove all data</span>
                 <span class="k">if</span> <span class="n">origins</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1111,19 +1111,19 @@
                             <span class="n">bond</span><span class="o">.</span><span class="n">ClearProp</span><span class="p">(</span><span class="n">prop</span><span class="p">)</span>
 
                     <span class="n">_infmsg</span> <span class="o">=</span> <span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">All cached &#39;bond&#39; features were removed&quot;</span>
+                        <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">All cached 'bond' features were removed"</span>
                     <span class="p">)</span>
-                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">&quot;2D&quot;</span><span class="p">:</span>
-                        <span class="n">_infmsg</span> <span class="o">+=</span> <span class="s2">&quot;.&quot;</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">"2D"</span><span class="p">:</span>
+                        <span class="n">_infmsg</span> <span class="o">+=</span> <span class="s2">"."</span>
                     <span class="k">else</span><span class="p">:</span>
-                        <span class="n">_infmsg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span>
+                        <span class="n">_infmsg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span>
 
                 <span class="c1"># Remove selected data</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">for</span> <span class="n">origin</span> <span class="ow">in</span> <span class="n">origins</span><span class="p">:</span>
-                        <span class="n">_pattern</span> <span class="o">=</span> <span class="sa">rf</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">(2|3)D-</span><span class="si">{</span><span class="n">feature_type</span><span class="si">}</span><span class="s2">-&quot;</span>
+                        <span class="n">_pattern</span> <span class="o">=</span> <span class="sa">rf</span><span class="s2">"</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">(2|3)D-</span><span class="si">{</span><span class="n">feature_type</span><span class="si">}</span><span class="s2">-"</span>
 
-                        <span class="c1"># Cache of the actual molecule (other caches don&#39;t exist for bonds)</span>
+                        <span class="c1"># Cache of the actual molecule (other caches don't exist for bonds)</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">bond_feature_cache</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
                             <span class="n">name</span><span class="p">:</span> <span class="n">data</span>
                             <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bond_feature_cache</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
@@ -1137,13 +1137,13 @@
                                     <span class="n">bond</span><span class="o">.</span><span class="n">ClearProp</span><span class="p">(</span><span class="n">prop</span><span class="p">)</span>
 
                         <span class="n">_infmsg</span> <span class="o">=</span> <span class="p">(</span>
-                            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">&#39;Bond&#39; features calculated &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;with &#39;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">&#39; were removed&quot;</span>
+                            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">'Bond' features calculated "</span>
+                            <span class="sa">f</span><span class="s2">"with '</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">' were removed"</span>
                         <span class="p">)</span>
-                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">&quot;2D&quot;</span><span class="p">:</span>
-                            <span class="n">_infmsg</span> <span class="o">+=</span> <span class="s2">&quot;.&quot;</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">"2D"</span><span class="p">:</span>
+                            <span class="n">_infmsg</span> <span class="o">+=</span> <span class="s2">"."</span>
                         <span class="k">else</span><span class="p">:</span>
-                            <span class="n">_infmsg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span>
+                            <span class="n">_infmsg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span>
 
         <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">_infmsg</span><span class="p">)</span>
 
@@ -1151,11 +1151,11 @@
         <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_size</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 
-            <span class="n">_infmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">All cached &#39;global&#39; features were removed&quot;</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">&quot;2D&quot;</span><span class="p">:</span>
-                <span class="n">_infmsg</span> <span class="o">+=</span> <span class="s2">&quot;.&quot;</span>
+            <span class="n">_infmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">All cached 'global' features were removed"</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">"2D"</span><span class="p">:</span>
+                <span class="n">_infmsg</span> <span class="o">+=</span> <span class="s2">"."</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">_infmsg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="n">_infmsg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">."</span>
 
         <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">_infmsg</span><span class="p">)</span></div>
 
@@ -1165,7 +1165,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">update_boltzmann_weights</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">temperature</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">ignore_invalid</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Update the ``boltzmann_weights`` attribute of the ``MolVault`` object based on</span>
+<span class="w">        </span><span class="sd">"""Update the ``boltzmann_weights`` attribute of the ``MolVault`` object based on</span>
 <span class="sd">        ``energies_n`` by calculating the Boltzmann weights at a given temperature.</span>
 
 <span class="sd">        Parameters</span>
@@ -1180,27 +1180,27 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Check for invalid conformers</span>
         <span class="n">_invalid_counter</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">for</span> <span class="n">conf_idx</span><span class="p">,</span> <span class="n">valid</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">is_valid</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">valid</span> <span class="ow">is</span> <span class="kc">False</span> <span class="ow">and</span> <span class="n">ignore_invalid</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
                 <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">The conformer with index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> is &quot;</span>
-                    <span class="s2">&quot;invalid and the ignoring of invalid conformers was requested. Therefore, &quot;</span>
-                    <span class="s2">&quot;this conformer is ignored in the calculation of the Boltzmann weights and &quot;</span>
-                    <span class="s2">&quot;will have a Boltzmann weight of None.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">The conformer with index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> is "</span>
+                    <span class="s2">"invalid and the ignoring of invalid conformers was requested. Therefore, "</span>
+                    <span class="s2">"this conformer is ignored in the calculation of the Boltzmann weights and "</span>
+                    <span class="s2">"will have a Boltzmann weight of None."</span>
                 <span class="p">)</span>
                 <span class="n">_invalid_counter</span> <span class="o">+=</span> <span class="mi">1</span>
 
             <span class="k">elif</span> <span class="n">valid</span> <span class="ow">is</span> <span class="kc">False</span> <span class="ow">and</span> <span class="n">ignore_invalid</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
                 <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">The conformer with index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> is &quot;</span>
-                    <span class="s2">&quot;invalid and the ignoring of invalid conformers was not requested. Therefore, &quot;</span>
-                    <span class="s2">&quot;Boltzmann weights will not be computed and will be set to None for &quot;</span>
-                    <span class="s2">&quot;all conformers.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">The conformer with index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> is "</span>
+                    <span class="s2">"invalid and the ignoring of invalid conformers was not requested. Therefore, "</span>
+                    <span class="s2">"Boltzmann weights will not be computed and will be set to None for "</span>
+                    <span class="s2">"all conformers."</span>
                 <span class="p">)</span>
                 <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>  <span class="c1"># for type checker</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">boltzmann_weights</span> <span class="o">=</span> <span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
@@ -1209,8 +1209,8 @@
         <span class="c1"># Check if all conformers are invalid</span>
         <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">is_valid</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="kc">False</span><span class="p">}:</span>
             <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">All conformers in the ensemble are invalid. &quot;</span>
-                <span class="s2">&quot;Therefore, Boltzmann weights will be set to None for all conformers.&quot;</span>
+                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">All conformers in the ensemble are invalid. "</span>
+                <span class="s2">"Therefore, Boltzmann weights will be set to None for all conformers."</span>
             <span class="p">)</span>
             <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>  <span class="c1"># for type checker</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">boltzmann_weights</span> <span class="o">=</span> <span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
@@ -1234,9 +1234,9 @@
             <span class="nb">round</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">==</span> <span class="nb">float</span> <span class="k">else</span> <span class="n">w</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">boltzmann_weights</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
         <span class="p">]</span>
         <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Boltzmann weights were calculated at &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">temperature</span><span class="si">}</span><span class="s2"> K. </span><span class="si">{</span><span class="n">_invalid_counter</span><span class="si">}</span><span class="s2"> out of the </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> conformers were invalid &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;and were ignored in the calculation.</span><span class="se">\n</span><span class="s2">Boltzmann weights: </span><span class="si">{</span><span class="n">_formatted_weights</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Boltzmann weights were calculated at "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">temperature</span><span class="si">}</span><span class="s2"> K. </span><span class="si">{</span><span class="n">_invalid_counter</span><span class="si">}</span><span class="s2"> out of the </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> conformers were invalid "</span>
+            <span class="sa">f</span><span class="s2">"and were ignored in the calculation.</span><span class="se">\n</span><span class="s2">Boltzmann weights: </span><span class="si">{</span><span class="n">_formatted_weights</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span></div>
 
 
@@ -1245,7 +1245,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_render_mol_3D</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">mol_blocks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">idx_type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">image_size</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ipywidgets</span><span class="o">.</span><span class="n">VBox</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Render an interactive 3D view of one or an ensemble of conformers in a Jupyter</span>
+<span class="w">        </span><span class="sd">"""Render an interactive 3D view of one or an ensemble of conformers in a Jupyter</span>
 <span class="sd">        notebook with optional atom or bond indices added to the structure.</span>
 
 <span class="sd">        Parameters</span>
@@ -1253,7 +1253,7 @@
 <span class="sd">        mol_blocks : List[str]</span>
 <span class="sd">            A list of MOL blocks for all conformers in the molecule vault.</span>
 <span class="sd">        idx_type : Optional[str]</span>
-<span class="sd">            The type of indices to add to the structure, either &quot;atom&quot;, &quot;bond&quot;, or ``None``.</span>
+<span class="sd">            The type of indices to add to the structure, either "atom", "bond", or ``None``.</span>
 <span class="sd">        image_size : Tuple[int, int]</span>
 <span class="sd">            The size of the generated image in pixels as a 2-tuple.</span>
 
@@ -1262,7 +1262,7 @@
 <span class="sd">        ipywidgets.VBox</span>
 <span class="sd">            A VBox widget containing the interactive 3D viewer, a slider to select the conformer,</span>
 <span class="sd">            and printed information about the currently displayed conformer.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Get widgets</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>  <span class="c1"># for type checker</span>
 
@@ -1273,29 +1273,29 @@
             <span class="nb">min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
             <span class="nb">max</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
             <span class="n">step</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Conformer index:&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Conformer index:"</span><span class="p">,</span>
             <span class="n">continuous_update</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">orientation</span><span class="o">=</span><span class="s2">&quot;horizontal&quot;</span><span class="p">,</span>
+            <span class="n">orientation</span><span class="o">=</span><span class="s2">"horizontal"</span><span class="p">,</span>
             <span class="n">readout</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="n">readout_format</span><span class="o">=</span><span class="s2">&quot;d&quot;</span><span class="p">,</span>
-            <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;description_width&quot;</span><span class="p">:</span> <span class="s2">&quot;100px&quot;</span><span class="p">},</span>
-            <span class="n">layout</span><span class="o">=</span><span class="n">ipywidgets</span><span class="o">.</span><span class="n">Layout</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="s2">&quot;600px&quot;</span><span class="p">),</span>
+            <span class="n">readout_format</span><span class="o">=</span><span class="s2">"d"</span><span class="p">,</span>
+            <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"description_width"</span><span class="p">:</span> <span class="s2">"100px"</span><span class="p">},</span>
+            <span class="n">layout</span><span class="o">=</span><span class="n">ipywidgets</span><span class="o">.</span><span class="n">Layout</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="s2">"600px"</span><span class="p">),</span>
         <span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">_make_view</span><span class="p">(</span><span class="n">conformer_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;Create and display a 3D viewer for a specific conformer.&quot;&quot;&quot;</span>
+<span class="w">            </span><span class="sd">"""Create and display a 3D viewer for a specific conformer."""</span>
             <span class="n">mol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">[</span><span class="n">conformer_idx</span><span class="p">]</span>
 
             <span class="c1"># Create 3D viewer</span>
             <span class="n">viewer</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">image_size</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">height</span><span class="o">=</span><span class="n">image_size</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-            <span class="n">viewer</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">mol_blocks</span><span class="p">[</span><span class="n">conformer_idx</span><span class="p">],</span> <span class="s2">&quot;mol&quot;</span><span class="p">)</span>
-            <span class="n">viewer</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">&quot;stick&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;colorscheme&quot;</span><span class="p">:</span> <span class="s2">&quot;default&quot;</span><span class="p">}})</span>
+            <span class="n">viewer</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">mol_blocks</span><span class="p">[</span><span class="n">conformer_idx</span><span class="p">],</span> <span class="s2">"mol"</span><span class="p">)</span>
+            <span class="n">viewer</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"colorscheme"</span><span class="p">:</span> <span class="s2">"default"</span><span class="p">}})</span>
 
             <span class="c1"># Add atom or bond indices as labels if requested</span>
             <span class="k">if</span> <span class="n">idx_type</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">pass</span>
 
-            <span class="k">elif</span> <span class="n">idx_type</span> <span class="o">==</span> <span class="s2">&quot;atom&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">idx_type</span> <span class="o">==</span> <span class="s2">"atom"</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
                     <span class="n">atom_idx</span> <span class="o">=</span> <span class="n">atom</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()</span>
                     <span class="n">pos</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetConformer</span><span class="p">()</span><span class="o">.</span><span class="n">GetAtomPosition</span><span class="p">(</span><span class="n">atom_idx</span><span class="p">)</span>
@@ -1303,31 +1303,31 @@
                     <span class="n">viewer</span><span class="o">.</span><span class="n">addLabel</span><span class="p">(</span>
                         <span class="nb">str</span><span class="p">(</span><span class="n">atom_idx</span><span class="p">),</span>
                         <span class="p">{</span>
-                            <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">pos</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">pos</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">pos</span><span class="o">.</span><span class="n">z</span><span class="p">},</span>
-                            <span class="s2">&quot;showBackground&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                            <span class="s2">&quot;fontColor&quot;</span><span class="p">:</span> <span class="s2">&quot;black&quot;</span><span class="p">,</span>
-                            <span class="s2">&quot;fontSize&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">image_size</span><span class="p">)</span> <span class="o">//</span> <span class="mi">27</span><span class="p">,</span>
+                            <span class="s2">"position"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">pos</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">pos</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="n">pos</span><span class="o">.</span><span class="n">z</span><span class="p">},</span>
+                            <span class="s2">"showBackground"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                            <span class="s2">"fontColor"</span><span class="p">:</span> <span class="s2">"black"</span><span class="p">,</span>
+                            <span class="s2">"fontSize"</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">image_size</span><span class="p">)</span> <span class="o">//</span> <span class="mi">27</span><span class="p">,</span>
                         <span class="p">},</span>
                     <span class="p">)</span>
 
-            <span class="k">elif</span> <span class="n">idx_type</span> <span class="o">==</span> <span class="s2">&quot;bond&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">idx_type</span> <span class="o">==</span> <span class="s2">"bond"</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">bond</span> <span class="ow">in</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetBonds</span><span class="p">():</span>
                     <span class="n">bond_idx</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()</span>
                     <span class="n">pos1</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetConformer</span><span class="p">()</span><span class="o">.</span><span class="n">GetAtomPosition</span><span class="p">(</span><span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtomIdx</span><span class="p">())</span>
                     <span class="n">pos2</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetConformer</span><span class="p">()</span><span class="o">.</span><span class="n">GetAtomPosition</span><span class="p">(</span><span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtomIdx</span><span class="p">())</span>
                     <span class="n">mid_pos</span> <span class="o">=</span> <span class="p">{</span>
-                        <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">pos1</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">pos2</span><span class="o">.</span><span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
-                        <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">pos1</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">pos2</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
-                        <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">pos1</span><span class="o">.</span><span class="n">z</span> <span class="o">+</span> <span class="n">pos2</span><span class="o">.</span><span class="n">z</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+                        <span class="s2">"x"</span><span class="p">:</span> <span class="p">(</span><span class="n">pos1</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">pos2</span><span class="o">.</span><span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+                        <span class="s2">"y"</span><span class="p">:</span> <span class="p">(</span><span class="n">pos1</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">pos2</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+                        <span class="s2">"z"</span><span class="p">:</span> <span class="p">(</span><span class="n">pos1</span><span class="o">.</span><span class="n">z</span> <span class="o">+</span> <span class="n">pos2</span><span class="o">.</span><span class="n">z</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
                     <span class="p">}</span>
 
                     <span class="n">viewer</span><span class="o">.</span><span class="n">addLabel</span><span class="p">(</span>
                         <span class="nb">str</span><span class="p">(</span><span class="n">bond_idx</span><span class="p">),</span>
                         <span class="p">{</span>
-                            <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="n">mid_pos</span><span class="p">,</span>
-                            <span class="s2">&quot;showBackground&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                            <span class="s2">&quot;fontColor&quot;</span><span class="p">:</span> <span class="s2">&quot;black&quot;</span><span class="p">,</span>
-                            <span class="s2">&quot;fontSize&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">image_size</span><span class="p">)</span> <span class="o">//</span> <span class="mi">27</span><span class="p">,</span>
+                            <span class="s2">"position"</span><span class="p">:</span> <span class="n">mid_pos</span><span class="p">,</span>
+                            <span class="s2">"showBackground"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                            <span class="s2">"fontColor"</span><span class="p">:</span> <span class="s2">"black"</span><span class="p">,</span>
+                            <span class="s2">"fontSize"</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">image_size</span><span class="p">)</span> <span class="o">//</span> <span class="mi">27</span><span class="p">,</span>
                         <span class="p">},</span>
                     <span class="p">)</span>
 
@@ -1335,14 +1335,14 @@
             <span class="n">viewer</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">_make_print</span><span class="p">(</span><span class="n">conformer_idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;Print information for a specific conformer.&quot;&quot;&quot;</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Is valid:           </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">is_valid</span><span class="p">[</span><span class="n">conformer_idx</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="sd">"""Print information for a specific conformer."""</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Is valid:           </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">is_valid</span><span class="p">[</span><span class="n">conformer_idx</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">energies_n_read</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
                 <span class="n">rel_energies</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_relative_energies</span><span class="p">()</span>
                 <span class="n">rel_energy</span> <span class="o">=</span> <span class="n">rel_energies</span><span class="p">[</span><span class="n">conformer_idx</span><span class="p">]</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Relative energy:    </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">rel_energy</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kJ/mol&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Relative energy:    </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">rel_energy</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kJ/mol"</span><span class="p">)</span>
                 <span class="nb">print</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Energy rank index:  </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="n">rel_energies</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">conformer_idx</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Energy rank index:  </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="n">rel_energies</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">conformer_idx</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
 
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">boltzmann_weights</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
@@ -1350,16 +1350,16 @@
                 <span class="n">weight</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">boltzmann_weights</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">conformer_idx</span><span class="p">]</span>
                 <span class="k">if</span> <span class="n">weight</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Boltzmann weight:   </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">weight</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="si">}</span><span class="s2"> (at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">boltzmann_weights</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> K)&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Boltzmann weight:   </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">weight</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="si">}</span><span class="s2"> (at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">boltzmann_weights</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> K)"</span>
                     <span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Boltzmann weight:   </span><span class="si">{</span><span class="n">weight</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Boltzmann weight:   </span><span class="si">{</span><span class="n">weight</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">_update_conformer</span><span class="p">(</span><span class="n">change_request</span><span class="p">:</span> <span class="n">traitlets</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">bunch</span><span class="o">.</span><span class="n">Bunch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;Update the viewer and the print output to display new information based on the</span>
+<span class="w">            </span><span class="sd">"""Update the viewer and the print output to display new information based on the</span>
 <span class="sd">            slider value.</span>
-<span class="sd">            &quot;&quot;&quot;</span>
-            <span class="n">conformer_idx</span> <span class="o">=</span> <span class="n">change_request</span><span class="p">[</span><span class="s2">&quot;new&quot;</span><span class="p">]</span>
+<span class="sd">            """</span>
+            <span class="n">conformer_idx</span> <span class="o">=</span> <span class="n">change_request</span><span class="p">[</span><span class="s2">"new"</span><span class="p">]</span>
 
             <span class="k">with</span> <span class="n">viewer_output</span><span class="p">:</span>
                 <span class="n">viewer_output</span><span class="o">.</span><span class="n">clear_output</span><span class="p">(</span><span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -1370,7 +1370,7 @@
                 <span class="n">_make_print</span><span class="p">(</span><span class="n">conformer_idx</span><span class="o">=</span><span class="n">conformer_idx</span><span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">_init_viewer</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;Initialize the viewer and the print output.&quot;&quot;&quot;</span>
+<span class="w">            </span><span class="sd">"""Initialize the viewer and the print output."""</span>
             <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>  <span class="c1"># Required for visualizing vaults with only one conformer</span>
 
             <span class="k">with</span> <span class="n">viewer_output</span><span class="p">:</span>
@@ -1382,7 +1382,7 @@
                 <span class="n">_make_print</span><span class="p">(</span><span class="n">conformer_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
         <span class="c1"># Build controls</span>
-        <span class="n">slider</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="n">_update_conformer</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">)</span>
+        <span class="n">slider</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="n">_update_conformer</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s2">"value"</span><span class="p">)</span>
         <span class="n">controls</span> <span class="o">=</span> <span class="n">ipywidgets</span><span class="o">.</span><span class="n">VBox</span><span class="p">([</span><span class="n">slider</span><span class="p">,</span> <span class="n">print_output</span><span class="p">,</span> <span class="n">viewer_output</span><span class="p">])</span>
 
         <span class="c1"># Initialize the viewer and print output (done in a separate thread to work-around a js</span>
@@ -1397,13 +1397,13 @@
 <div class="viewcode-block" id="MolVault._get_relative_energies">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.molecule_vault.MolVault._get_relative_energies">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_relative_energies</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the relative energies of the conformers in kJ/mol.</span>
+<span class="w">        </span><span class="sd">"""Get the relative energies of the conformers in kJ/mol.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        NDArray[np.float64]</span>
 <span class="sd">            The relative energies in kJ/mol.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">energies</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">energy</span> <span class="k">for</span> <span class="n">energy</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">energies_n</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
         <span class="n">min_energy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">energies</span><span class="p">)</span>
         <span class="n">rel_energies</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">=</span> <span class="n">energies</span> <span class="o">-</span> <span class="n">min_energy</span>
@@ -1416,7 +1416,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_extract_energy_from_xyz_block</span><span class="p">(</span>
         <span class="n">xyz_block</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the energy from the second line of an XYZ block.</span>
+<span class="w">        </span><span class="sd">"""Read the energy from the second line of an XYZ block.</span>
 
 <span class="sd">        If the energy cannot be extracted, ``None`` is returned.</span>
 
@@ -1436,8 +1436,8 @@
 <span class="sd">            * an error message.</span>
 
 <span class="sd">            The error message is ``None`` if the extraction was successful.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">second_line</span> <span class="o">=</span> <span class="n">xyz_block</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">second_line</span> <span class="o">=</span> <span class="n">xyz_block</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
         <span class="n">energy_as_submitted</span><span class="p">,</span> <span class="n">unit_as_submitted</span><span class="p">,</span> <span class="n">energy</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="n">extract_energy_from_string</span><span class="p">(</span>
             <span class="n">line</span><span class="o">=</span><span class="n">second_line</span>
         <span class="p">)</span>
@@ -1450,9 +1450,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_extract_energy_from_mol_object</span><span class="p">(</span>
         <span class="n">mol</span><span class="p">:</span> <span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the energy from the properties of an RDKit molecule object.</span>
+<span class="w">        </span><span class="sd">"""Read the energy from the properties of an RDKit molecule object.</span>
 
-<span class="sd">        The energy is expected to be stored under the property name &quot;energy&quot;.</span>
+<span class="sd">        The energy is expected to be stored under the property name "energy".</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1470,7 +1470,7 @@
 <span class="sd">            * an error message.</span>
 
 <span class="sd">            The error message is ``None`` if the extraction was successful.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">energy_as_submitted</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">unit_as_submitted</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">energy</span> <span class="o">=</span> <span class="kc">None</span>
@@ -1479,7 +1479,7 @@
 
         <span class="k">for</span> <span class="n">prop</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetPropsAsDict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">prop</span> <span class="o">=</span> <span class="n">standardize_string</span><span class="p">(</span><span class="n">inp_data</span><span class="o">=</span><span class="n">prop</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">prop</span> <span class="o">==</span> <span class="s2">&quot;energy&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">prop</span> <span class="o">==</span> <span class="s2">"energy"</span><span class="p">:</span>
                 <span class="n">_found</span> <span class="o">=</span> <span class="kc">True</span>
                 <span class="n">energy_as_submitted</span><span class="p">,</span> <span class="n">unit_as_submitted</span><span class="p">,</span> <span class="n">energy</span><span class="p">,</span> <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
                     <span class="n">extract_energy_from_string</span><span class="p">(</span><span class="n">line</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
@@ -1487,7 +1487,7 @@
                 <span class="k">break</span>
 
         <span class="k">if</span> <span class="n">_found</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
-            <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">&quot;no property named &#39;energy&#39; was found in the RDKit mol object&quot;</span>
+            <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">"no property named 'energy' was found in the RDKit mol object"</span>
 
         <span class="k">return</span> <span class="n">energy_as_submitted</span><span class="p">,</span> <span class="n">unit_as_submitted</span><span class="p">,</span> <span class="n">energy</span><span class="p">,</span> <span class="n">_errmsg</span></div>
 </div>
@@ -1510,7 +1510,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -1527,7 +1527,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

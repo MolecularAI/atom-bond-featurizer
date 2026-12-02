@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide._bonafide_utils</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Utility methods for BONAFIDE.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Utility methods for BONAFIDE."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -299,7 +299,7 @@
 <div class="viewcode-block" id="_AtomBondFeaturizerUtils">
 <a class="viewcode-back" href="../../bonafide.html#bonafide._bonafide_utils._AtomBondFeaturizerUtils">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_AtomBondFeaturizerUtils</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Mixin class providing utility methods for BONAFIDE.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Mixin class providing utility methods for BONAFIDE."""</span>
 
     <span class="n">_atom_feature_indices_2D</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
     <span class="n">_atom_feature_indices_3D</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
@@ -315,7 +315,7 @@
 <div class="viewcode-block" id="_AtomBondFeaturizerUtils._check_is_initialized">
 <a class="viewcode-back" href="../../bonafide.html#bonafide._bonafide_utils._AtomBondFeaturizerUtils._check_is_initialized">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_is_initialized</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">error_message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the molecule vault is initialized.</span>
+<span class="w">        </span><span class="sd">"""Check if the molecule vault is initialized.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -326,36 +326,36 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;Read in a SMILES string or an input file with a single or an ensemble of &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;conformers before </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="s2">"Read in a SMILES string or an input file with a single or an ensemble of "</span>
+                <span class="sa">f</span><span class="s2">"conformers before </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_AtomBondFeaturizerUtils._check_is_2D">
 <a class="viewcode-back" href="../../bonafide.html#bonafide._bonafide_utils._AtomBondFeaturizerUtils._check_is_2D">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_is_2D</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">error_message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the molecule vault is of dimensionality &quot;2D&quot;.</span>
+<span class="w">        </span><span class="sd">"""Check if the molecule vault is of dimensionality "2D".</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        error_message : str</span>
 <span class="sd">            A string that is added to the final error message that is raised if the molecule</span>
-<span class="sd">            vault is of dimensionality &quot;2D&quot;.</span>
+<span class="sd">            vault is of dimensionality "2D".</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">&quot;2D&quot;</span><span class="p">:</span>
-            <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;The initialized molecule vault is of dimensionality &#39;2D&#39;. </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">&quot;</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">"2D"</span><span class="p">:</span>
+            <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"The initialized molecule vault is of dimensionality '2D'. </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_AtomBondFeaturizerUtils._check_is_of_type">
@@ -365,9 +365,9 @@
         <span class="n">expected_type</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span>
         <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
         <span class="n">parameter_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if a provided value is of a specific type.</span>
+<span class="w">        </span><span class="sd">"""Check if a provided value is of a specific type.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -378,22 +378,22 @@
 <span class="sd">        parameter_name : str</span>
 <span class="sd">            The name of the parameter that is checked.</span>
 <span class="sd">        prefix : str, optional</span>
-<span class="sd">            An optional prefix that is added to the error message, by default &quot;&quot;.</span>
+<span class="sd">            An optional prefix that is added to the error message, by default "".</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">type_dict</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="nb">str</span><span class="p">:</span> <span class="s2">&quot;str&quot;</span><span class="p">,</span>
-            <span class="nb">bool</span><span class="p">:</span> <span class="s2">&quot;bool&quot;</span><span class="p">,</span>
-            <span class="nb">int</span><span class="p">:</span> <span class="s2">&quot;int&quot;</span><span class="p">,</span>
-            <span class="nb">float</span><span class="p">:</span> <span class="s2">&quot;float&quot;</span><span class="p">,</span>
-            <span class="nb">list</span><span class="p">:</span> <span class="s2">&quot;list&quot;</span><span class="p">,</span>
-            <span class="nb">dict</span><span class="p">:</span> <span class="s2">&quot;dict&quot;</span><span class="p">,</span>
-            <span class="nb">tuple</span><span class="p">:</span> <span class="s2">&quot;tuple&quot;</span><span class="p">,</span>
-            <span class="kc">None</span><span class="p">:</span> <span class="s2">&quot;None&quot;</span><span class="p">,</span>
-            <span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">:</span> <span class="s2">&quot;rdkit.Chem.rdchem.Mol&quot;</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">:</span> <span class="s2">"str"</span><span class="p">,</span>
+            <span class="nb">bool</span><span class="p">:</span> <span class="s2">"bool"</span><span class="p">,</span>
+            <span class="nb">int</span><span class="p">:</span> <span class="s2">"int"</span><span class="p">,</span>
+            <span class="nb">float</span><span class="p">:</span> <span class="s2">"float"</span><span class="p">,</span>
+            <span class="nb">list</span><span class="p">:</span> <span class="s2">"list"</span><span class="p">,</span>
+            <span class="nb">dict</span><span class="p">:</span> <span class="s2">"dict"</span><span class="p">,</span>
+            <span class="nb">tuple</span><span class="p">:</span> <span class="s2">"tuple"</span><span class="p">,</span>
+            <span class="kc">None</span><span class="p">:</span> <span class="s2">"None"</span><span class="p">,</span>
+            <span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">:</span> <span class="s2">"rdkit.Chem.rdchem.Mol"</span><span class="p">,</span>
         <span class="p">}</span>
 
         <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">expected_type</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">list</span><span class="p">:</span>
@@ -402,29 +402,29 @@
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">expected_type</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">insert_str</span> <span class="o">=</span> <span class="n">type_dict</span><span class="p">[</span><span class="n">expected_type</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
         <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">expected_type</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="n">insert_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">type_dict</span><span class="p">[</span><span class="n">expected_type</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">}</span><span class="s2"> or </span><span class="si">{</span><span class="n">type_dict</span><span class="p">[</span><span class="n">expected_type</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">insert_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">type_dict</span><span class="p">[</span><span class="n">expected_type</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">}</span><span class="s2"> or </span><span class="si">{</span><span class="n">type_dict</span><span class="p">[</span><span class="n">expected_type</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">insert_str</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">type_dict</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">expected_type</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
-            <span class="n">insert_str</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;, or </span><span class="si">{</span><span class="n">type_dict</span><span class="p">[</span><span class="n">expected_type</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">insert_str</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">type_dict</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">expected_type</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+            <span class="n">insert_str</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">", or </span><span class="si">{</span><span class="n">type_dict</span><span class="p">[</span><span class="n">expected_type</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span><span class="si">}</span><span class="s2">"</span>
 
-        <span class="k">if</span> <span class="n">prefix</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
-            <span class="n">prefix</span> <span class="o">=</span> <span class="s2">&quot;must be of type &quot;</span>
+        <span class="k">if</span> <span class="n">prefix</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
+            <span class="n">prefix</span> <span class="o">=</span> <span class="s2">"must be of type "</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">prefix</span> <span class="o">+=</span> <span class="s2">&quot; must be of type &quot;</span>
+            <span class="n">prefix</span> <span class="o">+=</span> <span class="s2">" must be of type "</span>
 
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">inpt</span> <span class="o">=</span> <span class="kc">None</span>
-            <span class="n">inpn</span> <span class="o">=</span> <span class="s2">&quot;None&quot;</span>
+            <span class="n">inpn</span> <span class="o">=</span> <span class="s2">"None"</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
             <span class="n">inpn</span> <span class="o">=</span> <span class="n">inpt</span><span class="o">.</span><span class="vm">__name__</span>
 
         <span class="k">if</span> <span class="n">inpt</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">expected_type</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;</span><span class="si">{</span><span class="n">parameter_name</span><span class="si">}</span><span class="s2">&#39;: </span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">insert_str</span><span class="si">}</span><span class="s2"> but obtained </span><span class="si">{</span><span class="n">inpn</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Invalid input to '</span><span class="si">{</span><span class="n">parameter_name</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">insert_str</span><span class="si">}</span><span class="s2"> but obtained </span><span class="si">{</span><span class="n">inpn</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_AtomBondFeaturizerUtils._check_is_str_in_list">
@@ -432,7 +432,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_is_str_in_list</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">parameter_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">allowed_values</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if a provided string is in a list of (allowed) values.</span>
+<span class="w">        </span><span class="sd">"""Check if a provided string is in a list of (allowed) values.</span>
 
 <span class="sd">        The provided value is standardized before the check. The allowed values are not</span>
 <span class="sd">        standardized.</span>
@@ -450,18 +450,18 @@
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
 <span class="sd">            The standardized input value if it is in the list of allowed values.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Standardize the input value</span>
         <span class="n">_value</span> <span class="o">=</span> <span class="n">standardize_string</span><span class="p">(</span><span class="n">inp_data</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
 
         <span class="c1"># Check</span>
         <span class="k">if</span> <span class="n">_value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed_values</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;</span><span class="si">{</span><span class="n">parameter_name</span><span class="si">}</span><span class="s2">&#39;: &#39;</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">&#39; is not supported, &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;available: </span><span class="si">{</span><span class="n">allowed_values</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Invalid input to '</span><span class="si">{</span><span class="n">parameter_name</span><span class="si">}</span><span class="s2">': '</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">' is not supported, "</span>
+                <span class="sa">f</span><span class="s2">"available: </span><span class="si">{</span><span class="n">allowed_values</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">_value</span></div>
 
@@ -469,32 +469,32 @@
 <div class="viewcode-block" id="_AtomBondFeaturizerUtils._check_atom_indices">
 <a class="viewcode-back" href="../../bonafide.html#bonafide._bonafide_utils._AtomBondFeaturizerUtils._check_atom_indices">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_atom_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">atom_indices</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check and format atom indices.</span>
+<span class="w">        </span><span class="sd">"""Check and format atom indices.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        atom_indices : Union[str, int, List[int]]</span>
 <span class="sd">            The indices of the atoms to be processed. Can be a single index, a list of indices, or</span>
-<span class="sd">            &quot;all&quot; to consider all atoms.</span>
+<span class="sd">            "all" to consider all atoms.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        List[int]</span>
 <span class="sd">            A list of validated atom indices.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Return the full list of atom indices if &quot;all&quot; is requested</span>
+<span class="sd">        """</span>
+        <span class="c1"># Return the full list of atom indices if "all" is requested</span>
         <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">atom_indices</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_inpt</span> <span class="o">==</span> <span class="nb">str</span><span class="p">:</span>
             <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
-            <span class="k">if</span> <span class="n">standardize_string</span><span class="p">(</span><span class="n">inp_data</span><span class="o">=</span><span class="n">atom_indices</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;all&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">standardize_string</span><span class="p">(</span><span class="n">inp_data</span><span class="o">=</span><span class="n">atom_indices</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"all"</span><span class="p">:</span>
                 <span class="n">atom_indices</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">GetNumAtoms</span><span class="p">()))</span>
                 <span class="k">return</span> <span class="n">atom_indices</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;atom_indices&#39;: &#39;</span><span class="si">{</span><span class="n">atom_indices</span><span class="si">}</span><span class="s2">&#39; is not supported as input. &quot;</span>
-                <span class="s2">&quot;The only valid string input is &#39;all&#39; to address all atoms.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Invalid input to 'atom_indices': '</span><span class="si">{</span><span class="n">atom_indices</span><span class="si">}</span><span class="s2">' is not supported as input. "</span>
+                <span class="s2">"The only valid string input is 'all' to address all atoms."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Check if atom_indices is a single integer or a list of integers</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">atom_indices</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_inpt</span> <span class="o">==</span> <span class="nb">int</span><span class="p">:</span>
@@ -504,19 +504,19 @@
                 <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">atom_idx</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">_inpt</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">:</span>
                     <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;atom_indices&#39;: provided atom index </span><span class="si">{</span><span class="n">atom_idx</span><span class="si">}</span><span class="s2"> of type &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is of wrong type. All provided atom indices must be of &quot;</span>
-                        <span class="s2">&quot;type int. To request features for all atoms, pass &#39;all&#39;.&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Invalid input to 'atom_indices': provided atom index </span><span class="si">{</span><span class="n">atom_idx</span><span class="si">}</span><span class="s2"> of type "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is of wrong type. All provided atom indices must be of "</span>
+                        <span class="s2">"type int. To request features for all atoms, pass 'all'."</span>
                     <span class="p">)</span>
-                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;Invalid input to &#39;atom_indices&#39;: must be either a single integer or a list of &quot;</span>
-                <span class="s2">&quot;integers. To request features for all atoms, pass &#39;all&#39;.&quot;</span>
+                <span class="s2">"Invalid input to 'atom_indices': must be either a single integer or a list of "</span>
+                <span class="s2">"integers. To request features for all atoms, pass 'all'."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Check if any specified index is out of bounds</span>
         <span class="n">_final_idx_list</span> <span class="o">=</span> <span class="p">[]</span>
@@ -524,20 +524,20 @@
             <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
             <span class="k">if</span> <span class="n">atom_idx</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">atom_idx</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">GetNumAtoms</span><span class="p">():</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;atom_indices&#39;: provided atom index </span><span class="si">{</span><span class="n">atom_idx</span><span class="si">}</span><span class="s2"> is out of &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;bounds. The molecule contains </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">GetNumAtoms</span><span class="p">()</span><span class="si">}</span><span class="s2"> &quot;</span>
-                    <span class="s2">&quot;atoms. To request features for all atoms, pass &#39;all&#39;.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Invalid input to 'atom_indices': provided atom index </span><span class="si">{</span><span class="n">atom_idx</span><span class="si">}</span><span class="s2"> is out of "</span>
+                    <span class="sa">f</span><span class="s2">"bounds. The molecule contains </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">GetNumAtoms</span><span class="p">()</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="s2">"atoms. To request features for all atoms, pass 'all'."</span>
                 <span class="p">)</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="c1"># Remove duplicates</span>
             <span class="k">if</span> <span class="n">atom_idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_final_idx_list</span><span class="p">:</span>
                 <span class="n">_final_idx_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">atom_idx</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Input to &#39;atom_indices&#39; contained a &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;duplicate (</span><span class="si">{</span><span class="n">atom_idx</span><span class="si">}</span><span class="s2">), which was removed.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Input to 'atom_indices' contained a "</span>
+                    <span class="sa">f</span><span class="s2">"duplicate (</span><span class="si">{</span><span class="n">atom_idx</span><span class="si">}</span><span class="s2">), which was removed."</span>
                 <span class="p">)</span>
 
         <span class="k">return</span> <span class="n">_final_idx_list</span></div>
@@ -546,32 +546,32 @@
 <div class="viewcode-block" id="_AtomBondFeaturizerUtils._check_bond_indices">
 <a class="viewcode-back" href="../../bonafide.html#bonafide._bonafide_utils._AtomBondFeaturizerUtils._check_bond_indices">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_bond_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bond_indices</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check and format bond indices.</span>
+<span class="w">        </span><span class="sd">"""Check and format bond indices.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        bond_indices : Union[str, int, List[int]]</span>
 <span class="sd">            The indices of the bonds to be processed. Can be a single index, a list of indices, or</span>
-<span class="sd">            &quot;all&quot; to consider all bonds.</span>
+<span class="sd">            "all" to consider all bonds.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        List[int]</span>
 <span class="sd">            A list of validated bond indices.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Return the full list of bond indices if &quot;all&quot; is requested</span>
+<span class="sd">        """</span>
+        <span class="c1"># Return the full list of bond indices if "all" is requested</span>
         <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">bond_indices</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_inpt</span> <span class="o">==</span> <span class="nb">str</span><span class="p">:</span>
             <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
-            <span class="k">if</span> <span class="n">standardize_string</span><span class="p">(</span><span class="n">inp_data</span><span class="o">=</span><span class="n">bond_indices</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;all&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">standardize_string</span><span class="p">(</span><span class="n">inp_data</span><span class="o">=</span><span class="n">bond_indices</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"all"</span><span class="p">:</span>
                 <span class="n">bond_indices</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">GetNumBonds</span><span class="p">()))</span>
                 <span class="k">return</span> <span class="n">bond_indices</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;bond_indices&#39;: &#39;</span><span class="si">{</span><span class="n">bond_indices</span><span class="si">}</span><span class="s2">&#39; is not supported as input. &quot;</span>
-                <span class="s2">&quot;The only valid string input is &#39;all&#39; to address all bonds.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Invalid input to 'bond_indices': '</span><span class="si">{</span><span class="n">bond_indices</span><span class="si">}</span><span class="s2">' is not supported as input. "</span>
+                <span class="s2">"The only valid string input is 'all' to address all bonds."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Check if bond_indices is a single integer or a list of integers</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bond_indices</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_inpt</span> <span class="o">==</span> <span class="nb">int</span><span class="p">:</span>
@@ -581,19 +581,19 @@
                 <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">bond_idx</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">_inpt</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">:</span>
                     <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;bond_indices&#39;: provided bond index </span><span class="si">{</span><span class="n">bond_idx</span><span class="si">}</span><span class="s2"> of type &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is of wrong type. All provided bond indices must be of &quot;</span>
-                        <span class="s2">&quot;type int. To request features for all bonds, pass &#39;all&#39;.&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Invalid input to 'bond_indices': provided bond index </span><span class="si">{</span><span class="n">bond_idx</span><span class="si">}</span><span class="s2"> of type "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is of wrong type. All provided bond indices must be of "</span>
+                        <span class="s2">"type int. To request features for all bonds, pass 'all'."</span>
                     <span class="p">)</span>
-                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;Invalid input to &#39;bond_indices&#39;: must be either a single integer or a list of &quot;</span>
-                <span class="s2">&quot;integers. To request features for all bonds, pass &#39;all&#39;.&quot;</span>
+                <span class="s2">"Invalid input to 'bond_indices': must be either a single integer or a list of "</span>
+                <span class="s2">"integers. To request features for all bonds, pass 'all'."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Check if any specified index is out of bounds</span>
         <span class="n">_final_idx_list</span> <span class="o">=</span> <span class="p">[]</span>
@@ -601,20 +601,20 @@
             <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
             <span class="k">if</span> <span class="n">bond_idx</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">bond_idx</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">GetNumBonds</span><span class="p">():</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;bond_indices&#39;: provided bond index </span><span class="si">{</span><span class="n">bond_idx</span><span class="si">}</span><span class="s2"> is out of &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;bounds. The molecule contains </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">GetNumBonds</span><span class="p">()</span><span class="si">}</span><span class="s2"> &quot;</span>
-                    <span class="s2">&quot;bonds. To request features for all bonds, pass &#39;all&#39;.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Invalid input to 'bond_indices': provided bond index </span><span class="si">{</span><span class="n">bond_idx</span><span class="si">}</span><span class="s2"> is out of "</span>
+                    <span class="sa">f</span><span class="s2">"bounds. The molecule contains </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">GetNumBonds</span><span class="p">()</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="s2">"bonds. To request features for all bonds, pass 'all'."</span>
                 <span class="p">)</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="c1"># Remove duplicates</span>
             <span class="k">if</span> <span class="n">bond_idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_final_idx_list</span><span class="p">:</span>
                 <span class="n">_final_idx_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bond_idx</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Input to &#39;bond_indices&#39; contained a &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;duplicate (</span><span class="si">{</span><span class="n">bond_idx</span><span class="si">}</span><span class="s2">), which was removed.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Input to 'bond_indices' contained a "</span>
+                    <span class="sa">f</span><span class="s2">"duplicate (</span><span class="si">{</span><span class="n">bond_idx</span><span class="si">}</span><span class="s2">), which was removed."</span>
                 <span class="p">)</span>
 
         <span class="k">return</span> <span class="n">_final_idx_list</span></div>
@@ -628,96 +628,96 @@
         <span class="n">feature_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">dimensionality</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check and format feature indices.</span>
+<span class="w">        </span><span class="sd">"""Check and format feature indices.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        feature_indices : Union[str, int, List[int]]</span>
 <span class="sd">            The indices of the features to be processed. Can be a single index, a list of indices,</span>
-<span class="sd">            or &quot;all&quot; to consider all features.</span>
+<span class="sd">            or "all" to consider all features.</span>
 <span class="sd">        feature_type : str</span>
-<span class="sd">            The type of the feature, either &quot;atom&quot; or &quot;bond&quot;.</span>
+<span class="sd">            The type of the feature, either "atom" or "bond".</span>
 <span class="sd">        dimensionality : str</span>
-<span class="sd">            The dimensionality of the molecule vault, either &quot;2D&quot; or &quot;3D&quot;.</span>
+<span class="sd">            The dimensionality of the molecule vault, either "2D" or "3D".</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        List[int]</span>
 <span class="sd">            A list of validated feature indices.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Select the allowed feature indices depending on the feature type and the dimensionality</span>
         <span class="c1"># of the molecule vault</span>
-        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">&quot;atom&quot;</span> <span class="ow">and</span> <span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">&quot;2D&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">"atom"</span> <span class="ow">and</span> <span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">"2D"</span><span class="p">:</span>
             <span class="n">allowed_feature_indices</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_atom_feature_indices_2D</span>
-        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">&quot;bond&quot;</span> <span class="ow">and</span> <span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">&quot;2D&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">"bond"</span> <span class="ow">and</span> <span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">"2D"</span><span class="p">:</span>
             <span class="n">allowed_feature_indices</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bond_feature_indices_2D</span>
 
-        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">&quot;atom&quot;</span> <span class="ow">and</span> <span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">&quot;3D&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">"atom"</span> <span class="ow">and</span> <span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">"3D"</span><span class="p">:</span>
             <span class="n">allowed_feature_indices</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_atom_feature_indices_3D</span>
-        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">&quot;bond&quot;</span> <span class="ow">and</span> <span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">&quot;3D&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">"bond"</span> <span class="ow">and</span> <span class="n">dimensionality</span> <span class="o">==</span> <span class="s2">"3D"</span><span class="p">:</span>
             <span class="n">allowed_feature_indices</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bond_feature_indices_3D</span>
 
         <span class="c1"># Check input types</span>
         <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">feature_indices</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_inpt</span> <span class="o">==</span> <span class="nb">str</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">standardize_string</span><span class="p">(</span><span class="n">inp_data</span><span class="o">=</span><span class="n">feature_indices</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;all&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">standardize_string</span><span class="p">(</span><span class="n">inp_data</span><span class="o">=</span><span class="n">feature_indices</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"all"</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">allowed_feature_indices</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;feature_indices&#39;: &#39;</span><span class="si">{</span><span class="n">feature_indices</span><span class="si">}</span><span class="s2">&#39; is not supported. &quot;</span>
-                    <span class="s2">&quot;Provided feature indices must be either a single integer or a list of &quot;</span>
-                    <span class="s2">&quot;integers. Setting &#39;feature_indices&#39; to &#39;all&#39; is also allowed to request &quot;</span>
-                    <span class="s2">&quot;all features.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Invalid input to 'feature_indices': '</span><span class="si">{</span><span class="n">feature_indices</span><span class="si">}</span><span class="s2">' is not supported. "</span>
+                    <span class="s2">"Provided feature indices must be either a single integer or a list of "</span>
+                    <span class="s2">"integers. Setting 'feature_indices' to 'all' is also allowed to request "</span>
+                    <span class="s2">"all features."</span>
                 <span class="p">)</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">feature_indices</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_inpt</span> <span class="o">==</span> <span class="nb">int</span><span class="p">:</span>
             <span class="n">feature_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">feature_indices</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="n">_inpt</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">]:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;Invalid input to &#39;feature_indices&#39;: provided feature indices must be either a &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;single integer or a list of integers, not of type </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">. Setting &quot;</span>
-                <span class="s2">&quot;&#39;feature_indices&#39; to &#39;all&#39; is also allowed to request all features.&quot;</span>
+                <span class="s2">"Invalid input to 'feature_indices': provided feature indices must be either a "</span>
+                <span class="sa">f</span><span class="s2">"single integer or a list of integers, not of type </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">. Setting "</span>
+                <span class="s2">"'feature_indices' to 'all' is also allowed to request all features."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="n">_final_idx_list</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">assert</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">feature_indices</span><span class="p">,</span> <span class="s2">&quot;__iter__&quot;</span><span class="p">)</span>  <span class="c1"># for type checker</span>
+        <span class="k">assert</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">feature_indices</span><span class="p">,</span> <span class="s2">"__iter__"</span><span class="p">)</span>  <span class="c1"># for type checker</span>
         <span class="k">for</span> <span class="n">feature_idx</span> <span class="ow">in</span> <span class="n">feature_indices</span><span class="p">:</span>
             <span class="c1"># Check type of each feature index</span>
             <span class="n">_inpt</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">feature_idx</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">_inpt</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;feature_indices&#39;: provided feature index &#39;</span><span class="si">{</span><span class="n">feature_idx</span><span class="si">}</span><span class="s2">&#39; &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;of type </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is of wrong type. All provided feature indices must &quot;</span>
-                    <span class="s2">&quot;be of type int. Setting &#39;feature_indices&#39; to &#39;all&#39; is also allowed to request &quot;</span>
-                    <span class="s2">&quot;all features.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Invalid input to 'feature_indices': provided feature index '</span><span class="si">{</span><span class="n">feature_idx</span><span class="si">}</span><span class="s2">' "</span>
+                    <span class="sa">f</span><span class="s2">"of type </span><span class="si">{</span><span class="n">_inpt</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is of wrong type. All provided feature indices must "</span>
+                    <span class="s2">"be of type int. Setting 'feature_indices' to 'all' is also allowed to request "</span>
+                    <span class="s2">"all features."</span>
                 <span class="p">)</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="c1"># Check if feature is allowed</span>
             <span class="k">if</span> <span class="n">feature_idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed_feature_indices</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;feature_indices&#39;: provided feature index &#39;</span><span class="si">{</span><span class="n">feature_idx</span><span class="si">}</span><span class="s2">&#39; &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;is not supported for feature type &#39;</span><span class="si">{</span><span class="n">feature_type</span><span class="si">}</span><span class="s2">&#39;. Consult the &quot;</span>
-                    <span class="s2">&quot;list_atom_features() and list_bond_features() method for finding out about &quot;</span>
-                    <span class="s2">&quot;allowed feature indices. Setting feature_indices to &#39;all&#39; is also allowed to &quot;</span>
-                    <span class="s2">&quot;request all features.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Invalid input to 'feature_indices': provided feature index '</span><span class="si">{</span><span class="n">feature_idx</span><span class="si">}</span><span class="s2">' "</span>
+                    <span class="sa">f</span><span class="s2">"is not supported for feature type '</span><span class="si">{</span><span class="n">feature_type</span><span class="si">}</span><span class="s2">'. Consult the "</span>
+                    <span class="s2">"list_atom_features() and list_bond_features() method for finding out about "</span>
+                    <span class="s2">"allowed feature indices. Setting feature_indices to 'all' is also allowed to "</span>
+                    <span class="s2">"request all features."</span>
                 <span class="p">)</span>
-                <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="c1"># Remove duplicates</span>
             <span class="k">if</span> <span class="n">feature_idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_final_idx_list</span><span class="p">:</span>
                 <span class="n">_final_idx_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">feature_idx</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Input to &#39;feature_indices&#39; contained a &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;duplicate (</span><span class="si">{</span><span class="n">feature_idx</span><span class="si">}</span><span class="s2">), which was removed.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Input to 'feature_indices' contained a "</span>
+                    <span class="sa">f</span><span class="s2">"duplicate (</span><span class="si">{</span><span class="n">feature_idx</span><span class="si">}</span><span class="s2">), which was removed."</span>
                 <span class="p">)</span>
 
         <span class="n">_final_idx_list_res</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">_final_idx_list</span><span class="p">)</span>  <span class="c1"># for type checker</span>
@@ -727,14 +727,14 @@
 <div class="viewcode-block" id="_AtomBondFeaturizerUtils._rearrange_feature_indices">
 <a class="viewcode-back" href="../../bonafide.html#bonafide._bonafide_utils._AtomBondFeaturizerUtils._rearrange_feature_indices">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_rearrange_feature_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feature_indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Organize the feature indices list such that the required feature indices for the</span>
-<span class="sd">        iterable options of the &#39;atom-autocorrelation&#39; features are at the beginning of the</span>
+<span class="w">        </span><span class="sd">"""Organize the feature indices list such that the required feature indices for the</span>
+<span class="sd">        iterable options of the 'atom-autocorrelation' features are at the beginning of the</span>
 <span class="sd">        feature indices list.</span>
 
 <span class="sd">        This is required to ensure that the respective features are computed before the</span>
-<span class="sd">        &#39;atom-autocorrelation&#39; features are calculated. Moreover, these prerequisite features must</span>
+<span class="sd">        'atom-autocorrelation' features are calculated. Moreover, these prerequisite features must</span>
 <span class="sd">        be computed for all atoms, hence the method also returns a flag that indicates whether the</span>
-<span class="sd">        atom indices should be set to &quot;all&quot;.</span>
+<span class="sd">        atom indices should be set to "all".</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -748,21 +748,21 @@
 
 <span class="sd">            * The rearranged list of feature indices in which the iterable options feature indices</span>
 <span class="sd">              are at the beginning.</span>
-<span class="sd">            * A boolean flag that indicates whether the atom indices should be set to &quot;all&quot;.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            * A boolean flag that indicates whether the atom indices should be set to "all".</span>
+<span class="sd">        """</span>
         <span class="n">_final_idx_list</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">_set_atom_indices_to_all</span> <span class="o">=</span> <span class="kc">False</span>
 
         <span class="k">for</span> <span class="n">feature_idx</span> <span class="ow">in</span> <span class="n">feature_indices</span><span class="p">:</span>
             <span class="n">f_configs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_feature_info</span><span class="p">[</span><span class="n">feature_idx</span><span class="p">]</span>
-            <span class="n">feature_name</span> <span class="o">=</span> <span class="n">f_configs</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span>
-            <span class="n">config_key_list</span> <span class="o">=</span> <span class="n">f_configs</span><span class="p">[</span><span class="s2">&quot;config_path&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
+            <span class="n">feature_name</span> <span class="o">=</span> <span class="n">f_configs</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span>
+            <span class="n">config_key_list</span> <span class="o">=</span> <span class="n">f_configs</span><span class="p">[</span><span class="s2">"config_path"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
             <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_configs</span><span class="p">(</span><span class="n">config_key_list</span><span class="p">)</span>
 
             <span class="c1"># Handle the iterable options for the autocorrelation features</span>
-            <span class="k">if</span> <span class="s2">&quot;iterable_option&quot;</span> <span class="ow">in</span> <span class="n">params</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">([</span><span class="s2">&quot;atom-autocorrelation&quot;</span> <span class="ow">in</span> <span class="n">feature_name</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="s2">"iterable_option"</span> <span class="ow">in</span> <span class="n">params</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">([</span><span class="s2">"atom-autocorrelation"</span> <span class="ow">in</span> <span class="n">feature_name</span><span class="p">]):</span>
                 <span class="n">_set_atom_indices_to_all</span> <span class="o">=</span> <span class="kc">True</span>
-                <span class="k">for</span> <span class="n">iter_opt</span> <span class="ow">in</span> <span class="n">params</span><span class="p">[</span><span class="s2">&quot;iterable_option&quot;</span><span class="p">]:</span>
+                <span class="k">for</span> <span class="n">iter_opt</span> <span class="ow">in</span> <span class="n">params</span><span class="p">[</span><span class="s2">"iterable_option"</span><span class="p">]:</span>
                     <span class="k">if</span> <span class="n">iter_opt</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_final_idx_list</span><span class="p">:</span>
                         <span class="n">_final_idx_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">iter_opt</span><span class="p">)</span>
 
@@ -777,7 +777,7 @@
 <div class="viewcode-block" id="_AtomBondFeaturizerUtils._get_configs">
 <a class="viewcode-back" href="../../bonafide.html#bonafide._bonafide_utils._AtomBondFeaturizerUtils._get_configs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_configs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">include_root_data</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Extract configuration settings from ``_feature_config``.</span>
+<span class="w">        </span><span class="sd">"""Extract configuration settings from ``_feature_config``.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -793,7 +793,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        Dict[str, Any]</span>
 <span class="sd">            A dictionary containing the configuration settings from the specified section.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Get the data based on the provided list of keys.</span>
         <span class="n">section</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_feature_config</span><span class="p">)</span>
 
@@ -801,11 +801,11 @@
             <span class="n">section</span> <span class="o">=</span> <span class="n">section</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
 
         <span class="c1"># If the root data should be included, add the respective keys</span>
-        <span class="n">_root_data_white_list</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;multiwfn&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;OMP_STACKSIZE&quot;</span><span class="p">,</span> <span class="s2">&quot;NUM_THREADS&quot;</span><span class="p">]}</span>
+        <span class="n">_root_data_white_list</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"multiwfn"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"OMP_STACKSIZE"</span><span class="p">,</span> <span class="s2">"NUM_THREADS"</span><span class="p">]}</span>
         <span class="n">_white_list</span> <span class="o">=</span> <span class="n">_root_data_white_list</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key_list</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="kc">None</span><span class="p">)</span>
 
-        <span class="c1"># Edge case: [&quot;multiwfn&quot;] as key_list -&gt; only return the root data</span>
-        <span class="k">if</span> <span class="n">key_list</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;multiwfn&quot;</span><span class="p">]:</span>
+        <span class="c1"># Edge case: ["multiwfn"] as key_list -&gt; only return the root data</span>
+        <span class="k">if</span> <span class="n">key_list</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"multiwfn"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">_white_list</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">section</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">section</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">_white_list</span><span class="p">}</span>
             <span class="k">else</span><span class="p">:</span>
@@ -829,7 +829,7 @@
         <span class="n">structure_sanity_check_relative_tolerance</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
         <span class="n">structure_sanity_check_absolute_tolerance</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Execute a sanity check before attaching the electronic structure.</span>
+<span class="w">        </span><span class="sd">"""Execute a sanity check before attaching the electronic structure.</span>
 
 <span class="sd">        It is checked that</span>
 
@@ -855,12 +855,12 @@
 <span class="sd">        -------</span>
 <span class="sd">        Optional[str]</span>
 <span class="sd">            An error message if the sanity check fails, otherwise ``None``.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Get Multiwfn environment variables (must be fetched directly from the config file)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">environment_variables</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="n">var</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_feature_config</span><span class="p">[</span><span class="s2">&quot;multiwfn&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-                <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">&quot;multiwfn&quot;</span><span class="p">]</span>
+                <span class="n">var</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_feature_config</span><span class="p">[</span><span class="s2">"multiwfn"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">"multiwfn"</span><span class="p">]</span>
             <span class="p">}</span>
         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="n">environment_variables</span> <span class="o">=</span> <span class="p">{}</span>
@@ -870,22 +870,22 @@
         <span class="c1"># Get a xyz file from the electronic structure data file</span>
         <span class="n">_pid</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">()</span>  <span class="c1"># just to make sure that the file name is unique</span>
         <span class="n">_conformer_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">conformer_names</span><span class="p">[</span><span class="n">conformer_idx</span><span class="p">]</span>
-        <span class="n">_output_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Multiwfn3DAtomXyzCoordinates__</span><span class="si">{</span><span class="n">_conformer_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="n">_pid</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="n">_xyz_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;_xyz_from_multiwfn__</span><span class="si">{</span><span class="n">_conformer_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="n">_pid</span><span class="si">}</span><span class="s2">.xyz&quot;</span>
+        <span class="n">_output_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Multiwfn3DAtomXyzCoordinates__</span><span class="si">{</span><span class="n">_conformer_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="n">_pid</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">_xyz_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"_xyz_from_multiwfn__</span><span class="si">{</span><span class="n">_conformer_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="n">_pid</span><span class="si">}</span><span class="s2">.xyz"</span>
 
         <span class="k">try</span><span class="p">:</span>
             <span class="n">multiwfn_driver</span><span class="p">(</span>
-                <span class="n">cmds</span><span class="o">=</span><span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">_xyz_file_name</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;q&quot;</span><span class="p">],</span>
+                <span class="n">cmds</span><span class="o">=</span><span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">_xyz_file_name</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">],</span>
                 <span class="n">input_file_path</span><span class="o">=</span><span class="n">electronic_structure_data_file_path</span><span class="p">,</span>
                 <span class="n">output_file_name</span><span class="o">=</span><span class="n">_output_file_name</span><span class="p">,</span>
                 <span class="n">environment_variables</span><span class="o">=</span><span class="n">environment_variables</span><span class="p">,</span>
-                <span class="n">namespace</span><span class="o">=</span><span class="n">_conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+                <span class="n">namespace</span><span class="o">=</span><span class="n">_conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
             <span class="p">)</span>
 
             <span class="c1"># Directly remove the Multiwfn output as it does not contain any relevant data.</span>
             <span class="c1"># The coordinates are written to a separate file.</span>
-            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_output_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_output_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_output_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_output_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">)</span>
 
             <span class="c1"># Read xyz file</span>
             <span class="n">coords_list</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="n">read_xyz_file</span><span class="p">(</span><span class="n">file_path</span><span class="o">=</span><span class="n">_xyz_file_name</span><span class="p">)</span>
@@ -893,7 +893,7 @@
                 <span class="k">return</span> <span class="n">error_message</span>
 
             <span class="k">assert</span> <span class="n">coords_list</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
-            <span class="n">coords</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">coords_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)[</span><span class="mi">2</span><span class="p">:]</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
+            <span class="n">coords</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">coords_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)[</span><span class="mi">2</span><span class="p">:]</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">]</span>
 
             <span class="n">_splitted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">coords</span><span class="p">])</span>
             <span class="n">atom_symbols</span> <span class="o">=</span> <span class="n">_splitted</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
@@ -904,15 +904,15 @@
             <span class="n">_new</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">atom_symbols</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">_new</span> <span class="o">!=</span> <span class="n">_ref</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;number of atoms found in the electronic structure data file (</span><span class="si">{</span><span class="n">_new</span><span class="si">}</span><span class="s2">) does &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;not match the number of atoms of the molecule in the mol vault (</span><span class="si">{</span><span class="n">_ref</span><span class="si">}</span><span class="s2">)&quot;</span>
+                    <span class="sa">f</span><span class="s2">"number of atoms found in the electronic structure data file (</span><span class="si">{</span><span class="n">_new</span><span class="si">}</span><span class="s2">) does "</span>
+                    <span class="sa">f</span><span class="s2">"not match the number of atoms of the molecule in the mol vault (</span><span class="si">{</span><span class="n">_ref</span><span class="si">}</span><span class="s2">)"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="n">_errmsg</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">atom_symbols</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">elements</span><span class="p">):</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="s2">&quot;the atom symbols found in the electronic structure data file &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">atom_symbols</span><span class="p">]</span><span class="si">}</span><span class="s2">) do not match the atom symbols of the &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;molecule in the mol vault (</span><span class="si">{</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">elements</span><span class="p">]</span><span class="si">}</span><span class="s2">)&quot;</span>
+                    <span class="s2">"the atom symbols found in the electronic structure data file "</span>
+                    <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">atom_symbols</span><span class="p">]</span><span class="si">}</span><span class="s2">) do not match the atom symbols of the "</span>
+                    <span class="sa">f</span><span class="s2">"molecule in the mol vault (</span><span class="si">{</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">elements</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="n">_errmsg</span>
 
@@ -938,8 +938,8 @@
                 <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">_xyz_file_name</span><span class="p">)</span>
 
             <span class="c1"># Double-check that output file is removed too</span>
-            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_output_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_output_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">)</span></div>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_output_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_output_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
@@ -960,7 +960,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -977,7 +977,7 @@
   </div>
 </div><script src="../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

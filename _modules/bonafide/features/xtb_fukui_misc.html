@@ -274,9 +274,9 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.xtb_fukui_misc</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Condensed Fukui coefficients and some additional features from the semi-empirical quantum</span>
+<span></span><span class="sd">"""Condensed Fukui coefficients and some additional features from the semi-empirical quantum</span>
 <span class="sd">chemistry package xtb.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
@@ -291,34 +291,34 @@
 <div class="viewcode-block" id="_Xtb3DAtomFukuiMisc">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc._Xtb3DAtomFukuiMisc">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Xtb3DAtomFukuiMisc</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D atom Fukui and miscellaneous features calculated</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D atom Fukui and miscellaneous features calculated</span>
 <span class="sd">    with xtb.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">method</span><span class="p">:</span> <span class="nb">str</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Xtb3DAtomFukuiMisc._get_fukuis">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc._Xtb3DAtomFukuiMisc._get_fukuis">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_fukuis</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the condensed Fukui indices using xtb and read them from the output file.</span>
+<span class="w">        </span><span class="sd">"""Calculate the condensed Fukui indices using xtb and read them from the output file.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">out_file_prefix</span> <span class="o">=</span> <span class="s2">&quot;Xtb3DAtomCdftCondensedFukui&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">out_file_prefix</span> <span class="o">=</span> <span class="s2">"Xtb3DAtomCdftCondensedFukui"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_xtb</span><span class="p">(</span><span class="n">calc_fukui</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">calc_ceh</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="o">=</span><span class="n">out_file_prefix</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">enforce</span><span class="o">=</span><span class="s2">&quot;fukui&quot;</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="o">=</span><span class="n">out_file_prefix</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">enforce</span><span class="o">=</span><span class="s2">"fukui"</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="o">=</span><span class="n">out_file_prefix</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_Xtb3DAtomFukuiMisc._run_xtb">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc._Xtb3DAtomFukuiMisc._run_xtb">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_xtb</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">calc_fukui</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">calc_ceh</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run an xtb single-point energy calculation.</span>
+<span class="w">        </span><span class="sd">"""Run an xtb single-point energy calculation.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -332,11 +332,11 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">params</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
 
         <span class="c1"># Overwrite the etemp parameter with the etemp_native parameter</span>
-        <span class="n">params</span><span class="p">[</span><span class="s2">&quot;etemp&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s2">&quot;etemp_native&quot;</span><span class="p">]</span>
+        <span class="n">params</span><span class="p">[</span><span class="s2">"etemp"</span><span class="p">]</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s2">"etemp_native"</span><span class="p">]</span>
 
         <span class="c1"># Run xtb</span>
         <span class="n">sp</span> <span class="o">=</span> <span class="n">XtbSP</span><span class="p">(</span><span class="o">**</span><span class="n">params</span><span class="p">)</span>
@@ -344,14 +344,14 @@
             <span class="n">write_el_struc_file</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">calc_fukui</span><span class="o">=</span><span class="n">calc_fukui</span><span class="p">,</span>
             <span class="n">calc_ceh</span><span class="o">=</span><span class="n">calc_ceh</span><span class="p">,</span>
-            <span class="n">out_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">out_file_prefix</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">out_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">out_file_prefix</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_Xtb3DAtomFukuiMisc._read_output_file">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc._Xtb3DAtomFukuiMisc._read_output_file">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">enforce</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file, extract the respective data and write it to ``results``.</span>
+<span class="w">        </span><span class="sd">"""Read the output file, extract the respective data and write it to ``results``.</span>
 
 <span class="sd">        This method is used to extract Fukui indices or other atomic properties from an xtb output</span>
 <span class="sd">        file.</span>
@@ -359,25 +359,25 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        enforce : str</span>
-<span class="sd">            Whether to enforce extraction of &quot;fukui&quot; or &quot;misc&quot; data.</span>
+<span class="sd">            Whether to enforce extraction of "fukui" or "misc" data.</span>
 <span class="sd">        out_file_prefix : str</span>
 <span class="sd">            Prefix of the output file name.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">out_file_prefix</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">out_file_prefix</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Xtb output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Xtb output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">xtb_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Find relevant position in the file and check if it was found</span>
@@ -389,31 +389,31 @@
 
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">xtb_output</span><span class="p">):</span>
             <span class="c1"># Fukui indices</span>
-            <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="s2">&quot;#&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">&quot;f(+)&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">&quot;f(-)&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">&quot;f(0)&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="s2">"#"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">"f(+)"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">"f(-)"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">"f(0)"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">]):</span>
                 <span class="n">start_idx</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
             <span class="c1"># Dispersion and polarizability</span>
-            <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="s2">&quot;#&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">&quot;Z&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">&quot;covCN&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">&quot;q&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">&quot;C6AA&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="s2">"#"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">"Z"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">"covCN"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">"q"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span> <span class="s2">"C6AA"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">]):</span>
                 <span class="n">start_idx2</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
             <span class="c1"># HOMO/LUMO (directly get values)</span>
-            <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="n">homo_energy</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="s2">&quot;(HOMO)&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="n">homo_energy</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="s2">"(HOMO)"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">]):</span>
                 <span class="n">homo_energy</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
-            <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="n">lumo_energy</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="s2">&quot;(LUMO)&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="n">lumo_energy</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="s2">"(LUMO)"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">]):</span>
                 <span class="n">lumo_energy</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
 
         <span class="c1"># Return if error occurred depending on what was requested</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; does not contain &quot;</span>
-            <span class="s2">&quot;the requested data; probably the calculation failed. Check the output file.&quot;</span>
+            <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' does not contain "</span>
+            <span class="s2">"the requested data; probably the calculation failed. Check the output file."</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">homo_energy</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">_errmsg</span>
             <span class="k">return</span>
-        <span class="k">if</span> <span class="n">start_idx</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">enforce</span> <span class="o">==</span> <span class="s2">&quot;fukui&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">start_idx</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">enforce</span> <span class="o">==</span> <span class="s2">"fukui"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">_errmsg</span>
             <span class="k">return</span>
-        <span class="k">if</span> <span class="n">start_idx2</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">enforce</span> <span class="o">==</span> <span class="s2">&quot;misc&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">start_idx2</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">enforce</span> <span class="o">==</span> <span class="s2">"misc"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">_errmsg</span>
             <span class="k">return</span>
 
@@ -430,7 +430,7 @@
             <span class="k">return</span>
 
         <span class="c1"># Extract Fukui data and write all available data to the results dictionary</span>
-        <span class="k">if</span> <span class="n">enforce</span> <span class="o">==</span> <span class="s2">&quot;fukui&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">enforce</span> <span class="o">==</span> <span class="s2">"fukui"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span>
                 <span class="n">xtb_output</span><span class="p">[</span><span class="n">start_idx</span> <span class="p">:</span> <span class="n">start_idx</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetNumAtoms</span><span class="p">()]</span>
             <span class="p">):</span>
@@ -441,21 +441,21 @@
                 <span class="n">fukui_dual</span> <span class="o">=</span> <span class="nb">round</span><span class="p">((</span><span class="n">fukui_plus</span> <span class="o">-</span> <span class="n">fukui_minus</span><span class="p">),</span> <span class="mi">6</span><span class="p">)</span>
 
                 <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">line_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_plus&quot;</span><span class="p">:</span> <span class="n">fukui_plus</span><span class="p">,</span>
-                    <span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_minus&quot;</span><span class="p">:</span> <span class="n">fukui_minus</span><span class="p">,</span>
-                    <span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_zero&quot;</span><span class="p">:</span> <span class="n">fukui_zero</span><span class="p">,</span>
-                    <span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_dual&quot;</span><span class="p">:</span> <span class="n">fukui_dual</span><span class="p">,</span>
+                    <span class="s2">"xtb3D-atom-cdft_condensed_fukui_plus"</span><span class="p">:</span> <span class="n">fukui_plus</span><span class="p">,</span>
+                    <span class="s2">"xtb3D-atom-cdft_condensed_fukui_minus"</span><span class="p">:</span> <span class="n">fukui_minus</span><span class="p">,</span>
+                    <span class="s2">"xtb3D-atom-cdft_condensed_fukui_zero"</span><span class="p">:</span> <span class="n">fukui_zero</span><span class="p">,</span>
+                    <span class="s2">"xtb3D-atom-cdft_condensed_fukui_dual"</span><span class="p">:</span> <span class="n">fukui_dual</span><span class="p">,</span>
                 <span class="p">}</span>
 
         <span class="c1"># Extract misc data if requested or optionally if available but not extracted yet</span>
         <span class="n">get_misc</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">if</span> <span class="n">enforce</span> <span class="o">==</span> <span class="s2">&quot;misc&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">enforce</span> <span class="o">==</span> <span class="s2">"misc"</span><span class="p">:</span>
             <span class="n">get_misc</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">elif</span> <span class="mi">0</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">all</span><span class="p">(</span>
                 <span class="p">[</span>
                     <span class="n">start_idx2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
-                    <span class="s2">&quot;xtb3D-atom-c6_dispersion_coefficient&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                    <span class="s2">"xtb3D-atom-c6_dispersion_coefficient"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
                 <span class="p">]</span>
             <span class="p">):</span>
                 <span class="n">get_misc</span> <span class="o">=</span> <span class="kc">True</span>
@@ -470,32 +470,32 @@
 
                 <span class="k">if</span> <span class="n">line_idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">line_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">line_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-atom-c6_dispersion_coefficient&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">disp</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">line_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-atom-polarizability&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pol</span></div>
+                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">line_idx</span><span class="p">][</span><span class="s2">"xtb3D-atom-c6_dispersion_coefficient"</span><span class="p">]</span> <span class="o">=</span> <span class="n">disp</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">line_idx</span><span class="p">][</span><span class="s2">"xtb3D-atom-polarizability"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pol</span></div>
 
 
 <div class="viewcode-block" id="_Xtb3DAtomFukuiMisc._read_output_file2">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc._Xtb3DAtomFukuiMisc._read_output_file2">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file2</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file, extract the respective data and write it to ``results``.</span>
+<span class="w">        </span><span class="sd">"""Read the output file, extract the respective data and write it to ``results``.</span>
 
 <span class="sd">        This method is used to extract Hueckel charges from an xtb ceh.charges file.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="s2">&quot;ceh.charges&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="s2">"ceh.charges"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Xtb output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Xtb output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">xtb_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Read data and write it to the results dictionary</span>
@@ -503,7 +503,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">line_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">())}</span>
 
         <span class="c1"># Rename the ceh.charges file</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.charges&quot;</span><span class="p">)</span></div>
+        <span class="n">os</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.charges"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_Xtb3DAtomFukuiMisc._calculate_global_descriptors_fmo">
@@ -511,7 +511,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_global_descriptors_fmo</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">homo_energy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lumo_energy</span><span class="p">:</span> <span class="nb">float</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate molecule-level descriptors from the HOMO and LUMO energy.</span>
+<span class="w">        </span><span class="sd">"""Calculate molecule-level descriptors from the HOMO and LUMO energy.</span>
 
 <span class="sd">        The included descriptors are:</span>
 
@@ -534,9 +534,9 @@
 <span class="sd">        Optional[str]</span>
 <span class="sd">            Returns an error message if the calculation of the C-DFT descriptors failed or</span>
 <span class="sd">            ``None`` if everything worked as expected.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the global descriptors have already been calculated</span>
-        <span class="k">if</span> <span class="s2">&quot;xtb3D-global-homo_energy&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="s2">"xtb3D-global-homo_energy"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">]:</span>
             <span class="k">return</span> <span class="kc">None</span>
 
         <span class="c1"># Get the C-DFT descriptors</span>
@@ -553,18 +553,18 @@
             <span class="k">return</span> <span class="n">error_message</span>
 
         <span class="c1"># Write the data to the global feature cache</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-homo_energy&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">homo_energy</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-lumo_energy&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lumo_energy</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-homo_lumo_gap&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">homo_lumo_gap</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-chem_potential_fmo&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-homo_energy"</span><span class="p">]</span> <span class="o">=</span> <span class="n">homo_energy</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-lumo_energy"</span><span class="p">]</span> <span class="o">=</span> <span class="n">lumo_energy</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-homo_lumo_gap"</span><span class="p">]</span> <span class="o">=</span> <span class="n">homo_lumo_gap</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-chem_potential_fmo"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">chem_potential</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-hardness_fmo&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">hardness</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-softness_fmo&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">softness</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-electrophilicity_fmo&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-hardness_fmo"</span><span class="p">]</span> <span class="o">=</span> <span class="n">hardness</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-softness_fmo"</span><span class="p">]</span> <span class="o">=</span> <span class="n">softness</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-electrophilicity_fmo"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">electrophilicity</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-nucleophilicity_fmo&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-nucleophilicity_fmo"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">nucleophilicity</span>
         <span class="p">)</span>
 
@@ -574,7 +574,7 @@
 <div class="viewcode-block" id="_Xtb3DAtomFukuiMisc._check_xtb_method">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc._Xtb3DAtomFukuiMisc._check_xtb_method">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_xtb_method</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">allowed_method</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the selected xtb method is allowed for the specific feature.</span>
+<span class="w">        </span><span class="sd">"""Check if the selected xtb method is allowed for the specific feature.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -584,11 +584,11 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">!=</span> <span class="n">allowed_method</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;the &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">&#39; feature cannot be calculated with the &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">method</span><span class="si">}</span><span class="s2">&#39; method; use &#39;</span><span class="si">{</span><span class="n">allowed_method</span><span class="si">}</span><span class="s2">&#39; instead&quot;</span>
+                <span class="sa">f</span><span class="s2">"the '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">' feature cannot be calculated with the "</span>
+                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">method</span><span class="si">}</span><span class="s2">' method; use '</span><span class="si">{</span><span class="n">allowed_method</span><span class="si">}</span><span class="s2">' instead"</span>
             <span class="p">)</span></div>
 </div>
 
@@ -597,12 +597,12 @@
 <div class="viewcode-block" id="Xtb3DAtomC6DispersionCoefficient">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomC6DispersionCoefficient">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomC6DispersionCoefficient</span><span class="p">(</span><span class="n">_Xtb3DAtomFukuiMisc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;c6_dispersion_coefficient&quot;, calculated with xtb.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "c6_dispersion_coefficient", calculated with xtb.</span>
 
 <span class="sd">    The index of this feature is 561 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -610,14 +610,14 @@
 <div class="viewcode-block" id="Xtb3DAtomC6DispersionCoefficient.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomC6DispersionCoefficient.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-c6_dispersion_coefficient`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_xtb_method</span><span class="p">(</span><span class="n">allowed_method</span><span class="o">=</span><span class="s2">&quot;gfn2-xtb&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-c6_dispersion_coefficient`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_xtb_method</span><span class="p">(</span><span class="n">allowed_method</span><span class="o">=</span><span class="s2">"gfn2-xtb"</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
 
-        <span class="n">out_file_prefix</span> <span class="o">=</span> <span class="s2">&quot;Xtb3DAtomDescriptors&quot;</span>
+        <span class="n">out_file_prefix</span> <span class="o">=</span> <span class="s2">"Xtb3DAtomDescriptors"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_xtb</span><span class="p">(</span><span class="n">calc_fukui</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">calc_ceh</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="o">=</span><span class="n">out_file_prefix</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">enforce</span><span class="o">=</span><span class="s2">&quot;misc&quot;</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="o">=</span><span class="n">out_file_prefix</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">enforce</span><span class="o">=</span><span class="s2">"misc"</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="o">=</span><span class="n">out_file_prefix</span><span class="p">)</span></div>
 </div>
 
 
@@ -625,12 +625,12 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftCondensedFukuiDual">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomCdftCondensedFukuiDual">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftCondensedFukuiDual</span><span class="p">(</span><span class="n">_Xtb3DAtomFukuiMisc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_fukui_dual&quot;, calculated with xtb.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_fukui_dual", calculated with xtb.</span>
 
 <span class="sd">    The index of this feature is 562 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -638,7 +638,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftCondensedFukuiDual.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomCdftCondensedFukuiDual.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_condensed_fukui_dual`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_condensed_fukui_dual`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_fukuis</span><span class="p">()</span></div>
 </div>
 
@@ -647,13 +647,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftCondensedFukuiMinus">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomCdftCondensedFukuiMinus">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftCondensedFukuiMinus</span><span class="p">(</span><span class="n">_Xtb3DAtomFukuiMisc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_fukui_minus&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_fukui_minus", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 563 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -661,7 +661,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftCondensedFukuiMinus.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomCdftCondensedFukuiMinus.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_condensed_fukui_minus`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_condensed_fukui_minus`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_fukuis</span><span class="p">()</span></div>
 </div>
 
@@ -670,12 +670,12 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftCondensedFukuiPlus">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomCdftCondensedFukuiPlus">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftCondensedFukuiPlus</span><span class="p">(</span><span class="n">_Xtb3DAtomFukuiMisc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_fukui_plus&quot;, calculated with xtb.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_fukui_plus", calculated with xtb.</span>
 
 <span class="sd">    The index of this feature is 564 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -683,7 +683,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftCondensedFukuiPlus.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomCdftCondensedFukuiPlus.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_condensed_fukui_plus`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_condensed_fukui_plus`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_fukuis</span><span class="p">()</span></div>
 </div>
 
@@ -692,12 +692,12 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftCondensedFukuiZero">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomCdftCondensedFukuiZero">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftCondensedFukuiZero</span><span class="p">(</span><span class="n">_Xtb3DAtomFukuiMisc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_fukui_zero&quot;, calculated with xtb.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_fukui_zero", calculated with xtb.</span>
 
 <span class="sd">    The index of this feature is 565 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -705,7 +705,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftCondensedFukuiZero.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomCdftCondensedFukuiZero.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_condensed_fukui_zero`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_condensed_fukui_zero`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_get_fukuis</span><span class="p">()</span></div>
 </div>
 
@@ -714,12 +714,12 @@
 <div class="viewcode-block" id="Xtb3DAtomPartialChargeHueckel">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomPartialChargeHueckel">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomPartialChargeHueckel</span><span class="p">(</span><span class="n">_Xtb3DAtomFukuiMisc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;partial_charge_hueckel&quot;, calculated with xtb.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "partial_charge_hueckel", calculated with xtb.</span>
 
 <span class="sd">    The index of this feature is 588 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -727,8 +727,8 @@
 <div class="viewcode-block" id="Xtb3DAtomPartialChargeHueckel.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomPartialChargeHueckel.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-partial_charge_hueckel`` feature.&quot;&quot;&quot;</span>
-        <span class="n">out_file_prefix</span> <span class="o">=</span> <span class="s2">&quot;Xtb3DAtomPartialChargeHueckel&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-partial_charge_hueckel`` feature."""</span>
+        <span class="n">out_file_prefix</span> <span class="o">=</span> <span class="s2">"Xtb3DAtomPartialChargeHueckel"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_xtb</span><span class="p">(</span><span class="n">calc_fukui</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">calc_ceh</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="o">=</span><span class="n">out_file_prefix</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file2</span><span class="p">()</span></div>
 </div>
@@ -738,12 +738,12 @@
 <div class="viewcode-block" id="Xtb3DAtomPolarizability">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomPolarizability">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomPolarizability</span><span class="p">(</span><span class="n">_Xtb3DAtomFukuiMisc</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;polarizability&quot;, calculated with xtb.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "polarizability", calculated with xtb.</span>
 
 <span class="sd">    The index of this feature is 589 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -751,14 +751,14 @@
 <div class="viewcode-block" id="Xtb3DAtomPolarizability.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_fukui_misc.Xtb3DAtomPolarizability.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-polarizability`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_xtb_method</span><span class="p">(</span><span class="n">allowed_method</span><span class="o">=</span><span class="s2">&quot;gfn2-xtb&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-polarizability`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_xtb_method</span><span class="p">(</span><span class="n">allowed_method</span><span class="o">=</span><span class="s2">"gfn2-xtb"</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
 
-        <span class="n">out_file_prefix</span> <span class="o">=</span> <span class="s2">&quot;Xtb3DAtomDescriptors&quot;</span>
+        <span class="n">out_file_prefix</span> <span class="o">=</span> <span class="s2">"Xtb3DAtomDescriptors"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_xtb</span><span class="p">(</span><span class="n">calc_fukui</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">calc_ceh</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="o">=</span><span class="n">out_file_prefix</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">enforce</span><span class="o">=</span><span class="s2">&quot;misc&quot;</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="o">=</span><span class="n">out_file_prefix</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">enforce</span><span class="o">=</span><span class="s2">"misc"</span><span class="p">,</span> <span class="n">out_file_prefix</span><span class="o">=</span><span class="n">out_file_prefix</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
@@ -779,7 +779,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -796,7 +796,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

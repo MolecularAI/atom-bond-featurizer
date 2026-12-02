@@ -339,7 +339,7 @@ characteristics of all implemented atom and bond features.</p>
 <dt><strong>_output_directory</strong><span class="classifier">Optional[str]</span></dt><dd><p>The path to the directory where all output files created during the feature calculations
 are stored (if requested).</p>
 </dd>
-<dt><strong>_periodic_table</strong><span class="classifier">Dict[str, element]</span></dt><dd><p>A dictionary representing the periodic table with element symbols as keys and mendeleev
+<dt><strong>_periodic_table</strong><span class="classifier">Dict[str, Element]</span></dt><dd><p>A dictionary representing the periodic table with element symbols as keys and mendeleev
 <code class="docutils literal notranslate"><span class="pre">element</span></code> objects as values.</p>
 </dd>
 <dt><strong>mol_vault</strong><span class="classifier">Optional[MolVault]</span></dt><dd><p>Dataclass object for storing all relevant data on the molecule for which features should be
@@ -519,7 +519,7 @@ bonds with the van-der-Waals method.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bonafide.bonafide.AtomBondFeaturizer.calculate_electronic_structure">
-<span class="sig-name descname"><span class="pre">calculate_electronic_structure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">engine</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'n'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prune_by_energy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/bonafide.html#AtomBondFeaturizer.calculate_electronic_structure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.bonafide.AtomBondFeaturizer.calculate_electronic_structure" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">calculate_electronic_structure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">engine</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'n'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prune_by_energy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_on_error</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/bonafide.html#AtomBondFeaturizer.calculate_electronic_structure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.bonafide.AtomBondFeaturizer.calculate_electronic_structure" title="Link to this definition">¶</a></dt>
 <dd><p>Calculate the electronic structure of all conformers of a molecule vault hosting
 a 3D molecule.</p>
 <p>The calculation can be performed with either the Psi4 or xtb engine. The <code class="docutils literal notranslate"><span class="pre">redox</span></code>
@@ -545,6 +545,16 @@ further processing. The input must be a 2-tuple in which the first entry is the
 relative energy cutoff value and the second entry is the respective energy unit.
 Supported units are “Eh”, “kcal/mol”, and “kJ/mol”. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, no pruning is
 performed, by default <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt><strong>stop_on_error</strong><span class="classifier">bool, optional</span></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the calculation is stopped as soon as an electronic structure calculation
+fails for a conformer. The data of the successfully calculated conformers is attached
+to the molecule vault, while the failed conformer and all following conformers get
+<code class="docutils literal notranslate"><span class="pre">None</span></code> as energy and electronic structure data and are therefore set to be invalid.
+Afterwards, a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> is raised and no further redox states are calculated
+(data of previously completed redox states is kept). If <code class="docutils literal notranslate"><span class="pre">False</span></code>, the error is
+logged, the calculation continues with the remaining conformers, and the conformers
+for which the calculation failed are set to be invalid and ignored during feature
+calculation and any further processing, by default <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 </dd>
 </dl>
 </dd>
@@ -1087,7 +1097,7 @@ default “atom”.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -1145,7 +1155,7 @@ default “atom”.</p>
   </div>
 </div><script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

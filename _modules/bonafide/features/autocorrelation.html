@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.autocorrelation</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Autocorrelation features for atoms in 2D molecules.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Autocorrelation features for atoms in 2D molecules."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -293,19 +293,19 @@
 <div class="viewcode-block" id="_Bonafide2DAtomAutocorrelation">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation._Bonafide2DAtomAutocorrelation">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Bonafide2DAtomAutocorrelation</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 2D atom autocorrelation features.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 2D atom autocorrelation features."""</span>
 
     <span class="n">depth</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">iterable_option</span><span class="p">:</span> <span class="nb">str</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Bonafide2DAtomAutocorrelation.run_workflow">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation._Bonafide2DAtomAutocorrelation.run_workflow">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run_workflow</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operant</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Execute the workflow for calculating an autocorrelation feature vector for a give root</span>
+<span class="w">        </span><span class="sd">"""Execute the workflow for calculating an autocorrelation feature vector for a give root</span>
 <span class="sd">        atom.</span>
 
 <span class="sd">        Parameters</span>
@@ -320,9 +320,9 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Get the distance matrix, either from the cache or by calculating it</span>
-        <span class="n">_feature_name</span> <span class="o">=</span> <span class="s2">&quot;rdkit2d-global-bond_distance_matrix&quot;</span>
+        <span class="n">_feature_name</span> <span class="o">=</span> <span class="s2">"rdkit2d-global-bond_distance_matrix"</span>
         <span class="k">if</span> <span class="n">_feature_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">]:</span>
             <span class="n">distance_matrix</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">GetDistanceMatrix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="n">_feature_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">distance_matrix</span>
@@ -336,11 +336,11 @@
         <span class="k">if</span> <span class="n">property_vector</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
 
-        <span class="k">if</span> <span class="s2">&quot;_inaccessible&quot;</span> <span class="ow">in</span> <span class="n">property_vector</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"_inaccessible"</span> <span class="ow">in</span> <span class="n">property_vector</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;the property vector for the &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">&#39; feature contains &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;inaccessible values. Therefore, the requested autocorrelation feature cannot &quot;</span>
-                <span class="s2">&quot;be calculated&quot;</span>
+                <span class="sa">f</span><span class="s2">"the property vector for the '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">' feature contains "</span>
+                <span class="sa">f</span><span class="s2">"inaccessible values. Therefore, the requested autocorrelation feature cannot "</span>
+                <span class="s2">"be calculated"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
@@ -349,8 +349,8 @@
         <span class="p">)</span>
 
         <span class="c1"># Modify feature_name to also include the name of the underlying atom feature</span>
-        <span class="n">f_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="n">f_name</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">f_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="n">f_name</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Safe results to the results dictionary</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">autocorr_vector</span><span class="p">}</span></div>
@@ -361,7 +361,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_property_vector</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">dist_vector</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the atom property vector for the requested feature to be used in the generation of</span>
+<span class="w">        </span><span class="sd">"""Get the atom property vector for the requested feature to be used in the generation of</span>
 <span class="sd">        the autocorrelation features.</span>
 
 <span class="sd">        This property must be precomputed for every atom in the molecule, requested by the</span>
@@ -379,21 +379,21 @@
 <span class="sd">        Optional[NDArray[np.float64]]</span>
 <span class="sd">            The property vector for the requested feature for all atoms in the molecule or ``None``</span>
 <span class="sd">            if an error occurred.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if feature for autocorrelation was precomputed</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">]:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;the &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">&#39; feature that was requested to be used to &quot;</span>
-                <span class="s2">&quot;calculate the autocorrelation vector was not precomputed for conformer &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;with index </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="si">}</span><span class="s2">. Calculate this feature before requesting &quot;</span>
-                <span class="s2">&quot;the autocorrelation feature&quot;</span>
+                <span class="sa">f</span><span class="s2">"the '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">' feature that was requested to be used to "</span>
+                <span class="s2">"calculate the autocorrelation vector was not precomputed for conformer "</span>
+                <span class="sa">f</span><span class="s2">"with index </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="si">}</span><span class="s2">. Calculate this feature before requesting "</span>
+                <span class="s2">"the autocorrelation feature"</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="kc">None</span>
 
         <span class="c1"># Get the property vector</span>
         <span class="n">_cached_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="p">]</span>
         <span class="n">_n_atoms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetNumAtoms</span><span class="p">()</span>
-        <span class="n">property_vector</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;_missing&quot;</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_n_atoms</span><span class="p">)]</span>
+        <span class="n">property_vector</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"_missing"</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_n_atoms</span><span class="p">)]</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">_cached_data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">property_vector</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
 
@@ -401,11 +401,11 @@
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">dist</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">dist_vector</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">dist</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">depth</span><span class="p">:</span>
                 <span class="k">continue</span>
-            <span class="k">if</span> <span class="n">property_vector</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;_missing&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">property_vector</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"_missing"</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;the property vector for the &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">&#39; feature is missing &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;a value at atom index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">. Therefore, the requested autocorrelation &quot;</span>
-                    <span class="s2">&quot;feature cannot be calculated&quot;</span>
+                    <span class="sa">f</span><span class="s2">"the property vector for the '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">' feature is missing "</span>
+                    <span class="sa">f</span><span class="s2">"a value at atom index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">. Therefore, the requested autocorrelation "</span>
+                    <span class="s2">"feature cannot be calculated"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="kc">None</span>
 
@@ -421,7 +421,7 @@
         <span class="n">operant</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
         <span class="n">scale</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the autocorrelation vector.</span>
+<span class="w">        </span><span class="sd">"""Calculate the autocorrelation vector.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -441,7 +441,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
 <span class="sd">            The autocorrelation vector as a comma-separated string.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">root_prop</span> <span class="o">=</span> <span class="n">property_vector</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span>
         <span class="n">autocorr_vector</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
@@ -451,7 +451,7 @@
                 <span class="n">value</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="n">kronecker_vec</span><span class="p">)</span>
             <span class="n">autocorr_vector</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
         <span class="n">autocorr_vector</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">autocorr_vector</span><span class="p">]</span>
-        <span class="n">autocorr_vector_str</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="n">autocorr_vector_str</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
             <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">number</span><span class="o">=</span><span class="n">val</span><span class="p">,</span> <span class="n">ndigits</span><span class="o">=</span><span class="mi">8</span><span class="p">))</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">autocorr_vector</span><span class="p">]</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">autocorr_vector_str</span></div>
@@ -461,7 +461,7 @@
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation._Bonafide2DAtomAutocorrelation._kronecker_delta">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_kronecker_delta</span><span class="p">(</span><span class="n">arr</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">target_value</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the Kronecker delta for a given array and target value.</span>
+<span class="w">        </span><span class="sd">"""Calculate the Kronecker delta for a given array and target value.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -475,7 +475,7 @@
 <span class="sd">        NDArray[np.float64]</span>
 <span class="sd">            The Kronecker delta array, where elements equal to the target value are 1.0, and all</span>
 <span class="sd">            other elements are 0.0.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">res</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">arr</span> <span class="o">==</span> <span class="n">target_value</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">res</span></div>
 
@@ -484,7 +484,7 @@
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation._Bonafide2DAtomAutocorrelation._mean">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_mean</span><span class="p">(</span><span class="n">num</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">arr</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the mean between a number and an array.</span>
+<span class="w">        </span><span class="sd">"""Calculate the mean between a number and an array.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -497,7 +497,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        NDArray[np.float64]</span>
 <span class="sd">            The mean between the number and each element in the array.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">num</span> <span class="o">+</span> <span class="n">arr</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span></div>
 
 
@@ -505,7 +505,7 @@
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation._Bonafide2DAtomAutocorrelation._abs_diff">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_abs_diff</span><span class="p">(</span><span class="n">num</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">arr</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the absolute difference between a number and an array.</span>
+<span class="w">        </span><span class="sd">"""Calculate the absolute difference between a number and an array.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -518,7 +518,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        NDArray[np.float64]</span>
 <span class="sd">            The absolute difference between the number and each element in the array.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">num</span> <span class="o">-</span> <span class="n">arr</span><span class="p">)</span></div>
 </div>
 
@@ -527,13 +527,13 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationAbsDifference">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationAbsDifference">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomAutocorrelationAbsDifference</span><span class="p">(</span><span class="n">_Bonafide2DAtomAutocorrelation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;autocorrelation_abs_difference&quot;, implemented</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "autocorrelation_abs_difference", implemented</span>
 <span class="sd">    within this package.</span>
 
 <span class="sd">    The index of this feature is 5 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.autocorrelation&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.autocorrelation" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -541,7 +541,7 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationAbsDifference.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationAbsDifference.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-autocorrelation_abs_difference`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-autocorrelation_abs_difference`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">operant</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_abs_diff</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 </div>
 
@@ -550,13 +550,13 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationDifference">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationDifference">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomAutocorrelationDifference</span><span class="p">(</span><span class="n">_Bonafide2DAtomAutocorrelation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;autocorrelation_difference&quot;, implemented within</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "autocorrelation_difference", implemented within</span>
 <span class="sd">    this package.</span>
 
 <span class="sd">    The index of this feature is 6 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.autocorrelation&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.autocorrelation" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -564,7 +564,7 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationDifference.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationDifference.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-autocorrelation_difference`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-autocorrelation_difference`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">operant</span><span class="o">=</span><span class="n">operator</span><span class="o">.</span><span class="n">sub</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 </div>
 
@@ -573,13 +573,13 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationMean">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationMean">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomAutocorrelationMean</span><span class="p">(</span><span class="n">_Bonafide2DAtomAutocorrelation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;autocorrelation_mean&quot;, implemented within this</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "autocorrelation_mean", implemented within this</span>
 <span class="sd">    package.</span>
 
 <span class="sd">    The index of this feature is 7 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.autocorrelation&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.autocorrelation" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -587,7 +587,7 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationMean.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationMean.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-autocorrelation_mean`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-autocorrelation_mean`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">operant</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_mean</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 </div>
 
@@ -596,13 +596,13 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationProduct">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationProduct">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomAutocorrelationProduct</span><span class="p">(</span><span class="n">_Bonafide2DAtomAutocorrelation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;autocorrelation_product&quot;, implemented within</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "autocorrelation_product", implemented within</span>
 <span class="sd">    this package.</span>
 
 <span class="sd">    The index of this feature is 8 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.autocorrelation&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.autocorrelation" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -610,7 +610,7 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationProduct.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationProduct.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-autocorrelation_product`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-autocorrelation_product`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">operant</span><span class="o">=</span><span class="n">operator</span><span class="o">.</span><span class="n">mul</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 </div>
 
@@ -619,13 +619,13 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationScaledAbsDifference">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationScaledAbsDifference">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomAutocorrelationScaledAbsDifference</span><span class="p">(</span><span class="n">_Bonafide2DAtomAutocorrelation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;autocorrelation_scaled_abs_difference&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "autocorrelation_scaled_abs_difference",</span>
 <span class="sd">    implemented within this package.</span>
 
 <span class="sd">    The index of this feature is 9 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.autocorrelation&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.autocorrelation" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -633,7 +633,7 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationScaledAbsDifference.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationScaledAbsDifference.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-autocorrelation_scaled_abs_difference`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-autocorrelation_scaled_abs_difference`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">operant</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_abs_diff</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
 
@@ -642,13 +642,13 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationScaledDifference">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationScaledDifference">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomAutocorrelationScaledDifference</span><span class="p">(</span><span class="n">_Bonafide2DAtomAutocorrelation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;autocorrelation_scaled_difference&quot;, implemented</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "autocorrelation_scaled_difference", implemented</span>
 <span class="sd">    within this package.</span>
 
 <span class="sd">    The index of this feature is 10 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.autocorrelation&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.autocorrelation" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -656,7 +656,7 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationScaledDifference.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationScaledDifference.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-autocorrelation_scaled_difference`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-autocorrelation_scaled_difference`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">operant</span><span class="o">=</span><span class="n">operator</span><span class="o">.</span><span class="n">sub</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
 
@@ -665,13 +665,13 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationScaledMean">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationScaledMean">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomAutocorrelationScaledMean</span><span class="p">(</span><span class="n">_Bonafide2DAtomAutocorrelation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;autocorrelation_scaled_mean&quot;, implemented within</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "autocorrelation_scaled_mean", implemented within</span>
 <span class="sd">    this package.</span>
 
 <span class="sd">    The index of this feature is 11 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.autocorrelation&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.autocorrelation" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -679,7 +679,7 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationScaledMean.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationScaledMean.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-autocorrelation_scaled_mean`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-autocorrelation_scaled_mean`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">operant</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_mean</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
 
@@ -688,13 +688,13 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationScaledProduct">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationScaledProduct">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomAutocorrelationScaledProduct</span><span class="p">(</span><span class="n">_Bonafide2DAtomAutocorrelation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;autocorrelation_scaled_product&quot;, implemented</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "autocorrelation_scaled_product", implemented</span>
 <span class="sd">    within this package.</span>
 
 <span class="sd">    The index of this feature is 12 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.autocorrelation&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.autocorrelation" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -702,7 +702,7 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationScaledProduct.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationScaledProduct.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-autocorrelation_scaled_product`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-autocorrelation_scaled_product`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">operant</span><span class="o">=</span><span class="n">operator</span><span class="o">.</span><span class="n">mul</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
 
@@ -711,13 +711,13 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationScaledSum">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationScaledSum">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomAutocorrelationScaledSum</span><span class="p">(</span><span class="n">_Bonafide2DAtomAutocorrelation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;autocorrelation_scaled_sum&quot;, implemented within</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "autocorrelation_scaled_sum", implemented within</span>
 <span class="sd">    this package.</span>
 
 <span class="sd">    The index of this feature is 13 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.autocorrelation&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.autocorrelation" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -725,7 +725,7 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationScaledSum.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationScaledSum.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-autocorrelation_scaled_sum`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-autocorrelation_scaled_sum`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">operant</span><span class="o">=</span><span class="n">operator</span><span class="o">.</span><span class="n">add</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
 
@@ -734,13 +734,13 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationSum">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationSum">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomAutocorrelationSum</span><span class="p">(</span><span class="n">_Bonafide2DAtomAutocorrelation</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;autocorrelation_sum&quot;, implemented within this</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "autocorrelation_sum", implemented within this</span>
 <span class="sd">    package.</span>
 
 <span class="sd">    The index of this feature is 14 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.autocorrelation&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.autocorrelation" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -748,7 +748,7 @@
 <div class="viewcode-block" id="Bonafide2DAtomAutocorrelationSum.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.autocorrelation.Bonafide2DAtomAutocorrelationSum.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-autocorrelation_sum`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-autocorrelation_sum`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">run_workflow</span><span class="p">(</span><span class="n">operant</span><span class="o">=</span><span class="n">operator</span><span class="o">.</span><span class="n">add</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 </div>
 
@@ -770,7 +770,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -787,7 +787,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

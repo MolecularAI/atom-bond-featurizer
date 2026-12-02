@@ -325,14 +325,14 @@ once (“multi”) or if it yields the feature <em>only for the current atom or 
 <p>In the chosen example, <code class="docutils literal notranslate"><span class="pre">extraction_mode</span></code> is set to “single” because the distance between the fixed
 point and a given atom is calculated one at the time.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Custom3DAtomFixedPointDistance</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the custom3D-atom-fixed-point-distance feature.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the custom3D-atom-fixed-point-distance feature."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the distance of an atom to a fixed point in 3D space.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the distance of an atom to a fixed point in 3D space."""</span>
         <span class="c1"># Get the position vector of the currently treated atom</span>
         <span class="n">pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetConformer</span><span class="p">()</span><span class="o">.</span><span class="n">GetAtomPosition</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="n">atom_coordinates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">pos</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">z</span><span class="p">])</span>
@@ -386,7 +386,7 @@ custom features.</p></li>
 configuration settings</strong>. They will also be exposed as attributes. In the chosen example, this is
 the fixed point (arbitrarily chosen to be the point of origin) in 3D space to which the distance is
 calculated.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fixed_point_feature_config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;fixed_point&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fixed_point_feature_config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"fixed_point"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]}</span>
 </pre></div>
 </div>
 </section>
@@ -396,17 +396,17 @@ calculated.</p>
 the custom feature, such as whether it is an atom or bond feature, if it is a 2D or 3D feature, or
 the name of the feature.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">feature_info_dict</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;custom3D-atom-fixed_point_distance&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;origin&quot;</span><span class="p">:</span> <span class="s2">&quot;custom&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;feature_type&quot;</span><span class="p">:</span> <span class="s2">&quot;atom&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;dimensionality&quot;</span><span class="p">:</span> <span class="s2">&quot;3D&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;data_type&quot;</span><span class="p">:</span> <span class="s2">&quot;float&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;requires_electronic_structure_data&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="s2">&quot;requires_bond_data&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="s2">&quot;requires_charge&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="s2">&quot;requires_multiplicity&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="s2">&quot;config_path&quot;</span><span class="p">:</span> <span class="n">fixed_point_feature_config</span><span class="p">,</span>
-    <span class="s2">&quot;factory&quot;</span><span class="p">:</span> <span class="n">Custom3DAtomFixedPointDistance</span><span class="p">,</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"custom3D-atom-fixed_point_distance"</span><span class="p">,</span>
+    <span class="s2">"origin"</span><span class="p">:</span> <span class="s2">"custom"</span><span class="p">,</span>
+    <span class="s2">"feature_type"</span><span class="p">:</span> <span class="s2">"atom"</span><span class="p">,</span>
+    <span class="s2">"dimensionality"</span><span class="p">:</span> <span class="s2">"3D"</span><span class="p">,</span>
+    <span class="s2">"data_type"</span><span class="p">:</span> <span class="s2">"float"</span><span class="p">,</span>
+    <span class="s2">"requires_electronic_structure_data"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"requires_bond_data"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"requires_charge"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"requires_multiplicity"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"config_path"</span><span class="p">:</span> <span class="n">fixed_point_feature_config</span><span class="p">,</span>
+    <span class="s2">"factory"</span><span class="p">:</span> <span class="n">Custom3DAtomFixedPointDistance</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -437,8 +437,8 @@ automatically checked.</p>
 
 <span class="c1"># Calculate the custom feature</span>
 <span class="n">custom_feature_idx</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">list_atom_features</span><span class="p">()</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">to_list</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-<span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">&quot;diclo.xyz&quot;</span><span class="p">,</span> <span class="s2">&quot;diclofenac&quot;</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">&quot;file&quot;</span><span class="p">)</span>
-<span class="n">f</span><span class="o">.</span><span class="n">featurize_atoms</span><span class="p">(</span><span class="n">atom_indices</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">,</span> <span class="n">feature_indices</span><span class="o">=</span><span class="n">custom_feature_idx</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">read_input</span><span class="p">(</span><span class="s2">"diclo.xyz"</span><span class="p">,</span> <span class="s2">"diclofenac"</span><span class="p">,</span> <span class="n">input_format</span><span class="o">=</span><span class="s2">"file"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">featurize_atoms</span><span class="p">(</span><span class="n">atom_indices</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">feature_indices</span><span class="o">=</span><span class="n">custom_feature_idx</span><span class="p">)</span>
 <span class="n">f</span><span class="o">.</span><span class="n">return_atom_features</span><span class="p">()</span>
 <span class="o">...</span>
 </pre></div>
@@ -482,7 +482,7 @@ automatically checked.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -527,7 +527,7 @@ automatically checked.</p>
   </div>
 </div><script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

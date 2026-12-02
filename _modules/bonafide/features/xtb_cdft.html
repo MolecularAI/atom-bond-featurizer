@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.xtb_cdft</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;C-DFT features based on condensed Fukui indices calculated with xtb.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""C-DFT features based on condensed Fukui indices calculated with xtb."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
 
@@ -291,12 +291,12 @@
 <div class="viewcode-block" id="_Xtb3DAtomCdftLocal">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft._Xtb3DAtomCdftLocal">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Xtb3DAtomCdftLocal</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">,</span> <span class="n">CdftLocalRedoxMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for calculating C-DFT descriptors based on condensed Fukui indices</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for calculating C-DFT descriptors based on condensed Fukui indices</span>
 <span class="sd">    calculated with xtb.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Xtb3DAtomCdftLocal._wrap_fukui">
@@ -304,7 +304,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_wrap_fukui</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">factory</span><span class="p">:</span> <span class="nb">type</span><span class="p">,</span> <span class="n">fukui_feature_name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the condensed Fukui indices with xtb.</span>
+<span class="w">        </span><span class="sd">"""Calculate the condensed Fukui indices with xtb.</span>
 
 <span class="sd">        The calculation is performed with the feature factory class of the respective Fukui</span>
 <span class="sd">        coefficient.</span>
@@ -320,7 +320,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        Tuple[Optional[float], Optional[str]]</span>
 <span class="sd">            The calculated Fukui value and an error message.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">fukui</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">error_message</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -333,7 +333,7 @@
 
         <span class="c1"># Temporarily set the feature name to calculate the Fukui value</span>
         <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span>
-        <span class="n">params</span><span class="p">[</span><span class="s2">&quot;feature_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fukui_feature_name</span>
+        <span class="n">params</span><span class="p">[</span><span class="s2">"feature_name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fukui_feature_name</span>
 
         <span class="c1"># Get the Fukui value</span>
         <span class="n">fukui</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="n">calc</span><span class="p">(</span><span class="o">**</span><span class="n">params</span><span class="p">)</span>
@@ -349,13 +349,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalElectrophilicityFmo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalElectrophilicityFmo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalElectrophilicityFmo</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_electrophilicity_fmo&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_electrophilicity_fmo", calculated</span>
 <span class="sd">    with xtb.</span>
 
 <span class="sd">    The index of this feature is 566 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -363,11 +363,11 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalElectrophilicityFmo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalElectrophilicityFmo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_electrophilicity_fmo`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_electrophilicity_fmo`` feature."""</span>
         <span class="c1"># Calculate the Fukui plus value which is required for the calculation of this feature</span>
         <span class="n">fukui_plus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiPlus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_plus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_plus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -375,7 +375,7 @@
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
         <span class="n">global_electrophilicity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span>
-            <span class="s2">&quot;xtb3D-global-electrophilicity_fmo&quot;</span>
+            <span class="s2">"xtb3D-global-electrophilicity_fmo"</span>
         <span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_electrophilicity</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -393,13 +393,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalElectrophilicityRedox">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalElectrophilicityRedox">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalElectrophilicityRedox</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_electrophilicity_redox&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_electrophilicity_redox", calculated</span>
 <span class="sd">    with xtb.</span>
 
 <span class="sd">    The index of this feature is 567 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -407,7 +407,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalElectrophilicityRedox.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalElectrophilicityRedox.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_electrophilicity_redox`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_electrophilicity_redox`` feature."""</span>
         <span class="c1"># Check if energies of all three redox states are available</span>
         <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_energy_data</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -417,7 +417,7 @@
         <span class="c1"># Calculate the Fukui plus value which is required for the calculation of this feature</span>
         <span class="n">fukui_plus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiPlus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_plus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_plus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -432,7 +432,7 @@
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
         <span class="n">global_electrophilicity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span>
-            <span class="s2">&quot;global-electrophilicity_redox&quot;</span>
+            <span class="s2">"global-electrophilicity_redox"</span>
         <span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_electrophilicity</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -450,13 +450,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessMinusFmo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessMinusFmo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalHardnessMinusFmo</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_hardness_minus_fmo&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_hardness_minus_fmo", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 568 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -464,18 +464,18 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessMinusFmo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessMinusFmo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_hardness_minus_fmo`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_hardness_minus_fmo`` feature."""</span>
         <span class="c1"># Calculate the Fukui minus value which is required for the calculation of this feature</span>
         <span class="n">fukui_minus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiMinus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_minus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_minus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-hardness_fmo&quot;</span><span class="p">]</span>
+        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-hardness_fmo"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_hardness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_minus</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -492,13 +492,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessMinusRedox">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessMinusRedox">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalHardnessMinusRedox</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_hardness_minus_redox&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_hardness_minus_redox", calculated</span>
 <span class="sd">    with xtb.</span>
 
 <span class="sd">    The index of this feature is 569 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -506,7 +506,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessMinusRedox.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessMinusRedox.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_hardness_minus_redox`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_hardness_minus_redox`` feature."""</span>
         <span class="c1"># Check if energies of all three redox states are available</span>
         <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_energy_data</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -516,7 +516,7 @@
         <span class="c1"># Calculate the Fukui minus value which is required for the calculation of this feature</span>
         <span class="n">fukui_minus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiMinus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_minus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_minus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -530,7 +530,7 @@
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-hardness_redox&quot;</span><span class="p">]</span>
+        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-hardness_redox"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_hardness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_minus</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -547,13 +547,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessPlusFmo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessPlusFmo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalHardnessPlusFmo</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_hardness_plus_fmo&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_hardness_plus_fmo", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 570 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -561,18 +561,18 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessPlusFmo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessPlusFmo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_hardness_plus_fmo`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_hardness_plus_fmo`` feature."""</span>
         <span class="c1"># Calculate the Fukui plus value which is required for the calculation of this feature</span>
         <span class="n">fukui_plus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiPlus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_plus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_plus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-hardness_fmo&quot;</span><span class="p">]</span>
+        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-hardness_fmo"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_hardness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_plus</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -589,13 +589,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessPlusRedox">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessPlusRedox">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalHardnessPlusRedox</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_hardness_plus_redox&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_hardness_plus_redox", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 571 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -603,7 +603,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessPlusRedox.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessPlusRedox.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_hardness_plus_redox`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_hardness_plus_redox`` feature."""</span>
         <span class="c1"># Check if energies of all three redox states are available</span>
         <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_energy_data</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -613,7 +613,7 @@
         <span class="c1"># Calculate the Fukui plus value which is required for the calculation of this feature</span>
         <span class="n">fukui_plus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiPlus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_plus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_plus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -627,7 +627,7 @@
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-hardness_redox&quot;</span><span class="p">]</span>
+        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-hardness_redox"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_hardness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_plus</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -644,13 +644,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessZeroFmo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessZeroFmo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalHardnessZeroFmo</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_hardness_zero_fmo&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_hardness_zero_fmo", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 572 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -658,18 +658,18 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessZeroFmo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessZeroFmo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_hardness_zero_fmo`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_hardness_zero_fmo`` feature."""</span>
         <span class="c1"># Calculate the Fukui zero value which is required for the calculation of this feature</span>
         <span class="n">fukui_zero</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiZero</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_zero&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_zero"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-hardness_fmo&quot;</span><span class="p">]</span>
+        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-hardness_fmo"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_hardness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_zero</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -686,13 +686,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessZeroRedox">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessZeroRedox">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalHardnessZeroRedox</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_hardness_zero_redox&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_hardness_zero_redox", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 573 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -700,7 +700,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHardnessZeroRedox.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHardnessZeroRedox.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_hardness_zero_redox`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_hardness_zero_redox`` feature."""</span>
         <span class="c1"># Check if energies of all three redox states are available</span>
         <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_energy_data</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -710,7 +710,7 @@
         <span class="c1"># Calculate the Fukui zero value which is required for the calculation of this feature</span>
         <span class="n">fukui_zero</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiZero</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_zero&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_zero"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -724,7 +724,7 @@
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-hardness_redox&quot;</span><span class="p">]</span>
+        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-hardness_redox"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_hardness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_zero</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -741,13 +741,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHyperhardnessFmo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHyperhardnessFmo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalHyperhardnessFmo</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_hyperhardness_fmo&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_hyperhardness_fmo", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 574 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -755,18 +755,18 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHyperhardnessFmo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHyperhardnessFmo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_hyperhardness_fmo`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_hyperhardness_fmo`` feature."""</span>
         <span class="c1"># Calculate the dual descriptor which is required for the calculation of this feature</span>
         <span class="n">fukui_dual</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiDual</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_dual&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_dual"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-hardness_fmo&quot;</span><span class="p">]</span>
+        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-hardness_fmo"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_hardness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_dual</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -783,13 +783,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHyperhardnessRedox">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHyperhardnessRedox">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalHyperhardnessRedox</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_hyperhardness_redox&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_hyperhardness_redox", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 575 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -797,7 +797,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHyperhardnessRedox.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHyperhardnessRedox.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_hyperhardness_redox`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_hyperhardness_redox`` feature."""</span>
         <span class="c1"># Check if energies of all three redox states are available</span>
         <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_energy_data</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -807,7 +807,7 @@
         <span class="c1"># Calculate the dual descriptor which is required for the calculation of this feature</span>
         <span class="n">fukui_dual</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiDual</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_dual&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_dual"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -821,7 +821,7 @@
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-hardness_redox&quot;</span><span class="p">]</span>
+        <span class="n">global_hardness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-hardness_redox"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_hardness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_dual</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -838,13 +838,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHypersoftnessFmo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHypersoftnessFmo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalHypersoftnessFmo</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_hypersoftness_fmo&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_hypersoftness_fmo", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 576 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -852,18 +852,18 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHypersoftnessFmo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHypersoftnessFmo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_hypersoftness_fmo`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_hypersoftness_fmo`` feature."""</span>
         <span class="c1"># Calculate the dual descriptor which is required for the calculation of this feature</span>
         <span class="n">fukui_dual</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiDual</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_dual&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_dual"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-softness_fmo&quot;</span><span class="p">]</span>
+        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-softness_fmo"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_softness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_dual</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -880,13 +880,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHypersoftnessRedox">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHypersoftnessRedox">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalHypersoftnessRedox</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_hypersoftness_redox&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_hypersoftness_redox", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 577 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -894,7 +894,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalHypersoftnessRedox.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalHypersoftnessRedox.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_hypersoftness_redox`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_hypersoftness_redox`` feature."""</span>
         <span class="c1"># Check if energies of all three redox states are available</span>
         <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_energy_data</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -904,7 +904,7 @@
         <span class="c1"># Calculate the dual descriptor which is required for the calculation of this feature</span>
         <span class="n">fukui_dual</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiDual</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_dual&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_dual"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -918,7 +918,7 @@
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-softness_redox&quot;</span><span class="p">]</span>
+        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-softness_redox"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_softness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_dual</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -935,13 +935,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalNucleophilicityFmo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalNucleophilicityFmo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalNucleophilicityFmo</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_nucleophilicity_fmo&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_nucleophilicity_fmo", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 578 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -949,11 +949,11 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalNucleophilicityFmo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalNucleophilicityFmo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_nucleophilicity_fmo`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_nucleophilicity_fmo`` feature."""</span>
         <span class="c1"># Calculate the Fukui minus value which is required for the calculation of this feature</span>
         <span class="n">fukui_minus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiMinus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_minus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_minus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -961,7 +961,7 @@
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
         <span class="n">global_nucleophilicity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span>
-            <span class="s2">&quot;xtb3D-global-nucleophilicity_fmo&quot;</span>
+            <span class="s2">"xtb3D-global-nucleophilicity_fmo"</span>
         <span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_nucleophilicity</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -979,13 +979,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalNucleophilicityRedox">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalNucleophilicityRedox">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalNucleophilicityRedox</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_nucleophilicity_redox&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_nucleophilicity_redox", calculated</span>
 <span class="sd">    with xtb.</span>
 
 <span class="sd">    The index of this feature is 579 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -993,7 +993,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalNucleophilicityRedox.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalNucleophilicityRedox.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_nucleophilicity_redox`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_nucleophilicity_redox`` feature."""</span>
         <span class="c1"># Check if energies of all three redox states are available</span>
         <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_energy_data</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1003,7 +1003,7 @@
         <span class="c1"># Calculate the Fukui minus value which is required for the calculation of this feature</span>
         <span class="n">fukui_minus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiMinus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_minus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_minus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -1018,7 +1018,7 @@
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
         <span class="n">global_nucleophilicity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span>
-            <span class="s2">&quot;global-nucleophilicity_redox&quot;</span>
+            <span class="s2">"global-nucleophilicity_redox"</span>
         <span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_nucleophilicity</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -1036,13 +1036,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalRelativeElectrophilicity">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalRelativeElectrophilicity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalRelativeElectrophilicity</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_relative_electrophilicity&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_relative_electrophilicity",</span>
 <span class="sd">    calculated with xtb.</span>
 
 <span class="sd">    The index of this feature is 580 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1050,11 +1050,11 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalRelativeElectrophilicity.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalRelativeElectrophilicity.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_relative_electrophilicity`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_relative_electrophilicity`` feature."""</span>
         <span class="c1"># Calculate the Fukui minus value which is required for the calculation of this feature</span>
         <span class="n">fukui_minus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiMinus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_minus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_minus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -1063,7 +1063,7 @@
         <span class="c1"># Calculate the Fukui plus value which is required for the calculation of this feature</span>
         <span class="n">fukui_plus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiPlus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_plus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_plus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -1077,7 +1077,7 @@
             <span class="n">relative_electrophilicity</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">number</span><span class="o">=</span><span class="n">fukui_plus</span> <span class="o">/</span> <span class="n">fukui_minus</span><span class="p">,</span> <span class="n">ndigits</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;cannot be calculated because the Fukui minus coefficient (denominator) is zero&quot;</span>
+                <span class="s2">"cannot be calculated because the Fukui minus coefficient (denominator) is zero"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
@@ -1091,13 +1091,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalRelativeNucleophilicity">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalRelativeNucleophilicity">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalRelativeNucleophilicity</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_relative_nucleophilicity&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_relative_nucleophilicity", calculated</span>
 <span class="sd">    with xtb.</span>
 
 <span class="sd">    The index of this feature is 581 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1105,11 +1105,11 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalRelativeNucleophilicity.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalRelativeNucleophilicity.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_relative_nucleophilicity`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_relative_nucleophilicity`` feature."""</span>
         <span class="c1"># Calculate the Fukui minus value which is required for the calculation of this feature</span>
         <span class="n">fukui_minus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiMinus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_minus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_minus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -1118,7 +1118,7 @@
         <span class="c1"># Calculate the Fukui plus value which is required for the calculation of this feature</span>
         <span class="n">fukui_plus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiPlus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_plus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_plus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -1132,7 +1132,7 @@
             <span class="n">relative_nucleophilicity</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">number</span><span class="o">=</span><span class="n">fukui_minus</span> <span class="o">/</span> <span class="n">fukui_plus</span><span class="p">,</span> <span class="n">ndigits</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;cannot be calculated because the Fukui plus coefficient (denominator) is zero&quot;</span>
+                <span class="s2">"cannot be calculated because the Fukui plus coefficient (denominator) is zero"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
@@ -1146,13 +1146,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessMinusFmo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessMinusFmo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalSoftnessMinusFmo</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_softness_minus_fmo&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_softness_minus_fmo", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 582 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1160,18 +1160,18 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessMinusFmo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessMinusFmo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_softness_minus_fmo`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_softness_minus_fmo`` feature."""</span>
         <span class="c1"># Calculate the Fukui minus value which is required for the calculation of this feature</span>
         <span class="n">fukui_minus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiMinus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_minus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_minus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-softness_fmo&quot;</span><span class="p">]</span>
+        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-softness_fmo"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_softness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_minus</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -1188,13 +1188,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessMinusRedox">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessMinusRedox">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalSoftnessMinusRedox</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_softness_minus_redox&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_softness_minus_redox", calculated</span>
 <span class="sd">    with xtb.</span>
 
 <span class="sd">    The index of this feature is 583 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1202,7 +1202,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessMinusRedox.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessMinusRedox.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_softness_minus_redox`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_softness_minus_redox`` feature."""</span>
         <span class="c1"># Check if energies of all three redox states are available</span>
         <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_energy_data</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1212,7 +1212,7 @@
         <span class="c1"># Calculate the Fukui minus value which is required for the calculation of this feature</span>
         <span class="n">fukui_minus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiMinus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_minus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_minus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -1226,7 +1226,7 @@
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-softness_redox&quot;</span><span class="p">]</span>
+        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-softness_redox"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_softness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_minus</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -1243,13 +1243,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessPlusFmo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessPlusFmo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalSoftnessPlusFmo</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_softness_plus_fmo&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_softness_plus_fmo", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 584 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1257,18 +1257,18 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessPlusFmo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessPlusFmo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_softness_plus_fmo`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_softness_plus_fmo`` feature."""</span>
         <span class="c1"># Calculate the Fukui plus value which is required for the calculation of this feature</span>
         <span class="n">fukui_plus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiPlus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_plus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_plus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-softness_fmo&quot;</span><span class="p">]</span>
+        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-softness_fmo"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_softness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_plus</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -1285,13 +1285,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessPlusRedox">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessPlusRedox">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalSoftnessPlusRedox</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_softness_plus_redox&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_softness_plus_redox", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 585 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1299,7 +1299,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessPlusRedox.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessPlusRedox.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_softness_plus_redox`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_softness_plus_redox`` feature."""</span>
         <span class="c1"># Check if energies of all three redox states are available</span>
         <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_energy_data</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1309,7 +1309,7 @@
         <span class="c1"># Calculate the Fukui plus value which is required for the calculation of this feature</span>
         <span class="n">fukui_plus</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiPlus</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_plus&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_plus"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -1323,7 +1323,7 @@
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-softness_redox&quot;</span><span class="p">]</span>
+        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-softness_redox"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_softness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_plus</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -1340,13 +1340,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessZeroFmo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessZeroFmo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalSoftnessZeroFmo</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_softness_zero_fmo&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_softness_zero_fmo", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 586 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1354,18 +1354,18 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessZeroFmo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessZeroFmo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_softness_zero_fmo`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_softness_zero_fmo`` feature."""</span>
         <span class="c1"># Calculate the Fukui zero value which is required for the calculation of this feature</span>
         <span class="n">fukui_zero</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiZero</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_zero&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_zero"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;xtb3D-global-softness_fmo&quot;</span><span class="p">]</span>
+        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"xtb3D-global-softness_fmo"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_softness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_zero</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -1382,13 +1382,13 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessZeroRedox">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessZeroRedox">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Xtb3DAtomCdftLocalSoftnessZeroRedox</span><span class="p">(</span><span class="n">_Xtb3DAtomCdftLocal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_local_softness_zero_redox&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_local_softness_zero_redox", calculated with</span>
 <span class="sd">    xtb.</span>
 
 <span class="sd">    The index of this feature is 587 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;xtb&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "xtb" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1396,7 +1396,7 @@
 <div class="viewcode-block" id="Xtb3DAtomCdftLocalSoftnessZeroRedox.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.xtb_cdft.Xtb3DAtomCdftLocalSoftnessZeroRedox.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``xtb3D-atom-cdft_local_softness_zero_redox`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``xtb3D-atom-cdft_local_softness_zero_redox`` feature."""</span>
         <span class="c1"># Check if energies of all three redox states are available</span>
         <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_energy_data</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1406,7 +1406,7 @@
         <span class="c1"># Calculate the Fukui zero value which is required for the calculation of this feature</span>
         <span class="n">fukui_zero</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap_fukui</span><span class="p">(</span>
             <span class="n">factory</span><span class="o">=</span><span class="n">Xtb3DAtomCdftCondensedFukuiZero</span><span class="p">,</span>
-            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">&quot;xtb3D-atom-cdft_condensed_fukui_zero&quot;</span><span class="p">,</span>
+            <span class="n">fukui_feature_name</span><span class="o">=</span><span class="s2">"xtb3D-atom-cdft_condensed_fukui_zero"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="n">error_message</span>
@@ -1420,7 +1420,7 @@
             <span class="k">return</span>
 
         <span class="c1"># Calculate the desired value and write it to the results dictionary</span>
-        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">&quot;global-softness_redox&quot;</span><span class="p">]</span>
+        <span class="n">global_softness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="s2">"global-softness_redox"</span><span class="p">]</span>
 
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">global_softness</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fukui_zero</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>  <span class="c1"># for type checker</span>
@@ -1450,7 +1450,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -1467,7 +1467,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

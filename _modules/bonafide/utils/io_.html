@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.utils.io_</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Utility functions for input/output operations.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Utility functions for input/output operations."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -295,7 +295,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">read_mol_object</span><span class="p">(</span>
     <span class="n">mol</span><span class="p">:</span> <span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Process an RDKit molecule object for incorporation into a molecule vault.</span>
+<span class="w">    </span><span class="sd">"""Process an RDKit molecule object for incorporation into a molecule vault.</span>
 
 <span class="sd">    The conformer molecule-level properties are moved to properties of the processed molecule</span>
 <span class="sd">    objects. The mol objects are not sanitized.</span>
@@ -313,14 +313,14 @@
 <span class="sd">        * The initial input RDKit molecule object.</span>
 <span class="sd">        * A list of RDKit molecule objects, each containing one conformer of the input molecule.</span>
 <span class="sd">        * An error message if the input molecule object is not valid, otherwise ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_errmsg</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="c1"># Ensure validity of RDKit mol object</span>
     <span class="c1"># Sanitization is not performed as this might modify the user mol object in an undesired way.</span>
     <span class="c1"># Instead, the user is responsible to ensure that the input mol object is valid.</span>
     <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span> <span class="o">!=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">:</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">&quot;the input value is not a valid RDKit mol object&quot;</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">"the input value is not a valid RDKit mol object"</span>
         <span class="k">return</span> <span class="n">mol</span><span class="p">,</span> <span class="p">[],</span> <span class="n">_errmsg</span>
 
     <span class="k">if</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetNumConformers</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
@@ -331,7 +331,7 @@
     <span class="n">props</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">conf</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mol</span><span class="o">.</span><span class="n">GetConformers</span><span class="p">()):</span>
         <span class="k">if</span> <span class="n">conf</span><span class="o">.</span><span class="n">Is3D</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
-            <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;the conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> is 2D; only 3D conformers are supported&quot;</span>
+            <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"the conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> is 2D; only 3D conformers are supported"</span>
             <span class="k">return</span> <span class="n">mol</span><span class="p">,</span> <span class="p">[],</span> <span class="n">_errmsg</span>
 
         <span class="n">mol_</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">Mol</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
@@ -345,13 +345,13 @@
         <span class="k">for</span> <span class="n">prop_name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">prop</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">dtype</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
 
-            <span class="k">if</span> <span class="s2">&quot;int&quot;</span> <span class="ow">in</span> <span class="n">dtype</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"int"</span> <span class="ow">in</span> <span class="n">dtype</span><span class="p">:</span>
                 <span class="n">m</span><span class="o">.</span><span class="n">SetIntProp</span><span class="p">(</span><span class="n">prop_name</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
-            <span class="k">elif</span> <span class="s2">&quot;float&quot;</span> <span class="ow">in</span> <span class="n">dtype</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="s2">"float"</span> <span class="ow">in</span> <span class="n">dtype</span><span class="p">:</span>
                 <span class="n">m</span><span class="o">.</span><span class="n">SetDoubleProp</span><span class="p">(</span><span class="n">prop_name</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
-            <span class="k">elif</span> <span class="n">dtype</span> <span class="o">==</span> <span class="s2">&quot;str&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">dtype</span> <span class="o">==</span> <span class="s2">"str"</span><span class="p">:</span>
                 <span class="n">m</span><span class="o">.</span><span class="n">SetProp</span><span class="p">(</span><span class="n">prop_name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">dtype</span> <span class="o">==</span> <span class="s2">&quot;bool&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">dtype</span> <span class="o">==</span> <span class="s2">"bool"</span><span class="p">:</span>
                 <span class="n">m</span><span class="o">.</span><span class="n">SetBoolProp</span><span class="p">(</span><span class="n">prop_name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">mol</span><span class="p">,</span> <span class="n">mols</span><span class="p">,</span> <span class="n">_errmsg</span></div>
@@ -361,7 +361,7 @@
 <div class="viewcode-block" id="read_smiles">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.io_.read_smiles">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_smiles</span><span class="p">(</span><span class="n">smiles</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a SMILES string and return an RDKit molecule object and an error message</span>
+<span class="w">    </span><span class="sd">"""Read a SMILES string and return an RDKit molecule object and an error message</span>
 <span class="sd">    (``None`` if no error occurs).</span>
 
 <span class="sd">    Explicit hydrogen atoms are not removed. Sanitization is performed.</span>
@@ -379,7 +379,7 @@
 <span class="sd">        * An RDKit molecule object if the SMILES string could be parsed, otherwise ``None``.</span>
 <span class="sd">        * An error message if the SMILES string could not be parsed or sanitized, otherwise</span>
 <span class="sd">          ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_errmsg</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">mol</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -392,11 +392,11 @@
     <span class="k">try</span><span class="p">:</span>
         <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">SMILES</span><span class="o">=</span><span class="n">smiles</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Generation of RDKit mol object from SMILES string failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">.&quot;</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Generation of RDKit mol object from SMILES string failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">."</span>
         <span class="k">return</span> <span class="n">mol</span><span class="p">,</span> <span class="n">_errmsg</span>
 
     <span class="k">if</span> <span class="n">mol</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">&quot;Generation of RDKit mol object from SMILES string failed as it resulted in None.&quot;</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">"Generation of RDKit mol object from SMILES string failed as it resulted in None."</span>
 
     <span class="k">return</span> <span class="n">mol</span><span class="p">,</span> <span class="n">_errmsg</span></div>
 
@@ -405,7 +405,7 @@
 <div class="viewcode-block" id="read_smarts">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.io_.read_smarts">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_smarts</span><span class="p">(</span><span class="n">smarts</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a SMARTS pattern and return an RDKit molecule object and an error message</span>
+<span class="w">    </span><span class="sd">"""Read a SMARTS pattern and return an RDKit molecule object and an error message</span>
 <span class="sd">    (``None`` if no error).</span>
 
 <span class="sd">    Parameters</span>
@@ -420,28 +420,28 @@
 
 <span class="sd">        * An RDKit molecule object if the SMARTS pattern could be parsed, otherwise ``None``.</span>
 <span class="sd">        * An error message if the SMARTS pattern could not be parsed, otherwise ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_errmsg</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">mol</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="c1"># Check if SMARTS string is empty</span>
     <span class="n">smarts</span> <span class="o">=</span> <span class="n">smarts</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">smarts</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">&quot;the SMARTS string must not be empty&quot;</span>
+    <span class="k">if</span> <span class="n">smarts</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">"the SMARTS string must not be empty"</span>
         <span class="k">return</span> <span class="n">mol</span><span class="p">,</span> <span class="n">_errmsg</span>
 
     <span class="c1"># Try to generate RDKit mol object</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmarts</span><span class="p">(</span><span class="n">SMARTS</span><span class="o">=</span><span class="n">smarts</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;generation of RDKit mol object failed for SMARTS string &#39;</span><span class="si">{</span><span class="n">smarts</span><span class="si">}</span><span class="s2">&#39;: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"generation of RDKit mol object failed for SMARTS string '</span><span class="si">{</span><span class="n">smarts</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">return</span> <span class="n">mol</span><span class="p">,</span> <span class="n">_errmsg</span>
 
     <span class="c1"># Check if mol is None</span>
     <span class="k">if</span> <span class="n">mol</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;generation of RDKit mol object failed for SMARTS string &#39;</span><span class="si">{</span><span class="n">smarts</span><span class="si">}</span><span class="s2">&#39; as it &quot;</span>
-            <span class="s2">&quot;resulted in None&quot;</span>
+            <span class="sa">f</span><span class="s2">"generation of RDKit mol object failed for SMARTS string '</span><span class="si">{</span><span class="n">smarts</span><span class="si">}</span><span class="s2">' as it "</span>
+            <span class="s2">"resulted in None"</span>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">mol</span><span class="p">,</span> <span class="n">_errmsg</span></div>
@@ -453,7 +453,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_validate_xyz</span><span class="p">(</span>
     <span class="n">file_lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">number_of_atoms</span><span class="p">:</span> <span class="nb">int</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the individual lines of an XYZ file with one or more conformers.</span>
+<span class="w">    </span><span class="sd">"""Validate the individual lines of an XYZ file with one or more conformers.</span>
 
 <span class="sd">    The following points are ensured:</span>
 
@@ -484,9 +484,9 @@
 <span class="sd">        A tuple containing:</span>
 
 <span class="sd">        * A list of the comment lines of each conformer block.</span>
-<span class="sd">        * A list of strings, each string representing one conformer&#39;s atom lines.</span>
+<span class="sd">        * A list of strings, each string representing one conformer's atom lines.</span>
 <span class="sd">        * An error message if the file lines are not valid, otherwise ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_errmsg</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="c1"># Get individual atom blocks and check if they are valid</span>
@@ -500,17 +500,17 @@
             <span class="n">n_atoms_in_block</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">file_lines</span><span class="p">[</span><span class="n">start_line_idx</span><span class="p">])</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;the first line of XYZ block with index </span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> is not a single valid &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;integer specifying the number of atoms in the molecule: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="sa">f</span><span class="s2">"the first line of XYZ block with index </span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> is not a single valid "</span>
+                <span class="sa">f</span><span class="s2">"integer specifying the number of atoms in the molecule: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">comment_line_in_blocks</span><span class="p">,</span> <span class="n">atom_lines_in_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
 
         <span class="c1"># Check if number of atoms in block matches number of atoms in first block</span>
         <span class="k">if</span> <span class="n">n_atoms_in_block</span> <span class="o">!=</span> <span class="n">number_of_atoms</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;the number of atoms specified in the first line of XYZ block with index &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">n_atoms_in_block</span><span class="si">}</span><span class="s2">) does not match the number of atoms &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;specified in the XYZ block with index 0 (</span><span class="si">{</span><span class="n">number_of_atoms</span><span class="si">}</span><span class="s2">)&quot;</span>
+                <span class="sa">f</span><span class="s2">"the number of atoms specified in the first line of XYZ block with index "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">n_atoms_in_block</span><span class="si">}</span><span class="s2">) does not match the number of atoms "</span>
+                <span class="sa">f</span><span class="s2">"specified in the XYZ block with index 0 (</span><span class="si">{</span><span class="n">number_of_atoms</span><span class="si">}</span><span class="s2">)"</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">comment_line_in_blocks</span><span class="p">,</span> <span class="n">atom_lines_in_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
 
@@ -526,16 +526,16 @@
             <span class="c1"># Check file format (element symbol + 3 coordinates per line)</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">splitted</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;a line in xzy block with index </span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> does not contain &quot;</span>
-                    <span class="s2">&quot;exactly one element symbol and three cartesian coordinates (x, y, z)&quot;</span>
+                    <span class="sa">f</span><span class="s2">"a line in xzy block with index </span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> does not contain "</span>
+                    <span class="s2">"exactly one element symbol and three cartesian coordinates (x, y, z)"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="n">comment_line_in_blocks</span><span class="p">,</span> <span class="n">atom_lines_in_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
 
             <span class="c1"># Check if element symbol is valid</span>
             <span class="k">if</span> <span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ELEMENT_SYMBOLS</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;element symbol &#39;</span><span class="si">{</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&#39; in xzy block with index &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> is not a valid element symbol&quot;</span>
+                    <span class="sa">f</span><span class="s2">"element symbol '</span><span class="si">{</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">' in xzy block with index "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> is not a valid element symbol"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="n">comment_line_in_blocks</span><span class="p">,</span> <span class="n">atom_lines_in_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
 
@@ -545,8 +545,8 @@
                     <span class="nb">float</span><span class="p">(</span><span class="n">coord</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;one of the coordinates in xzy block with index </span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> is not a &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;valid float: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"one of the coordinates in xzy block with index </span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> is not a "</span>
+                    <span class="sa">f</span><span class="s2">"valid float: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">."</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="n">comment_line_in_blocks</span><span class="p">,</span> <span class="n">atom_lines_in_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
 
@@ -557,9 +557,9 @@
         <span class="c1"># Check if number of atom lines matches number of atoms</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">atom_lines_in_block</span><span class="p">)</span> <span class="o">!=</span> <span class="n">number_of_atoms</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;the number of atom lines in XYZ block with index </span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">atom_lines_in_block</span><span class="p">)</span><span class="si">}</span><span class="s2">) does not match the number of atoms of the molecule &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;specified in the first line of the file (</span><span class="si">{</span><span class="n">number_of_atoms</span><span class="si">}</span><span class="s2">)&quot;</span>
+                <span class="sa">f</span><span class="s2">"the number of atom lines in XYZ block with index </span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">atom_lines_in_block</span><span class="p">)</span><span class="si">}</span><span class="s2">) does not match the number of atoms of the molecule "</span>
+                <span class="sa">f</span><span class="s2">"specified in the first line of the file (</span><span class="si">{</span><span class="n">number_of_atoms</span><span class="si">}</span><span class="s2">)"</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">comment_line_in_blocks</span><span class="p">,</span> <span class="n">atom_lines_in_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
 
@@ -567,15 +567,15 @@
         <span class="k">if</span> <span class="n">elements</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">elements</span> <span class="o">!=</span> <span class="n">elements_in_block</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;the elements in the XYZ block of conformer with index </span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> are not &quot;</span>
-                    <span class="s2">&quot;identical and/or in the same order as found in the conformer with index 0&quot;</span>
+                    <span class="sa">f</span><span class="s2">"the elements in the XYZ block of conformer with index </span><span class="si">{</span><span class="n">block_idx</span><span class="si">}</span><span class="s2"> are not "</span>
+                    <span class="s2">"identical and/or in the same order as found in the conformer with index 0"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="n">comment_line_in_blocks</span><span class="p">,</span> <span class="n">atom_lines_in_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">elements</span> <span class="o">=</span> <span class="n">elements_in_block</span>
 
         <span class="c1"># Add atom lines of block to list of all blocks</span>
-        <span class="n">atom_lines_in_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">atom_lines_in_block</span><span class="p">))</span>
+        <span class="n">atom_lines_in_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">atom_lines_in_block</span><span class="p">))</span>
 
     <span class="k">return</span> <span class="n">comment_line_in_blocks</span><span class="p">,</span> <span class="n">atom_lines_in_blocks</span><span class="p">,</span> <span class="n">_errmsg</span></div>
 
@@ -584,7 +584,7 @@
 <div class="viewcode-block" id="read_xyz_file">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.io_.read_xyz_file">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_xyz_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read an XYZ file with one or more conformers and validate its content.</span>
+<span class="w">    </span><span class="sd">"""Read an XYZ file with one or more conformers and validate its content.</span>
 
 <span class="sd">    The first line of each conformer block contains the number of atoms, the second line is a</span>
 <span class="sd">    comment line, and the subsequent lines contain the atom symbols and their cartesian coordinates</span>
@@ -601,32 +601,32 @@
 <span class="sd">    Tuple[Optional[List[str]], Optional[str]]</span>
 <span class="sd">        A tuple containing:</span>
 
-<span class="sd">        * A list of strings, each representing one conformer&#39;s XYZ block.</span>
+<span class="sd">        * A list of strings, each representing one conformer's XYZ block.</span>
 <span class="sd">        * An error message if the file could not be read or is not valid, otherwise ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_errmsg</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">xyz_blocks</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="c1"># Ensure correct file extension (just for double-checking)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">file_path</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.xyz&quot;</span><span class="p">):</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">&quot;the file does not have the expected .xyz file extension&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">file_path</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".xyz"</span><span class="p">):</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">"the file does not have the expected .xyz file extension"</span>
         <span class="k">return</span> <span class="n">xyz_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
 
     <span class="c1"># Try to open the file</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;opening of the file failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"opening of the file failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">return</span> <span class="n">xyz_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
 
     <span class="c1"># Strip away empty lines at the end of the file</span>
-    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">lines</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">lines</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 
     <span class="c1"># Check if file is empty</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">&quot;the file is empty or only contains empty lines&quot;</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">"the file is empty or only contains empty lines"</span>
         <span class="k">return</span> <span class="n">xyz_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
 
     <span class="c1"># Try to get the number of atoms of the first conformer</span>
@@ -634,16 +634,16 @@
         <span class="n">n_atoms</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
     <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="s2">&quot;the first line of the file is not a single valid integer defining the number &quot;</span>
-            <span class="s2">&quot;of atoms in the molecule&quot;</span>
+            <span class="s2">"the first line of the file is not a single valid integer defining the number "</span>
+            <span class="s2">"of atoms in the molecule"</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">xyz_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
 
     <span class="c1"># Check if at least as many lines as atoms + 2 are present</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">n_atoms</span> <span class="o">+</span> <span class="mi">2</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;the file contains fewer non-empty lines (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span><span class="si">}</span><span class="s2">) than required for a single &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;structure block with </span><span class="si">{</span><span class="n">n_atoms</span><span class="si">}</span><span class="s2"> atoms&quot;</span>
+            <span class="sa">f</span><span class="s2">"the file contains fewer non-empty lines (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span><span class="si">}</span><span class="s2">) than required for a single "</span>
+            <span class="sa">f</span><span class="s2">"structure block with </span><span class="si">{</span><span class="n">n_atoms</span><span class="si">}</span><span class="s2"> atoms"</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">xyz_blocks</span><span class="p">,</span> <span class="n">_errmsg</span>
 
@@ -658,12 +658,12 @@
     <span class="k">try</span><span class="p">:</span>
         <span class="n">xyz_blocks</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">comment</span><span class="p">,</span> <span class="n">atom_lines</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">comment_line_in_blocks</span><span class="p">,</span> <span class="n">atom_lines_in_blocks</span><span class="p">):</span>
-            <span class="n">xyz_block</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">n_atoms</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">comment</span><span class="si">}{</span><span class="n">atom_lines</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">xyz_block</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_atoms</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">comment</span><span class="si">}{</span><span class="n">atom_lines</span><span class="si">}</span><span class="s2">"</span>
             <span class="n">xyz_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">xyz_block</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="s2">&quot;the file was successfully read and validated, but the &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;final formatting of the individual XYZ blocks failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="s2">"the file was successfully read and validated, but the "</span>
+            <span class="sa">f</span><span class="s2">"final formatting of the individual XYZ blocks failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">xyz_blocks</span><span class="p">,</span> <span class="n">_errmsg</span></div>
@@ -673,7 +673,7 @@
 <div class="viewcode-block" id="_validate_sdf">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.io_._validate_sdf">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">_validate_sdf</span><span class="p">(</span><span class="n">sdf_mols</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the individual RDKit molecule objects generated from an SD file with one or more</span>
+<span class="w">    </span><span class="sd">"""Validate the individual RDKit molecule objects generated from an SD file with one or more</span>
 <span class="sd">    conformers.</span>
 
 <span class="sd">    The following points are ensured:</span>
@@ -701,7 +701,7 @@
 <span class="sd">        * An error message if the molecule objects are not valid, otherwise ``None``.</span>
 <span class="sd">        * A warning message if the conformers have different stereochemical information, otherwise</span>
 <span class="sd">          ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_errmsg</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">_stereomsg</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">_stereowarn</span> <span class="o">=</span> <span class="p">[]</span>
@@ -714,8 +714,8 @@
         <span class="c1"># Check if mol is None</span>
         <span class="k">if</span> <span class="n">mol</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;generation of RDKit mol object from SDF block failed for conformer &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> as it resulted in None&quot;</span>
+                <span class="sa">f</span><span class="s2">"generation of RDKit mol object from SDF block failed for conformer "</span>
+                <span class="sa">f</span><span class="s2">"with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> as it resulted in None"</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">_errmsg</span><span class="p">,</span> <span class="n">_stereomsg</span>
 
@@ -724,8 +724,8 @@
         <span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">els</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">el</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ELEMENT_SYMBOLS</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;element symbol &#39;</span><span class="si">{</span><span class="n">el</span><span class="si">}</span><span class="s2">&#39; in SDF block with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> is not a valid &quot;</span>
-                    <span class="s2">&quot;element symbol&quot;</span>
+                    <span class="sa">f</span><span class="s2">"element symbol '</span><span class="si">{</span><span class="n">el</span><span class="si">}</span><span class="s2">' in SDF block with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> is not a valid "</span>
+                    <span class="s2">"element symbol"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="n">_errmsg</span><span class="p">,</span> <span class="n">_stereomsg</span>
 
@@ -737,8 +737,8 @@
             <span class="n">smi_no_stereo</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolToSmiles</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="n">isomericSmiles</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;the generation of the SMILES string from the RDKit mol object for conformer &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;validation failed for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="s2">"the generation of the SMILES string from the RDKit mol object for conformer "</span>
+                <span class="sa">f</span><span class="s2">"validation failed for conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">_errmsg</span><span class="p">,</span> <span class="n">_stereomsg</span>
 
@@ -750,9 +750,9 @@
             <span class="c1"># SMILES</span>
             <span class="k">if</span> <span class="n">smi_no_stereo</span> <span class="o">!=</span> <span class="n">_smiles_no_stereo</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;the generated SMILES string of the conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;(&#39;</span><span class="si">{</span><span class="n">smi_no_stereo</span><span class="si">}</span><span class="s2">&#39;) does not match the SMILES string of the conformer with &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;index 0 (&#39;</span><span class="si">{</span><span class="n">_smiles_no_stereo</span><span class="si">}</span><span class="s2">&#39;); stereochemical information excluded&quot;</span>
+                    <span class="sa">f</span><span class="s2">"the generated SMILES string of the conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="sa">f</span><span class="s2">"('</span><span class="si">{</span><span class="n">smi_no_stereo</span><span class="si">}</span><span class="s2">') does not match the SMILES string of the conformer with "</span>
+                    <span class="sa">f</span><span class="s2">"index 0 ('</span><span class="si">{</span><span class="n">_smiles_no_stereo</span><span class="si">}</span><span class="s2">'); stereochemical information excluded"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="n">_errmsg</span><span class="p">,</span> <span class="n">_stereomsg</span>
 
@@ -762,25 +762,25 @@
             <span class="c1"># Elements</span>
             <span class="k">if</span> <span class="n">els</span> <span class="o">!=</span> <span class="n">_elements</span><span class="p">:</span>
                 <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;the elements of the conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> are not identical &quot;</span>
-                    <span class="s2">&quot;and/or in the same order as found in the conformer with index 0&quot;</span>
+                    <span class="sa">f</span><span class="s2">"the elements of the conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> are not identical "</span>
+                    <span class="s2">"and/or in the same order as found in the conformer with index 0"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="n">_errmsg</span><span class="p">,</span> <span class="n">_stereomsg</span>
 
         <span class="c1"># Ensure that conformer is 3D</span>
         <span class="k">if</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetConformer</span><span class="p">()</span><span class="o">.</span><span class="n">Is3D</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;the conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> is not 3D. Only SD files containing 3D &quot;</span>
-                <span class="s2">&quot;information are supported&quot;</span>
+                <span class="sa">f</span><span class="s2">"the conformer with index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> is not 3D. Only SD files containing 3D "</span>
+                <span class="s2">"information are supported"</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">_errmsg</span><span class="p">,</span> <span class="n">_stereomsg</span>
 
     <span class="c1"># Format stereochemistry warning message if applicable</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">_stereowarn</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">_stereomsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;File validation: the conformers with the following indices have different &quot;</span>
-            <span class="s2">&quot;stereochemical information than the conformer with index 0 (but identical atom &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;connectivity): </span><span class="si">{</span><span class="n">_stereowarn</span><span class="si">}</span><span class="s2">. Ensure that this is intended.&quot;</span>
+            <span class="sa">f</span><span class="s2">"File validation: the conformers with the following indices have different "</span>
+            <span class="s2">"stereochemical information than the conformer with index 0 (but identical atom "</span>
+            <span class="sa">f</span><span class="s2">"connectivity): </span><span class="si">{</span><span class="n">_stereowarn</span><span class="si">}</span><span class="s2">. Ensure that this is intended."</span>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">_errmsg</span><span class="p">,</span> <span class="n">_stereomsg</span></div>
@@ -792,7 +792,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">read_sd_file</span><span class="p">(</span>
     <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">]],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read an SD file with one or more conformers.</span>
+<span class="w">    </span><span class="sd">"""Read an SD file with one or more conformers.</span>
 
 <span class="sd">    Explicit hydrogen atoms are not removed. Sanitization is not performed at this stage. Instead,</span>
 <span class="sd">    it is done for every conformer separately in</span>
@@ -815,21 +815,21 @@
 <span class="sd">        * An error message if the file could not be read or is not valid, otherwise ``None``.</span>
 <span class="sd">        * A warning message if the conformers have different stereochemical information, otherwise</span>
 <span class="sd">          ``None``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">sdf_mols</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">_errmsg</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">_stereomsg</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="c1"># Ensure correct file extension (just for double-checking)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">file_path</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.sdf&quot;</span><span class="p">):</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">&quot;the file does not have the expected .sdf file extension&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">file_path</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".sdf"</span><span class="p">):</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="s2">"the file does not have the expected .sdf file extension"</span>
         <span class="k">return</span> <span class="n">sdf_mols</span><span class="p">,</span> <span class="n">_errmsg</span><span class="p">,</span> <span class="n">_stereomsg</span>
 
     <span class="c1"># Try to open the file</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">suppl</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">SDMolSupplier</span><span class="p">(</span><span class="n">fileName</span><span class="o">=</span><span class="n">file_path</span><span class="p">,</span> <span class="n">sanitize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">removeHs</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;opening of the file failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"opening of the file failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">return</span> <span class="n">sdf_mols</span><span class="p">,</span> <span class="n">_errmsg</span><span class="p">,</span> <span class="n">_stereomsg</span>
 
     <span class="c1"># Get mol objects</span>
@@ -838,7 +838,7 @@
     <span class="c1"># Validate the mol objects</span>
     <span class="n">_errmsg</span><span class="p">,</span> <span class="n">_stereomsg</span> <span class="o">=</span> <span class="n">_validate_sdf</span><span class="p">(</span><span class="n">sdf_mols</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">_errmsg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;validation of the file failed: </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">_errmsg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"validation of the file failed: </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span>
         <span class="n">sdf_mols</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">return</span> <span class="n">sdf_mols</span><span class="p">,</span> <span class="n">_errmsg</span><span class="p">,</span> <span class="n">_stereomsg</span></div>
@@ -848,7 +848,7 @@
 <div class="viewcode-block" id="write_sd_file">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.io_.write_sd_file">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">write_sd_file</span><span class="p">(</span><span class="n">mol</span><span class="p">:</span> <span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">,</span> <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write an SD file from an RDKit mol object.</span>
+<span class="w">    </span><span class="sd">"""Write an SD file from an RDKit mol object.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -860,7 +860,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    None</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">with</span> <span class="n">Chem</span><span class="o">.</span><span class="n">SDWriter</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">writer</span><span class="p">:</span>
         <span class="n">writer</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span></div>
 
@@ -871,7 +871,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">extract_energy_from_string</span><span class="p">(</span>
     <span class="n">line</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read the energy and its unit from a string and convert it to kJ/mol.</span>
+<span class="w">    </span><span class="sd">"""Read the energy and its unit from a string and convert it to kJ/mol.</span>
 
 <span class="sd">    Supported energy units are: kcal/mol, kJ/mol, and Eh (Hartree).</span>
 
@@ -889,12 +889,12 @@
 <span class="sd">        * The unit as submitted if found (or ``None`` if no valid unit is found)</span>
 <span class="sd">        * The energy value converted to kJ/mol (or ``None`` if no valid energy is found)</span>
 <span class="sd">        * An error message (``None`` if no error occurred).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Energy conversions</span>
     <span class="n">_conversions</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;kj_mol&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-        <span class="s2">&quot;kcal_mol&quot;</span><span class="p">:</span> <span class="n">KCAL_MOL_TO_KJ_MOL</span><span class="p">,</span>
-        <span class="s2">&quot;eh&quot;</span><span class="p">:</span> <span class="n">EH_TO_KJ_MOL</span><span class="p">,</span>
+        <span class="s2">"kj_mol"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="s2">"kcal_mol"</span><span class="p">:</span> <span class="n">KCAL_MOL_TO_KJ_MOL</span><span class="p">,</span>
+        <span class="s2">"eh"</span><span class="p">:</span> <span class="n">EH_TO_KJ_MOL</span><span class="p">,</span>
     <span class="p">}</span>
 
     <span class="n">_line</span> <span class="o">=</span> <span class="n">line</span>
@@ -909,13 +909,13 @@
     <span class="k">for</span> <span class="n">base_unit</span><span class="p">,</span> <span class="n">symbol_list</span> <span class="ow">in</span> <span class="n">ENERGY_UNITS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">symbol_list</span><span class="p">:</span>
             <span class="n">pattern</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">rf</span><span class="s2">&quot;([-+]?(?:\d</span><span class="se">{{</span><span class="s2">1,3</span><span class="se">}}</span><span class="s2">(?:,\d</span><span class="se">{{</span><span class="s2">3</span><span class="se">}}</span><span class="s2">)*|\d+)(?:\.\d+)?(?:[eE][-+]?\d+)?)\s*</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">rf</span><span class="s2">"([-+]?(?:\d</span><span class="se">{{</span><span class="s2">1,3</span><span class="se">}}</span><span class="s2">(?:,\d</span><span class="se">{{</span><span class="s2">3</span><span class="se">}}</span><span class="s2">)*|\d+)(?:\.\d+)?(?:[eE][-+]?\d+)?)\s*</span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
             <span class="n">matches</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">energy_as_submitted</span> <span class="o">=</span> <span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="n">energy_as_submitted</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">energy_as_submitted</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
+                <span class="n">energy_as_submitted</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">energy_as_submitted</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
                 <span class="n">unit_as_submitted</span> <span class="o">=</span> <span class="n">base_unit</span>
                 <span class="k">break</span>
 
@@ -925,8 +925,8 @@
         <span class="n">energy</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">energy_as_submitted</span> <span class="o">*</span> <span class="n">_conversions</span><span class="p">[</span><span class="n">unit_as_submitted</span><span class="p">])</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;no valid energy value with a supported unit (kJ/mol, kcal/mol, Eh) could be &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;extracted from the string &#39;</span><span class="si">{</span><span class="n">_line</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
+            <span class="sa">f</span><span class="s2">"no valid energy value with a supported unit (kJ/mol, kcal/mol, Eh) could be "</span>
+            <span class="sa">f</span><span class="s2">"extracted from the string '</span><span class="si">{</span><span class="n">_line</span><span class="si">}</span><span class="s2">'"</span>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">energy_as_submitted</span><span class="p">,</span> <span class="n">unit_as_submitted</span><span class="p">,</span> <span class="n">energy</span><span class="p">,</span> <span class="n">_errmsg</span></div>
@@ -940,7 +940,7 @@
     <span class="n">coordinates</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span>
     <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write a list of elements and their coordinates to an XYZ file.</span>
+<span class="w">    </span><span class="sd">"""Write a list of elements and their coordinates to an XYZ file.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -954,14 +954,14 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    None</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Format file content</span>
-    <span class="n">xyz</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">)</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">&quot;</span>
+    <span class="n">xyz</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">)</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
     <span class="k">for</span> <span class="n">el</span><span class="p">,</span> <span class="n">coord</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">elements</span><span class="p">,</span> <span class="n">coordinates</span><span class="p">):</span>
-        <span class="n">xyz</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">el</span><span class="si">}</span><span class="s2">    </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">    </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">    </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+        <span class="n">xyz</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">el</span><span class="si">}</span><span class="s2">    </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">    </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">    </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
 
     <span class="c1"># Write file</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">xyz</span><span class="p">)</span></div>
 
 </pre></div>
@@ -982,7 +982,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -999,7 +999,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

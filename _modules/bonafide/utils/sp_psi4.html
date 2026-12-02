@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.utils.sp_psi4</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;``Psi4`` single-point energy calculation module.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""``Psi4`` single-point energy calculation module."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -298,7 +298,7 @@
 <div class="viewcode-block" id="Psi4SP">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.sp_psi4.Psi4SP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Psi4SP</span><span class="p">(</span><span class="n">BaseSinglePoint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Perform a single-point energy calculation with Psi4.</span>
+<span class="w">    </span><span class="sd">"""Perform a single-point energy calculation with Psi4.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -320,11 +320,11 @@
 <span class="sd">    elements : NDArray[np.str\_]</span>
 <span class="sd">        The element symbols of the molecule.</span>
 <span class="sd">    engine_name : str</span>
-<span class="sd">        The name of the computational engine used, set to &quot;Psi4&quot;.</span>
+<span class="sd">        The name of the computational engine used, set to "Psi4".</span>
 <span class="sd">    maxiter : int</span>
 <span class="sd">        The maximum number of SCF iterations.</span>
 <span class="sd">    memory : str</span>
-<span class="sd">        The amount of memory to be used, e.g., &quot;2 gb&quot;.</span>
+<span class="sd">        The amount of memory to be used, e.g., "2 gb".</span>
 <span class="sd">    method : str</span>
 <span class="sd">        The quantum chemical method to be used in the calculation.</span>
 <span class="sd">    multiplicity : int</span>
@@ -338,8 +338,8 @@
 <span class="sd">    solvent_model_solver : str</span>
 <span class="sd">        The solver to be used for the solvent model in the calculation.</span>
 <span class="sd">    state : str</span>
-<span class="sd">        The redox state of the molecule, either &quot;n&quot;, &quot;n+1&quot;, or &quot;n-1&quot;.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        The redox state of the molecule, either "n", "n+1", or "n-1".</span>
+<span class="sd">    """</span>
 
     <span class="n">PSI_SCRATCH</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">CLEAN_SCRATCH_AFTER_CALCULATION</span><span class="p">:</span> <span class="nb">bool</span>
@@ -351,13 +351,13 @@
     <span class="c1"># Other types are specified in the base class</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">engine_name</span> <span class="o">=</span> <span class="s2">&quot;Psi4&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">engine_name</span> <span class="o">=</span> <span class="s2">"Psi4"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Psi4SP.calculate">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.sp_psi4.Psi4SP.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">write_el_struc_file</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run a single-point energy calculation with Psi4.</span>
+<span class="w">        </span><span class="sd">"""Run a single-point energy calculation with Psi4.</span>
 
 <span class="sd">        If ``write_el_struc_file`` is ``False``, the molden file path is returned as ``None``.</span>
 
@@ -371,9 +371,9 @@
 <span class="sd">        Tuple[float, Optional[str]]</span>
 <span class="sd">            A tuple containing the electronic energy in kJ/mol and the path to the molden file</span>
 <span class="sd">            (``None`` if ``write_el_struc_file`` is ``False``).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Output file name</span>
-        <span class="n">_out_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">_out_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Get XYZ input string</span>
         <span class="n">structure_input_string</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_structure_input_string</span><span class="p">(</span>
@@ -386,30 +386,35 @@
         <span class="c1"># Set logging level</span>
         <span class="n">_root_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">()</span>
         <span class="n">_psi4_loggers</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_root_logger</span><span class="o">.</span><span class="n">manager</span><span class="o">.</span><span class="n">loggerDict</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;psi4&quot;</span><span class="p">)</span>
+            <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_root_logger</span><span class="o">.</span><span class="n">manager</span><span class="o">.</span><span class="n">loggerDict</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"psi4"</span><span class="p">)</span>
         <span class="p">]</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_psi4_loggers</span><span class="p">:</span>
             <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
 
+        <span class="c1"># optking is imported by Psi4 during the calculation and warns about pydantic v2 on import</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"psi4.optking"</span><span class="p">)</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">ERROR</span><span class="p">)</span>
+
+        <span class="c1"># Store the current scratch path</span>
+        <span class="n">psi4_io</span> <span class="o">=</span> <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">IOManager</span><span class="o">.</span><span class="n">shared_object</span><span class="p">()</span>
+        <span class="n">_previous_scratch</span> <span class="o">=</span> <span class="n">psi4_io</span><span class="o">.</span><span class="n">get_default_path</span><span class="p">()</span>
+
         <span class="k">try</span><span class="p">:</span>
             <span class="c1"># Set scratch directory</span>
-            <span class="n">scratch_folder_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;bonafide-psi4-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">scratch_folder_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"bonafide-psi4-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_job_scratch</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">PSI_SCRATCH</span><span class="p">,</span> <span class="n">scratch_folder_name</span><span class="p">)</span>
 
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_job_scratch</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Scratch directory creation at &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_job_scratch</span><span class="si">}</span><span class="s2">&#39; failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Scratch directory creation at '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_job_scratch</span><span class="si">}</span><span class="s2">' failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">access</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_job_scratch</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">W_OK</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Scratch directory at &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_job_scratch</span><span class="si">}</span><span class="s2">&#39; is not writable.&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Scratch directory at '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_job_scratch</span><span class="si">}</span><span class="s2">' is not writable."</span><span class="p">)</span>
 
-            <span class="n">psi4_io</span> <span class="o">=</span> <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">IOManager</span><span class="o">.</span><span class="n">shared_object</span><span class="p">()</span>
-            <span class="n">_previous_scratch</span> <span class="o">=</span> <span class="n">psi4_io</span><span class="o">.</span><span class="n">get_default_path</span><span class="p">()</span>
             <span class="n">psi4_io</span><span class="o">.</span><span class="n">set_default_path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_job_scratch</span><span class="p">)</span>
 
             <span class="c1"># Set up calculation parameters</span>
-            <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">set_output_file</span><span class="p">(</span><span class="n">ofname</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">,</span> <span class="n">append</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">set_output_file</span><span class="p">(</span><span class="n">ofname</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">,</span> <span class="n">append</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="n">psi4</span><span class="o">.</span><span class="n">set_memory</span><span class="p">(</span><span class="n">inputval</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">memory</span><span class="p">)</span>
             <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">set_num_threads</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_threads</span><span class="p">)</span>
 
@@ -417,27 +422,27 @@
             <span class="n">molecule</span> <span class="o">=</span> <span class="n">psi4</span><span class="o">.</span><span class="n">geometry</span><span class="p">(</span><span class="n">geom</span><span class="o">=</span><span class="n">structure_input_string</span><span class="p">)</span>
 
             <span class="c1"># Decide if calculation should be restricted or unrestricted</span>
-            <span class="n">ref</span> <span class="o">=</span> <span class="s2">&quot;uhf&quot;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">&quot;rhf&quot;</span>
+            <span class="n">ref</span> <span class="o">=</span> <span class="s2">"uhf"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">"rhf"</span>
 
             <span class="c1"># Set options</span>
             <span class="n">psi4</span><span class="o">.</span><span class="n">set_options</span><span class="p">(</span>
                 <span class="n">options_dict</span><span class="o">=</span><span class="p">{</span>
-                    <span class="s2">&quot;reference&quot;</span><span class="p">:</span> <span class="n">ref</span><span class="p">,</span>
-                    <span class="s2">&quot;basis&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis</span><span class="p">,</span>
-                    <span class="s2">&quot;maxiter&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">maxiter</span><span class="p">,</span>
+                    <span class="s2">"reference"</span><span class="p">:</span> <span class="n">ref</span><span class="p">,</span>
+                    <span class="s2">"basis"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis</span><span class="p">,</span>
+                    <span class="s2">"maxiter"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">maxiter</span><span class="p">,</span>
                 <span class="p">}</span>
             <span class="p">)</span>
 
             <span class="c1"># Handle solvent model</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">solvent</span> <span class="o">!=</span> <span class="s2">&quot;none&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">solvent</span> <span class="o">!=</span> <span class="s2">"none"</span><span class="p">:</span>
                 <span class="n">solvent_string</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_solvent_input_string</span><span class="p">(</span>
                     <span class="n">solvent</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">solvent</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">solvent_model_solver</span>
                 <span class="p">)</span>
                 <span class="n">psi4</span><span class="o">.</span><span class="n">set_options</span><span class="p">(</span>
                     <span class="n">options_dict</span><span class="o">=</span><span class="p">{</span>
-                        <span class="s2">&quot;pcm&quot;</span><span class="p">:</span> <span class="s2">&quot;true&quot;</span><span class="p">,</span>
-                        <span class="s2">&quot;pcm_scf_type&quot;</span><span class="p">:</span> <span class="s2">&quot;total&quot;</span><span class="p">,</span>
-                        <span class="s2">&quot;pcm__input&quot;</span><span class="p">:</span> <span class="n">solvent_string</span><span class="p">,</span>
+                        <span class="s2">"pcm"</span><span class="p">:</span> <span class="s2">"true"</span><span class="p">,</span>
+                        <span class="s2">"pcm_scf_type"</span><span class="p">:</span> <span class="s2">"total"</span><span class="p">,</span>
+                        <span class="s2">"pcm__input"</span><span class="p">:</span> <span class="n">solvent_string</span><span class="p">,</span>
                     <span class="p">}</span>
                 <span class="p">)</span>
 
@@ -448,16 +453,15 @@
             <span class="c1"># Get molden file</span>
             <span class="k">if</span> <span class="n">write_el_struc_file</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
                 <span class="n">molden_file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()),</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.molden&quot;</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.molden"</span>
                 <span class="p">)</span>
-                <span class="n">wfn</span><span class="o">.</span><span class="n">write_molden</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.molden&quot;</span><span class="p">)</span>
+                <span class="n">wfn</span><span class="o">.</span><span class="n">write_molden</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.molden"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">molden_file_path</span> <span class="o">=</span> <span class="kc">None</span>
 
             <span class="k">return</span> <span class="n">energy</span><span class="p">,</span> <span class="n">molden_file_path</span>
 
         <span class="k">finally</span><span class="p">:</span>
-            <span class="n">psi4_io</span> <span class="o">=</span> <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">IOManager</span><span class="o">.</span><span class="n">shared_object</span><span class="p">()</span>
             <span class="n">psi4_io</span><span class="o">.</span><span class="n">set_default_path</span><span class="p">(</span><span class="n">_previous_scratch</span><span class="p">)</span>
             <span class="n">psi4</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">clean_options</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_run_clean_up</span><span class="p">()</span></div>
@@ -466,21 +470,21 @@
 <div class="viewcode-block" id="Psi4SP._run_clean_up">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.sp_psi4.Psi4SP._run_clean_up">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_clean_up</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Remove temporary files from the current working directory and the scratch directory</span>
+<span class="w">        </span><span class="sd">"""Remove temporary files from the current working directory and the scratch directory</span>
 <span class="sd">        after the calculation.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Remove job-specific scratch directory if requested</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">CLEAN_SCRATCH_AFTER_CALCULATION</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">scratch</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;_job_scratch&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">scratch</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_job_scratch"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">scratch</span><span class="p">:</span>
                 <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">scratch</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
         <span class="c1"># Remove .clean file(s) and others from the current working directory</span>
-        <span class="n">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;*.clean&quot;</span><span class="p">,</span> <span class="s2">&quot;*.npz&quot;</span><span class="p">,</span> <span class="s2">&quot;PEDRA.OUT__*&quot;</span><span class="p">,</span> <span class="s2">&quot;cavity.off__*&quot;</span><span class="p">])</span></div>
+        <span class="n">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span><span class="s2">"*.clean"</span><span class="p">,</span> <span class="s2">"*.npz"</span><span class="p">,</span> <span class="s2">"PEDRA.OUT__*"</span><span class="p">,</span> <span class="s2">"cavity.off__*"</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="Psi4SP._get_structure_input_string">
@@ -489,7 +493,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_structure_input_string</span><span class="p">(</span>
         <span class="n">charge</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">multiplicity</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">elements</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">],</span> <span class="n">coordinates</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the XYZ structure input string for Psi4.</span>
+<span class="w">        </span><span class="sd">"""Get the XYZ structure input string for Psi4.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -506,10 +510,10 @@
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
 <span class="sd">            A string formatted for Psi4 XYZ input.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">xyz</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">charge</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">multiplicity</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">xyz</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">charge</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">multiplicity</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
         <span class="k">for</span> <span class="n">element</span><span class="p">,</span> <span class="n">coord</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">elements</span><span class="p">,</span> <span class="n">coordinates</span><span class="p">):</span>
-            <span class="n">xyz</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">element</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="n">xyz</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">element</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">coord</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
         <span class="k">return</span> <span class="n">xyz</span></div>
 
 
@@ -517,7 +521,7 @@
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.sp_psi4.Psi4SP._get_solvent_input_string">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_solvent_input_string</span><span class="p">(</span><span class="n">solvent</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">solver</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the input string for the PCM model in Psi4.</span>
+<span class="w">        </span><span class="sd">"""Get the input string for the PCM model in Psi4.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -530,8 +534,8 @@
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
 <span class="sd">            A string formatted for the solvent model in Psi4.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">solvent_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">solvent_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
 <span class="s2">            Units = Angstrom</span>
 <span class="s2">            Medium </span><span class="se">{{</span>
 <span class="s2">            SolverType = </span><span class="si">{</span><span class="n">solver</span><span class="si">}</span>
@@ -545,7 +549,7 @@
 <span class="s2">            Area = 0.3</span>
 <span class="s2">            Mode = Implicit</span>
 <span class="s2">            </span><span class="se">}}</span>
-<span class="s2">        &quot;&quot;&quot;</span>
+<span class="s2">        """</span>
         <span class="k">return</span> <span class="n">solvent_string</span></div>
 </div>
 
@@ -567,7 +571,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -584,7 +588,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

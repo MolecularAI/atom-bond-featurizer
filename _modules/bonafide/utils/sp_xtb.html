@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.utils.sp_xtb</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;``xtb`` single-point energy calculation module.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""``xtb`` single-point energy calculation module."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
@@ -289,7 +289,7 @@
 <div class="viewcode-block" id="XtbSP">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.sp_xtb.XtbSP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">XtbSP</span><span class="p">(</span><span class="n">BaseSinglePoint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Perform a single-point energy calculation with xtb.</span>
+<span class="w">    </span><span class="sd">"""Perform a single-point energy calculation with xtb.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -309,7 +309,7 @@
 <span class="sd">    elements : NDArray[np.str\_]</span>
 <span class="sd">        The element symbols of the molecule.</span>
 <span class="sd">    engine_name : str</span>
-<span class="sd">        The name of the computational engine used, set to &quot;xtb&quot;.</span>
+<span class="sd">        The name of the computational engine used, set to "xtb".</span>
 <span class="sd">    etemp : float</span>
 <span class="sd">        The electronic temperature for the calculation.</span>
 <span class="sd">    iterations : int</span>
@@ -323,8 +323,8 @@
 <span class="sd">    solvent_model : str</span>
 <span class="sd">        The solvent model to be used in the calculation.</span>
 <span class="sd">    state : str</span>
-<span class="sd">        The electronic state of the molecule, either &quot;n&quot;, &quot;n+1&quot;, or &quot;n-1&quot;.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        The electronic state of the molecule, either "n", "n+1", or "n-1".</span>
+<span class="sd">    """</span>
 
     <span class="n">acc</span><span class="p">:</span> <span class="nb">float</span>
     <span class="n">etemp</span><span class="p">:</span> <span class="nb">int</span>
@@ -333,7 +333,7 @@
     <span class="c1"># Other types are specified in the base class</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">engine_name</span> <span class="o">=</span> <span class="s2">&quot;xtb&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">engine_name</span> <span class="o">=</span> <span class="s2">"xtb"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
 <div class="viewcode-block" id="XtbSP.calculate">
@@ -345,7 +345,7 @@
         <span class="n">calc_ceh</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">out_file_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run a single-point energy calculation with xtb.</span>
+<span class="w">        </span><span class="sd">"""Run a single-point energy calculation with xtb.</span>
 
 <span class="sd">        If ``write_el_struc_file`` is ``False``, the molden file path is returned as ``None``.</span>
 
@@ -366,58 +366,58 @@
 <span class="sd">        Tuple[float, Optional[str]]</span>
 <span class="sd">            A tuple containing the electronic energy in kJ/mol and the path to the molden file</span>
 <span class="sd">            (``None`` if ``write_el_struc_file`` is ``False``).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># Output file name</span>
         <span class="k">if</span> <span class="n">out_file_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">_out_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">_out_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">_out_file_name</span> <span class="o">=</span> <span class="n">out_file_name</span>
 
         <span class="c1"># Get XYZ input file</span>
-        <span class="n">input_file_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz&quot;</span>
+        <span class="n">input_file_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz"</span>
         <span class="n">write_xyz_file_from_coordinates_array</span><span class="p">(</span>
             <span class="n">elements</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">file_path</span><span class="o">=</span><span class="n">input_file_path</span>
         <span class="p">)</span>
 
         <span class="c1"># Set up xtb input dictionary</span>
         <span class="n">input_dict</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;input_file_path&quot;</span><span class="p">:</span> <span class="n">input_file_path</span><span class="p">,</span>
-            <span class="s2">&quot;output_file_path&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">,</span>
+            <span class="s2">"input_file_path"</span><span class="p">:</span> <span class="n">input_file_path</span><span class="p">,</span>
+            <span class="s2">"output_file_path"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">,</span>
         <span class="p">}</span>
 
         <span class="c1"># Add method</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;gfn2-xtb&quot;</span><span class="p">:</span>
-            <span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;gfn&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;2&quot;</span>
-        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;gfn1-xtb&quot;</span><span class="p">:</span>
-            <span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;gfn&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;1&quot;</span>
-        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;gfn0-xtb&quot;</span><span class="p">:</span>
-            <span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;gfn&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;0&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"gfn2-xtb"</span><span class="p">:</span>
+            <span class="n">input_dict</span><span class="p">[</span><span class="s2">"gfn"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"2"</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"gfn1-xtb"</span><span class="p">:</span>
+            <span class="n">input_dict</span><span class="p">[</span><span class="s2">"gfn"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"1"</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"gfn0-xtb"</span><span class="p">:</span>
+            <span class="n">input_dict</span><span class="p">[</span><span class="s2">"gfn"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"0"</span>
 
         <span class="c1"># Add further options</span>
-        <span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;iterations&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterations</span>
-        <span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;acc&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">acc</span>
-        <span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;etemp&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">etemp</span>
-        <span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;chrg&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">charge</span>
-        <span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;uhf&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">input_dict</span><span class="p">[</span><span class="s2">"iterations"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterations</span>
+        <span class="n">input_dict</span><span class="p">[</span><span class="s2">"acc"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">acc</span>
+        <span class="n">input_dict</span><span class="p">[</span><span class="s2">"etemp"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">etemp</span>
+        <span class="n">input_dict</span><span class="p">[</span><span class="s2">"chrg"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">charge</span>
+        <span class="n">input_dict</span><span class="p">[</span><span class="s2">"uhf"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">-</span> <span class="mi">1</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">solvent_model</span> <span class="o">!=</span> <span class="s2">&quot;none&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">solvent_model</span> <span class="o">!=</span> <span class="s2">"none"</span><span class="p">:</span>
             <span class="n">input_dict</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">solvent_model</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">solvent</span>
 
         <span class="k">if</span> <span class="n">write_el_struc_file</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;molden&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">input_dict</span><span class="p">[</span><span class="s2">"molden"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="c1"># Request Fukui coefficients</span>
         <span class="k">if</span> <span class="n">calc_fukui</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;vfukui&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">input_dict</span><span class="p">[</span><span class="s2">"vfukui"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="c1"># Request charge-extended Hueckel charges</span>
         <span class="k">if</span> <span class="n">calc_ceh</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">input_dict</span><span class="p">[</span><span class="s2">&quot;ceh&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">input_dict</span><span class="p">[</span><span class="s2">"ceh"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="c1"># Set up environment variables</span>
         <span class="n">environment_variables</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">&quot;xtb&quot;</span><span class="p">]</span>
+            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">"xtb"</span><span class="p">]</span>
         <span class="p">}</span>
 
         <span class="c1"># Run calculation</span>
@@ -427,17 +427,17 @@
 
         <span class="c1"># Handle error and remove temporary file(s)</span>
         <span class="k">if</span> <span class="n">return_code</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">_exc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;xtb terminated with error code </span><span class="si">{</span><span class="n">return_code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">stderr</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">_exc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"xtb terminated with error code </span><span class="si">{</span><span class="n">return_code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">stderr</span><span class="si">}</span><span class="s2">"</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_run_clean_up</span><span class="p">()</span>
             <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="n">_exc</span><span class="p">)</span>
 
         <span class="c1"># Read output file</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">energy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_xtb_output</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">)</span>
+            <span class="n">energy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_xtb_output</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">_exc</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Failed to read the electronic energy from the xtb output file: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">. Check &quot;</span>
-                <span class="s2">&quot;the output file.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Failed to read the electronic energy from the xtb output file: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">. Check "</span>
+                <span class="s2">"the output file."</span>
             <span class="p">)</span>
             <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="n">_exc</span><span class="p">)</span>
 
@@ -446,9 +446,9 @@
             <span class="c1"># For the path: anticipate the file in the end being not in the working directory</span>
             <span class="c1"># (one step up the directory tree)</span>
             <span class="n">molden_file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()),</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.molden&quot;</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.molden"</span>
             <span class="p">)</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">&quot;molden.input&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.molden&quot;</span><span class="p">)</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"molden.input"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_out_file_name</span><span class="si">}</span><span class="s2">.molden"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">molden_file_path</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -460,7 +460,7 @@
 <div class="viewcode-block" id="XtbSP._read_xtb_output">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.sp_xtb.XtbSP._read_xtb_output">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_xtb_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the electronic energy from the xtb output file.</span>
+<span class="w">        </span><span class="sd">"""Read the electronic energy from the xtb output file.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -471,11 +471,11 @@
 <span class="sd">        -------</span>
 <span class="sd">        float</span>
 <span class="sd">            The electronic energy in kJ/mol.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="sd">        """</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">xtb_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">xtb_output</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s2">&quot;TOTAL ENERGY&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"TOTAL ENERGY"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
                 <span class="n">energy</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="o">-</span><span class="mi">3</span><span class="p">])</span> <span class="o">*</span> <span class="n">EH_TO_KJ_MOL</span>
                 <span class="k">break</span>
         <span class="k">return</span> <span class="n">energy</span></div>
@@ -485,21 +485,21 @@
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.sp_xtb.XtbSP._run_clean_up">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_clean_up</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Remove temporary files generated during the xtb calculation.</span>
+<span class="w">        </span><span class="sd">"""Remove temporary files generated during the xtb calculation.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">clean_up</span><span class="p">(</span>
             <span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span>
-                <span class="s2">&quot;charges&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;wbo&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;xtbrestart&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;xtbtopo.mol&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;*.xyz&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;xtb.cosmo&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;.sccnotconverged&quot;</span><span class="p">,</span>
+                <span class="s2">"charges"</span><span class="p">,</span>
+                <span class="s2">"wbo"</span><span class="p">,</span>
+                <span class="s2">"xtbrestart"</span><span class="p">,</span>
+                <span class="s2">"xtbtopo.mol"</span><span class="p">,</span>
+                <span class="s2">"*.xyz"</span><span class="p">,</span>
+                <span class="s2">"xtb.cosmo"</span><span class="p">,</span>
+                <span class="s2">".sccnotconverged"</span><span class="p">,</span>
             <span class="p">]</span>
         <span class="p">)</span></div>
 </div>
@@ -522,7 +522,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -539,7 +539,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

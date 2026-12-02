@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.constant_feature</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Constant values for atoms or bonds as a feature.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Constant values for atoms or bonds as a feature."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">bonafide.utils.base_featurizer</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseFeaturizer</span>
 
@@ -282,24 +282,24 @@
 <div class="viewcode-block" id="Bonafide2DAtomConstantFeature">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.constant_feature.Bonafide2DAtomConstantFeature">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomConstantFeature</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;constant_feature&quot;, implemented within this</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "constant_feature", implemented within this</span>
 <span class="sd">    package.</span>
 
 <span class="sd">    The index of this feature is 17 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.constant&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.constant" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">atom_constant</span><span class="p">:</span> <span class="nb">str</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Bonafide2DAtomConstantFeature.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.constant_feature.Bonafide2DAtomConstantFeature.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-constant_feature`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-constant_feature`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">atom_constant</span><span class="p">}</span></div>
 </div>
 
@@ -308,24 +308,24 @@
 <div class="viewcode-block" id="Bonafide2DBondConstantFeature">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.constant_feature.Bonafide2DBondConstantFeature">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DBondConstantFeature</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;constant_feature&quot;, implemented within this</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "constant_feature", implemented within this</span>
 <span class="sd">    package.</span>
 
 <span class="sd">    The index of this feature is 42 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.constant&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.constant" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">bond_constant</span><span class="p">:</span> <span class="nb">str</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Bonafide2DBondConstantFeature.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.constant_feature.Bonafide2DBondConstantFeature.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-bond-constant_feature`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-bond-constant_feature`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">bond_constant</span><span class="p">}</span></div>
 </div>
 
@@ -347,7 +347,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -364,7 +364,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

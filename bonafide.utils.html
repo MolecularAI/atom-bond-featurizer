@@ -644,13 +644,19 @@ working directory (in which the working directory is then created).</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bonafide.utils.base_single_point.BaseSinglePoint.run">
-<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">write_el_struc_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/base_single_point.html#BaseSinglePoint.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.base_single_point.BaseSinglePoint.run" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_on_error</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">write_el_struc_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/base_single_point.html#BaseSinglePoint.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.base_single_point.BaseSinglePoint.run" title="Link to this definition">¶</a></dt>
 <dd><p>Run a single-point energy calculation for all conformers of the molecule in the
 molecule vault.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
 <dt><strong>state</strong><span class="classifier">str</span></dt><dd><p>The redox state of the molecule to consider, either “n”, “n+1”, or “n-1”.</p>
+</dd>
+<dt><strong>stop_on_error</strong><span class="classifier">bool</span></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the loop over the conformers is stopped as soon as a calculation fails
+for a conformer. The failed conformer and all following conformers get <code class="docutils literal notranslate"><span class="pre">None</span></code> as
+energy and electronic structure data, and the error is returned so that the caller
+can raise it after the results were attached. If <code class="docutils literal notranslate"><span class="pre">False</span></code>, the error is logged and the
+calculation continues with the next conformer.</p>
 </dd>
 <dt><strong>write_el_struc_file</strong><span class="classifier">bool, optional</span></dt><dd><p>Whether to write the calculated electronic structure of the molecule to an electronic
 structure data file, by default <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
@@ -659,12 +665,15 @@ structure data file, by default <code class="docutils literal notranslate"><span
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>Tuple[List[Tuple[Optional[float], str]], List[Optional[str]]]</dt><dd><p>A tuple containing the data for each conformer:</p>
+<dt>Tuple[List[Tuple[Optional[float], str]], List[Optional[str]], Optional[RuntimeError]]</dt><dd><p>A tuple containing:</p>
 <ul class="simple">
-<li><p>A list of tuples with the electronic energy in kJ/mol (value, unit pair). In case
-the calculation failed, the energy is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
-<li><p>A list of paths to the electronic structure data files. If they were not requested,
-the paths are <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p>A list of tuples with the electronic energy in kJ/mol (value, unit pair) for each
+conformer. In case the calculation failed or was not run, the energy is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p>A list of paths to the electronic structure data files for each conformer. If they
+were not requested or the calculation failed or was not run, the paths are
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p>The error that stopped the calculation if <code class="docutils literal notranslate"><span class="pre">stop_on_error</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> and a
+calculation failed (chained to the original exception), otherwise <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 </ul>
 </dd>
 </dl>
@@ -964,6 +973,9 @@ Python environment or any other external program (e.g., a compiled binary).</p>
 <dt class="sig sig-object py" id="bonafide.utils.driver.multiwfn_driver">
 <span class="sig-prename descclassname"><span class="pre">bonafide.utils.driver.</span></span><span class="sig-name descname"><span class="pre">multiwfn_driver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">environment_variables</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">namespace</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modify_ispecial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/driver.html#multiwfn_driver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.driver.multiwfn_driver" title="Link to this definition">¶</a></dt>
 <dd><p>Run <code class="docutils literal notranslate"><span class="pre">Multiwfn</span></code> with the provided commands and environment variables.</p>
+<p>Multiwfn cannot handle file paths longer than 200 characters. Therefore, the input file is
+always passed to Multiwfn as a short relative symbolic link in the current working directory
+(a copy is used if the link cannot be created). The link is removed after the calculation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -1768,7 +1780,7 @@ atom connectivity with the van-der-Waals method.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>periodic_table</strong><span class="classifier">Dict[str, element]</span></dt><dd><p>A dictionary representing the periodic table with element symbols as keys and mendeleev
+<dt><strong>periodic_table</strong><span class="classifier">Dict[str, Element]</span></dt><dd><p>A dictionary representing the periodic table with element symbols as keys and mendeleev
 <code class="docutils literal notranslate"><span class="pre">element</span></code> objects as values.</p>
 </dd>
 <dt><strong>element_symbol</strong><span class="classifier">str</span></dt><dd><p>The symbol of the element to retrieve.</p>
@@ -1777,7 +1789,7 @@ atom connectivity with the van-der-Waals method.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>Tuple[Dict[str, element], element]</dt><dd><p>A tuple containing the updated periodic table and the requested element data.</p>
+<dt>Tuple[Dict[str, Element], Element]</dt><dd><p>A tuple containing the updated periodic table and the requested element data.</p>
 </dd>
 </dl>
 </dd>
@@ -2027,29 +2039,6 @@ energies (mean, min, and max values across all valid conformers).</p>
 <span id="bonafide-utils-input-validation"></span><h2>bonafide.utils.input_validation<a class="headerlink" href="#module-bonafide.utils.input_validation" title="Link to this heading">¶</a></h2>
 <p>Type and format validation of the configuration settings parameters of the individual
 featurizers.</p>
-<dl class="py class">
-<dt class="sig sig-object py" id="bonafide.utils.input_validation.ValidateAlfabet">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">bonafide.utils.input_validation.</span></span><span class="sig-name descname"><span class="pre">ValidateAlfabet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">python_interpreter_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/input_validation.html#ValidateAlfabet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.input_validation.ValidateAlfabet" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
-<p>Validate the configuration settings for the alfabet features.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="bonafide.utils.input_validation.ValidateAlfabet._abc_impl">
-<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#bonafide.utils.input_validation.ValidateAlfabet._abc_impl" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="bonafide.utils.input_validation.ValidateAlfabet.model_config">
-<span class="sig-name descname"><span class="pre">model_config</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#bonafide.utils.input_validation.ValidateAlfabet.model_config" title="Link to this definition">¶</a></dt>
-<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="bonafide.utils.input_validation.ValidateAlfabet.python_interpreter_path">
-<span class="sig-name descname"><span class="pre">python_interpreter_path</span></span><a class="headerlink" href="#bonafide.utils.input_validation.ValidateAlfabet.python_interpreter_path" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
 <dl class="py class">
 <dt class="sig sig-object py" id="bonafide.utils.input_validation.ValidateBonafideAutocorrelation">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">bonafide.utils.input_validation.</span></span><span class="sig-name descname"><span class="pre">ValidateBonafideAutocorrelation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_info</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterable_option</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/input_validation.html#ValidateBonafideAutocorrelation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.input_validation.ValidateBonafideAutocorrelation" title="Link to this definition">¶</a></dt>
@@ -5099,7 +5088,7 @@ generated one, or <code class="docutils literal notranslate"><span class="pre">N
 <p>Standardize string inputs before validation.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bonafide.utils.input_validation._StandardizeStrMixin.standardize_strings">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">standardize_strings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">info</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/input_validation.html#_StandardizeStrMixin.standardize_strings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.input_validation._StandardizeStrMixin.standardize_strings" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">standardize_strings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">info</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/input_validation.html#_StandardizeStrMixin.standardize_strings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.input_validation._StandardizeStrMixin.standardize_strings" title="Link to this definition">¶</a></dt>
 <dd><p>Standardize string inputs by stripping whitespace and converting to lowercase.</p>
 <p>If the value is not a string or the field name is in a predefined blacklist, it is returned
 as is (with whitespaces stripped if it is a string).</p>
@@ -5155,7 +5144,7 @@ or float.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bonafide.utils.input_validation._ValidateIterableIntOptionMixin.validate_iterable_option_before">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">validate_iterable_option_before</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/input_validation.html#_ValidateIterableIntOptionMixin.validate_iterable_option_before"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.input_validation._ValidateIterableIntOptionMixin.validate_iterable_option_before" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">validate_iterable_option_before</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/input_validation.html#_ValidateIterableIntOptionMixin.validate_iterable_option_before"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.input_validation._ValidateIterableIntOptionMixin.validate_iterable_option_before" title="Link to this definition">¶</a></dt>
 <dd><p>Validate <code class="docutils literal notranslate"><span class="pre">iterable_option</span></code> before type validation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -5182,7 +5171,7 @@ or float.</p>
 <p>Validate a list of chemical element symbols.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bonafide.utils.input_validation._ValidateSpeciesMixin.validate_species_after">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">validate_species_after</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/input_validation.html#_ValidateSpeciesMixin.validate_species_after"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.input_validation._ValidateSpeciesMixin.validate_species_after" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">validate_species_after</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/input_validation.html#_ValidateSpeciesMixin.validate_species_after"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.input_validation._ValidateSpeciesMixin.validate_species_after" title="Link to this definition">¶</a></dt>
 <dd><p>Validate <code class="docutils literal notranslate"><span class="pre">species</span></code> after type validation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -5203,7 +5192,7 @@ chemical element symbols.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bonafide.utils.input_validation._ValidateSpeciesMixin.validate_species_before">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">validate_species_before</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/input_validation.html#_ValidateSpeciesMixin.validate_species_before"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.input_validation._ValidateSpeciesMixin.validate_species_before" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">validate_species_before</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/utils/input_validation.html#_ValidateSpeciesMixin.validate_species_before"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.utils.input_validation._ValidateSpeciesMixin.validate_species_before" title="Link to this definition">¶</a></dt>
 <dd><p>Validate <code class="docutils literal notranslate"><span class="pre">species</span></code> before type validation.</p>
 <p>“auto” is the only valid string input.</p>
 <dl class="field-list simple">
@@ -6401,7 +6390,7 @@ generated.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -6574,12 +6563,6 @@ generated.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#module-bonafide.utils.input_validation">bonafide.utils.input_validation</a><ul>
-<li><a class="reference internal" href="#bonafide.utils.input_validation.ValidateAlfabet"><code class="docutils literal notranslate"><span class="pre">ValidateAlfabet</span></code></a><ul>
-<li><a class="reference internal" href="#bonafide.utils.input_validation.ValidateAlfabet._abc_impl"><code class="docutils literal notranslate"><span class="pre">ValidateAlfabet._abc_impl</span></code></a></li>
-<li><a class="reference internal" href="#bonafide.utils.input_validation.ValidateAlfabet.model_config"><code class="docutils literal notranslate"><span class="pre">ValidateAlfabet.model_config</span></code></a></li>
-<li><a class="reference internal" href="#bonafide.utils.input_validation.ValidateAlfabet.python_interpreter_path"><code class="docutils literal notranslate"><span class="pre">ValidateAlfabet.python_interpreter_path</span></code></a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#bonafide.utils.input_validation.ValidateBonafideAutocorrelation"><code class="docutils literal notranslate"><span class="pre">ValidateBonafideAutocorrelation</span></code></a><ul>
 <li><a class="reference internal" href="#bonafide.utils.input_validation.ValidateBonafideAutocorrelation._abc_impl"><code class="docutils literal notranslate"><span class="pre">ValidateBonafideAutocorrelation._abc_impl</span></code></a></li>
 <li><a class="reference internal" href="#bonafide.utils.input_validation.ValidateBonafideAutocorrelation.depth"><code class="docutils literal notranslate"><span class="pre">ValidateBonafideAutocorrelation.depth</span></code></a></li>
@@ -7080,7 +7063,7 @@ generated.</p>
   </div>
 </div><script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

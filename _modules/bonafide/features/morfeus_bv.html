@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.morfeus_bv</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Buried volume features from ``MORFEUS``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Buried volume features from ``MORFEUS``."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -293,12 +293,12 @@
 <div class="viewcode-block" id="_Morfeus3DAtomBV">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv._Morfeus3DAtomBV">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Morfeus3DAtomBV</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D atom MORFEUS buried volume features.</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D atom MORFEUS buried volume features.</span>
 
 <span class="sd">    For details, please refer to the MORFEUS documentation</span>
 <span class="sd">    (https://digital-chemistry-laboratory.github.io/morfeus/index.html, last accessed on</span>
 <span class="sd">    09.09.2025).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">bv_</span><span class="p">:</span> <span class="n">BuriedVolume</span>
 
@@ -315,13 +315,13 @@
     <span class="n">z_axis_atoms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Morfeus3DAtomBV._run_morfeus">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv._Morfeus3DAtomBV._run_morfeus">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_morfeus</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">do_octant_analysis</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run MORFEUS and populate the buried volume attribute (``bv_``).</span>
+<span class="w">        </span><span class="sd">"""Run MORFEUS and populate the buried volume attribute (``bv_``).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -333,7 +333,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        bool</span>
 <span class="sd">            Whether morfeus ran (successfully).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Modify the user input if necessary to comply with morfeus requirements</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">radii</span> <span class="o">==</span> <span class="p">[]:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">radii</span> <span class="o">=</span> <span class="kc">None</span>
@@ -348,7 +348,7 @@
             <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">excluded_atoms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">excluded_atoms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_atom_indices</span><span class="p">(</span>
                 <span class="n">atom_indices_list</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">excluded_atoms</span><span class="p">,</span>
-                <span class="n">parameter_name</span><span class="o">=</span><span class="s2">&quot;excluded_atoms&quot;</span><span class="p">,</span>
+                <span class="n">parameter_name</span><span class="o">=</span><span class="s2">"excluded_atoms"</span><span class="p">,</span>
                 <span class="n">all_indices</span><span class="o">=</span><span class="n">_atom_indices</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">excluded_atoms</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -360,7 +360,7 @@
             <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">z_axis_atoms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">z_axis_atoms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_atom_indices</span><span class="p">(</span>
                 <span class="n">atom_indices_list</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">z_axis_atoms</span><span class="p">,</span>
-                <span class="n">parameter_name</span><span class="o">=</span><span class="s2">&quot;z_axis_atoms&quot;</span><span class="p">,</span>
+                <span class="n">parameter_name</span><span class="o">=</span><span class="s2">"z_axis_atoms"</span><span class="p">,</span>
                 <span class="n">all_indices</span><span class="o">=</span><span class="n">_atom_indices</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">z_axis_atoms</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -372,7 +372,7 @@
             <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">xz_plane_atoms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">xz_plane_atoms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_atom_indices</span><span class="p">(</span>
                 <span class="n">atom_indices_list</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">xz_plane_atoms</span><span class="p">,</span>
-                <span class="n">parameter_name</span><span class="o">=</span><span class="s2">&quot;xz_plane_atoms&quot;</span><span class="p">,</span>
+                <span class="n">parameter_name</span><span class="o">=</span><span class="s2">"xz_plane_atoms"</span><span class="p">,</span>
                 <span class="n">all_indices</span><span class="o">=</span><span class="n">_atom_indices</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">xz_plane_atoms</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -400,7 +400,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octant_analysis</span><span class="p">()</span>
 
         <span class="c1"># Save data</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl&quot;</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="kc">True</span></div>
@@ -411,7 +411,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_validate_atom_indices</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">atom_indices_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">parameter_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">all_indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate user-provided atom indices.</span>
+<span class="w">        </span><span class="sd">"""Validate user-provided atom indices.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -427,11 +427,11 @@
 <span class="sd">        Optional[List[int]]</span>
 <span class="sd">            Returns the validated list of atom indices (converted to 1-indexed) or ``None`` if</span>
 <span class="sd">            validation fails.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">atom_indices_list</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">all_indices</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Invalid input to &#39;</span><span class="si">{</span><span class="n">parameter_name</span><span class="si">}</span><span class="s2">&#39;: atom index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> is out of range.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Invalid input to '</span><span class="si">{</span><span class="n">parameter_name</span><span class="si">}</span><span class="s2">': atom index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> is out of range."</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="kc">None</span>
 
@@ -444,12 +444,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomBuriedVolume">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomBuriedVolume">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomBuriedVolume</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;buried_volume&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "buried_volume", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 167 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -457,7 +457,7 @@
 <div class="viewcode-block" id="Morfeus3DAtomBuriedVolume.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomBuriedVolume.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-buried_volume`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-buried_volume`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">buried_volume</span><span class="p">}</span></div>
@@ -468,12 +468,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomBuriedVolumeOctants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomBuriedVolumeOctants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomBuriedVolumeOctants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;buried_volume_octants&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "buried_volume_octants", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 168 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -481,10 +481,10 @@
 <div class="viewcode-block" id="Morfeus3DAtomBuriedVolumeOctants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomBuriedVolumeOctants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-buried_volume_octants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-buried_volume_octants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">&quot;buried_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">"buried_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span></div>
 </div>
 
@@ -493,13 +493,13 @@
 <div class="viewcode-block" id="Morfeus3DAtomBuriedVolumeQuadrants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomBuriedVolumeQuadrants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomBuriedVolumeQuadrants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;buried_volume_quadrants&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "buried_volume_quadrants", calculated with</span>
 <span class="sd">    morfeus.</span>
 
 <span class="sd">    The index of this feature is 169 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -507,10 +507,10 @@
 <div class="viewcode-block" id="Morfeus3DAtomBuriedVolumeQuadrants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomBuriedVolumeQuadrants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-buried_volume_quadrants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-buried_volume_quadrants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">&quot;buried_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">"buried_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span></div>
 </div>
 
@@ -519,12 +519,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomDistalVolume">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomDistalVolume">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomDistalVolume</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;distal_volume&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "distal_volume", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 174 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -532,7 +532,7 @@
 <div class="viewcode-block" id="Morfeus3DAtomDistalVolume.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomDistalVolume.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-distal_volume`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-distal_volume`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">compute_distal_volume</span><span class="p">(</span>
@@ -546,7 +546,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span>
 
             <span class="c1"># Save data</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl&quot;</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
                 <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span></div>
 </div>
 
@@ -555,12 +555,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomDistalVolumeOctants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomDistalVolumeOctants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomDistalVolumeOctants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;distal_volume_octants&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "distal_volume_octants", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 175 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -568,20 +568,20 @@
 <div class="viewcode-block" id="Morfeus3DAtomDistalVolumeOctants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomDistalVolumeOctants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-distal_volume_octants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-distal_volume_octants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">compute_distal_volume</span><span class="p">(</span>
-                <span class="n">method</span><span class="o">=</span><span class="s2">&quot;buried_volume&quot;</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="s2">"buried_volume"</span><span class="p">,</span>
                 <span class="n">octants</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                 <span class="n">sasa_density</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">distal_volume_sasa_density</span><span class="p">,</span>
             <span class="p">)</span>
-            <span class="n">vals</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">&quot;distal_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vals</span><span class="p">])</span>
+            <span class="n">vals</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">"distal_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vals</span><span class="p">])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span>
 
             <span class="c1"># Save data</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl&quot;</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
                 <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span></div>
 </div>
 
@@ -590,13 +590,13 @@
 <div class="viewcode-block" id="Morfeus3DAtomDistalVolumeQuadrants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomDistalVolumeQuadrants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomDistalVolumeQuadrants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;distal_volume_quadrants&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "distal_volume_quadrants", calculated with</span>
 <span class="sd">    morfeus.</span>
 
 <span class="sd">    The index of this feature is 176 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -604,20 +604,20 @@
 <div class="viewcode-block" id="Morfeus3DAtomDistalVolumeQuadrants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomDistalVolumeQuadrants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-distal_volume_quadrants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-distal_volume_quadrants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">compute_distal_volume</span><span class="p">(</span>
-                <span class="n">method</span><span class="o">=</span><span class="s2">&quot;buried_volume&quot;</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="s2">"buried_volume"</span><span class="p">,</span>
                 <span class="n">octants</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                 <span class="n">sasa_density</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">distal_volume_sasa_density</span><span class="p">,</span>
             <span class="p">)</span>
-            <span class="n">vals</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">&quot;distal_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vals</span><span class="p">])</span>
+            <span class="n">vals</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">"distal_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vals</span><span class="p">])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span>
 
             <span class="c1"># Save data</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl&quot;</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
                 <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span></div>
 </div>
 
@@ -626,13 +626,13 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionBuriedVolume">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionBuriedVolume">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomFractionBuriedVolume</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fraction_buried_volume&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fraction_buried_volume", calculated with</span>
 <span class="sd">    morfeus.</span>
 
 <span class="sd">    The index of this feature is 177 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -640,7 +640,7 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionBuriedVolume.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionBuriedVolume.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-fraction_buried_volume`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-fraction_buried_volume`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">fraction_buried_volume</span><span class="p">}</span></div>
@@ -651,13 +651,13 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionBuriedVolumeOctants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionBuriedVolumeOctants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomFractionBuriedVolumeOctants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fraction_buried_volume_octants&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fraction_buried_volume_octants", calculated with</span>
 <span class="sd">    morfeus.</span>
 
 <span class="sd">    The index of this feature is 178 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -665,11 +665,11 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionBuriedVolumeOctants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionBuriedVolumeOctants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-fraction_buried_volume_octants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-fraction_buried_volume_octants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">&quot;percent_buried_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">"percent_buried_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
             <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span></div>
 </div>
@@ -679,13 +679,13 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionBuriedVolumeQuadrants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionBuriedVolumeQuadrants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomFractionBuriedVolumeQuadrants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fraction_buried_volume_quadrants&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fraction_buried_volume_quadrants", calculated</span>
 <span class="sd">    with morfeus.</span>
 
 <span class="sd">    The index of this feature is 179 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -693,11 +693,11 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionBuriedVolumeQuadrants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionBuriedVolumeQuadrants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-fraction_buried_volume_quadrants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-fraction_buried_volume_quadrants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">&quot;percent_buried_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">"percent_buried_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
             <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span></div>
 </div>
@@ -707,12 +707,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionFreeVolume">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionFreeVolume">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomFractionFreeVolume</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fraction_free_volume&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fraction_free_volume", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 180 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -720,7 +720,7 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionFreeVolume.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionFreeVolume.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-fraction_free_volume`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-fraction_free_volume`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
@@ -733,13 +733,13 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionFreeVolumeOctants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionFreeVolumeOctants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomFractionFreeVolumeOctants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fraction_free_volume_octants&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fraction_free_volume_octants", calculated with</span>
 <span class="sd">    morfeus.</span>
 
 <span class="sd">    The index of this feature is 181 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -747,11 +747,11 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionFreeVolumeOctants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionFreeVolumeOctants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-fraction_free_volume_octants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-fraction_free_volume_octants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">v</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">&quot;percent_buried_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">v</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">"percent_buried_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
             <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span></div>
 </div>
@@ -761,13 +761,13 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionFreeVolumeQuadrants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionFreeVolumeQuadrants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomFractionFreeVolumeQuadrants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fraction_free_volume_quadrants&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fraction_free_volume_quadrants", calculated with</span>
 <span class="sd">    morfeus.</span>
 
 <span class="sd">    The index of this feature is 182 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -775,11 +775,11 @@
 <div class="viewcode-block" id="Morfeus3DAtomFractionFreeVolumeQuadrants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFractionFreeVolumeQuadrants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-fraction_free_volume_quadrants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-fraction_free_volume_quadrants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">v</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">&quot;percent_buried_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">v</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">"percent_buried_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
             <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span></div>
 </div>
@@ -789,12 +789,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomFreeVolume">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFreeVolume">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomFreeVolume</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;free_volume&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "free_volume", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 183 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -802,7 +802,7 @@
 <div class="viewcode-block" id="Morfeus3DAtomFreeVolume.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFreeVolume.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-free_volume`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-free_volume`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">free_volume</span><span class="p">}</span></div>
@@ -813,12 +813,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomFreeVolumeOctants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFreeVolumeOctants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomFreeVolumeOctants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;free_volume_octants&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "free_volume_octants", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 184 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -826,10 +826,10 @@
 <div class="viewcode-block" id="Morfeus3DAtomFreeVolumeOctants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFreeVolumeOctants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-free_volume_octants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-free_volume_octants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">&quot;free_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">"free_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span></div>
 </div>
 
@@ -838,12 +838,12 @@
 <div class="viewcode-block" id="Morfeus3DAtomFreeVolumeQuadrants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFreeVolumeQuadrants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomFreeVolumeQuadrants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;free_volume_quadrants&quot;, calculated with morfeus.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "free_volume_quadrants", calculated with morfeus.</span>
 
 <span class="sd">    The index of this feature is 185 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -851,10 +851,10 @@
 <div class="viewcode-block" id="Morfeus3DAtomFreeVolumeQuadrants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomFreeVolumeQuadrants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-free_volume_quadrants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-free_volume_quadrants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">&quot;free_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">"free_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span></div>
 </div>
 
@@ -863,13 +863,13 @@
 <div class="viewcode-block" id="Morfeus3DAtomMolecularVolumeOctants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomMolecularVolumeOctants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomMolecularVolumeOctants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;molecular_volume_octants&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "molecular_volume_octants", calculated with</span>
 <span class="sd">    morfeus.</span>
 
 <span class="sd">    The index of this feature is 186 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -877,19 +877,19 @@
 <div class="viewcode-block" id="Morfeus3DAtomMolecularVolumeOctants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomMolecularVolumeOctants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-molecular_volume_octants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-molecular_volume_octants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">compute_distal_volume</span><span class="p">(</span>
-                <span class="n">method</span><span class="o">=</span><span class="s2">&quot;buried_volume&quot;</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="s2">"buried_volume"</span><span class="p">,</span>
                 <span class="n">octants</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                 <span class="n">sasa_density</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">distal_volume_sasa_density</span><span class="p">,</span>
             <span class="p">)</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">&quot;molecular_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">octants</span><span class="p">[</span><span class="s2">"molecular_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span>
 
             <span class="c1"># Save data</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl&quot;</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
                 <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span></div>
 </div>
 
@@ -898,13 +898,13 @@
 <div class="viewcode-block" id="Morfeus3DAtomMolecularVolumeQuadrants">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomMolecularVolumeQuadrants">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Morfeus3DAtomMolecularVolumeQuadrants</span><span class="p">(</span><span class="n">_Morfeus3DAtomBV</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;molecular_volume_quadrants&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "molecular_volume_quadrants", calculated with</span>
 <span class="sd">    morfeus.</span>
 
 <span class="sd">    The index of this feature is 187 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;morfeus.buried_volume&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "morfeus.buried_volume" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -912,19 +912,19 @@
 <div class="viewcode-block" id="Morfeus3DAtomMolecularVolumeQuadrants.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.morfeus_bv.Morfeus3DAtomMolecularVolumeQuadrants.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``morfeus3D-atom-molecular_volume_quadrants`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``morfeus3D-atom-molecular_volume_quadrants`` feature."""</span>
         <span class="n">_save_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_morfeus</span><span class="p">(</span><span class="n">do_octant_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_save_data</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">compute_distal_volume</span><span class="p">(</span>
-                <span class="n">method</span><span class="o">=</span><span class="s2">&quot;buried_volume&quot;</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="s2">"buried_volume"</span><span class="p">,</span>
                 <span class="n">octants</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                 <span class="n">sasa_density</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">distal_volume_sasa_density</span><span class="p">,</span>
             <span class="p">)</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">&quot;molecular_volume&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="o">.</span><span class="n">quadrants</span><span class="p">[</span><span class="s2">"molecular_volume"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span>
 
             <span class="c1"># Save data</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl&quot;</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.pkl"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
                 <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bv_</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span></div>
 </div>
 
@@ -946,7 +946,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -963,7 +963,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

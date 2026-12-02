@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.kallisto_</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Features from ``kallisto``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Features from ``kallisto``."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -293,11 +293,11 @@
 <div class="viewcode-block" id="_Kallisto3DAtom">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_._Kallisto3DAtom">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Kallisto3DAtom</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D atom kallisto features.</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D atom kallisto features.</span>
 
 <span class="sd">    For further details, please refer to the Kallisto documentation</span>
 <span class="sd">    (https://ehjc.gitbook.io/kallisto/, last accessed on 09.09.2025).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">angstrom</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="n">charge</span><span class="p">:</span> <span class="nb">int</span>
@@ -308,13 +308,13 @@
     <span class="n">vdwtype</span><span class="p">:</span> <span class="nb">str</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Kallisto3DAtom._run_kallisto">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_._Kallisto3DAtom._run_kallisto">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_kallisto</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_section</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run kallisto.</span>
+<span class="w">        </span><span class="sd">"""Run kallisto.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -324,42 +324,42 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Run kallisto through the driver function</span>
         <span class="n">stdout</span><span class="p">,</span> <span class="n">stderr</span> <span class="o">=</span> <span class="n">kallisto_driver</span><span class="p">(</span>
             <span class="n">input_section</span><span class="o">=</span><span class="n">input_section</span><span class="p">,</span>
-            <span class="n">input_file_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz&quot;</span><span class="p">,</span>
-            <span class="n">output_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">input_file_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz"</span><span class="p">,</span>
+            <span class="n">output_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="c1"># Check for errors and clean up</span>
-        <span class="k">if</span> <span class="n">stderr</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;stdout: </span><span class="si">{</span><span class="n">stdout</span><span class="si">}</span><span class="s2">, stderr: </span><span class="si">{</span><span class="n">stderr</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz&quot;</span><span class="p">):</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz&quot;</span><span class="p">)</span></div>
+        <span class="k">if</span> <span class="n">stderr</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"stdout: </span><span class="si">{</span><span class="n">stdout</span><span class="si">}</span><span class="s2">, stderr: </span><span class="si">{</span><span class="n">stderr</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz"</span><span class="p">):</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.xyz"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_Kallisto3DAtom._write_input_file">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_._Kallisto3DAtom._write_input_file">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_write_input_file</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write an XYZ file as input for kallisto.</span>
+<span class="w">        </span><span class="sd">"""Write an XYZ file as input for kallisto.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
         <span class="n">write_xyz_file_from_coordinates_array</span><span class="p">(</span>
             <span class="n">elements</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="p">,</span>
             <span class="n">coordinates</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">coordinates</span><span class="p">,</span>
-            <span class="n">file_path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span> <span class="o">+</span> <span class="s2">&quot;.xyz&quot;</span><span class="p">,</span>
+            <span class="n">file_path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span> <span class="o">+</span> <span class="s2">".xyz"</span><span class="p">,</span>
         <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_Kallisto3DAtom._read_output_file">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_._Kallisto3DAtom._read_output_file">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">normalize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from kallisto and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from kallisto and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -369,17 +369,17 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Open output file</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;kallisto output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"kallisto output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">kallisto_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[</span><span class="mi">2</span><span class="p">:]</span>  <span class="c1"># Skip header lines</span>
 
         <span class="c1"># Read values</span>
@@ -400,12 +400,12 @@
 <div class="viewcode-block" id="Kallisto3DAtomCoordinationNumber">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomCoordinationNumber">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Kallisto3DAtomCoordinationNumber</span><span class="p">(</span><span class="n">_Kallisto3DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;coordination_number&quot;, calculated with kallisto.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "coordination_number", calculated with kallisto.</span>
 
 <span class="sd">    The index of this feature is 97 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;kallisto&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "kallisto" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -413,12 +413,12 @@
 <div class="viewcode-block" id="Kallisto3DAtomCoordinationNumber.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomCoordinationNumber.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``kallisto3D-atom-coordination_number`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``kallisto3D-atom-coordination_number`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_input_file</span><span class="p">()</span>
 
-        <span class="n">input_section</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;cns&quot;</span><span class="p">]</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cntype</span> <span class="o">!=</span> <span class="s2">&quot;cov&quot;</span><span class="p">:</span>
-            <span class="n">input_section</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;--cntype&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cntype</span><span class="p">])</span>
+        <span class="n">input_section</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cns"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cntype</span> <span class="o">!=</span> <span class="s2">"cov"</span><span class="p">:</span>
+            <span class="n">input_section</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">"--cntype"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cntype</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_kallisto</span><span class="p">(</span><span class="n">input_section</span><span class="o">=</span><span class="n">input_section</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">()</span></div>
@@ -429,12 +429,12 @@
 <div class="viewcode-block" id="Kallisto3DAtomPartialCharge">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomPartialCharge">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Kallisto3DAtomPartialCharge</span><span class="p">(</span><span class="n">_Kallisto3DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;partial_charge&quot;, calculated with kallisto.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "partial_charge", calculated with kallisto.</span>
 
 <span class="sd">    The index of this feature is 98 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;kallisto&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "kallisto" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -442,9 +442,9 @@
 <div class="viewcode-block" id="Kallisto3DAtomPartialCharge.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomPartialCharge.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``kallisto3D-atom-partial_charge`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``kallisto3D-atom-partial_charge`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_input_file</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_kallisto</span><span class="p">(</span><span class="n">input_section</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;eeq&quot;</span><span class="p">,</span> <span class="s2">&quot;--chrg&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">charge</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_kallisto</span><span class="p">(</span><span class="n">input_section</span><span class="o">=</span><span class="p">[</span><span class="s2">"eeq"</span><span class="p">,</span> <span class="s2">"--chrg"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">charge</span><span class="p">)])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">()</span></div>
 </div>
 
@@ -453,12 +453,12 @@
 <div class="viewcode-block" id="Kallisto3DAtomPolarizability">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomPolarizability">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Kallisto3DAtomPolarizability</span><span class="p">(</span><span class="n">_Kallisto3DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;polarizability&quot;, calculated with kallisto.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "polarizability", calculated with kallisto.</span>
 
 <span class="sd">    The index of this feature is 99 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;kallisto&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "kallisto" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -466,9 +466,9 @@
 <div class="viewcode-block" id="Kallisto3DAtomPolarizability.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomPolarizability.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``kallisto3D-atom-polarizability`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``kallisto3D-atom-polarizability`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_input_file</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_kallisto</span><span class="p">(</span><span class="n">input_section</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;alp&quot;</span><span class="p">,</span> <span class="s2">&quot;--chrg&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">charge</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_kallisto</span><span class="p">(</span><span class="n">input_section</span><span class="o">=</span><span class="p">[</span><span class="s2">"alp"</span><span class="p">,</span> <span class="s2">"--chrg"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">charge</span><span class="p">)])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">()</span></div>
 </div>
 
@@ -477,12 +477,12 @@
 <div class="viewcode-block" id="Kallisto3DAtomProximityShell">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomProximityShell">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Kallisto3DAtomProximityShell</span><span class="p">(</span><span class="n">_Kallisto3DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;proximity_shell&quot;, calculated with kallisto.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "proximity_shell", calculated with kallisto.</span>
 
 <span class="sd">    The index of this feature is 100 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;kallisto&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "kallisto" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -490,9 +490,9 @@
 <div class="viewcode-block" id="Kallisto3DAtomProximityShell.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomProximityShell.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``kallisto3D-atom-proximity_shell`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``kallisto3D-atom-proximity_shell`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_input_file</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_kallisto</span><span class="p">(</span><span class="n">input_section</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;prox&quot;</span><span class="p">,</span> <span class="s2">&quot;--size&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_kallisto</span><span class="p">(</span><span class="n">input_section</span><span class="o">=</span><span class="p">[</span><span class="s2">"prox"</span><span class="p">,</span> <span class="s2">"--size"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">()</span></div>
 </div>
 
@@ -501,13 +501,13 @@
 <div class="viewcode-block" id="Kallisto3DAtomRelativePolarizability">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomRelativePolarizability">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Kallisto3DAtomRelativePolarizability</span><span class="p">(</span><span class="n">_Kallisto3DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;relative_polarizability&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "relative_polarizability", calculated with</span>
 <span class="sd">    kallisto.</span>
 
 <span class="sd">    The index of this feature is 101 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;kallisto&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "kallisto" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -515,9 +515,9 @@
 <div class="viewcode-block" id="Kallisto3DAtomRelativePolarizability.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomRelativePolarizability.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``kallisto3D-atom-relative_polarizability`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``kallisto3D-atom-relative_polarizability`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_input_file</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_kallisto</span><span class="p">(</span><span class="n">input_section</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;alp&quot;</span><span class="p">,</span> <span class="s2">&quot;--chrg&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">charge</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_kallisto</span><span class="p">(</span><span class="n">input_section</span><span class="o">=</span><span class="p">[</span><span class="s2">"alp"</span><span class="p">,</span> <span class="s2">"--chrg"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">charge</span><span class="p">)])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
 
@@ -526,12 +526,12 @@
 <div class="viewcode-block" id="Kallisto3DAtomVdwRadius">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomVdwRadius">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Kallisto3DAtomVdwRadius</span><span class="p">(</span><span class="n">_Kallisto3DAtom</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;vdw_radius&quot;, calculated with kallisto.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "vdw_radius", calculated with kallisto.</span>
 
 <span class="sd">    The index of this feature is 102 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;kallisto&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "kallisto" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -539,11 +539,11 @@
 <div class="viewcode-block" id="Kallisto3DAtomVdwRadius.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.kallisto_.Kallisto3DAtomVdwRadius.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``kallisto3D-atom-vdw_radius`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``kallisto3D-atom-vdw_radius`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_write_input_file</span><span class="p">()</span>
-        <span class="n">input_section</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;vdw&quot;</span><span class="p">,</span> <span class="s2">&quot;--chrg&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">charge</span><span class="p">),</span> <span class="s2">&quot;--vdwtype&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vdwtype</span><span class="p">)]</span>
+        <span class="n">input_section</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"vdw"</span><span class="p">,</span> <span class="s2">"--chrg"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">charge</span><span class="p">),</span> <span class="s2">"--vdwtype"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vdwtype</span><span class="p">)]</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">angstrom</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">input_section</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;--angstrom&quot;</span><span class="p">)</span>
+            <span class="n">input_section</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"--angstrom"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_kallisto</span><span class="p">(</span><span class="n">input_section</span><span class="o">=</span><span class="n">input_section</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">()</span></div>
 </div>
@@ -566,7 +566,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -583,7 +583,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

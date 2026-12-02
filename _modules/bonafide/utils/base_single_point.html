@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.utils.base_single_point</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Base class for single-point energy calculations with different computational engines.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Base class for single-point energy calculations with different computational engines."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -294,7 +294,7 @@
 <div class="viewcode-block" id="BaseSinglePoint">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.base_single_point.BaseSinglePoint">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseSinglePoint</span><span class="p">(</span><span class="n">_BaseMixin</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run single-point energy calculations with different computational engines.</span>
+<span class="w">    </span><span class="sd">"""Run single-point energy calculations with different computational engines.</span>
 
 <span class="sd">    All conformers in the molecule vault are processed sequentially.</span>
 
@@ -317,7 +317,7 @@
 <span class="sd">        The dataclass for storing all relevant data on the molecule.</span>
 <span class="sd">    multiplicity : int</span>
 <span class="sd">        The spin multiplicity of the molecule.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">_keep_output_files</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="n">charge</span><span class="p">:</span> <span class="nb">int</span>
@@ -342,66 +342,75 @@
 <div class="viewcode-block" id="BaseSinglePoint._check_requirements">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.base_single_point.BaseSinglePoint._check_requirements">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_requirements</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the respective single-point energy class (child class) implements the</span>
+<span class="w">        </span><span class="sd">"""Check if the respective single-point energy class (child class) implements the</span>
 <span class="sd">        ``calculate()`` method and sets the ``engine_name`` attribute.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Check if child class has mandatory calculate() method</span>
         <span class="n">method_names</span> <span class="o">=</span> <span class="p">[</span>
             <span class="n">attr</span>
             <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-            <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attr</span><span class="p">))</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">attr</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attr</span><span class="p">))</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">attr</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)</span>
         <span class="p">]</span>
-        <span class="k">if</span> <span class="s2">&quot;calculate&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">method_names</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"calculate"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">method_names</span><span class="p">:</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;calculate() method must be implemented in engine-specific single-point &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;energy class &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39;.&quot;</span>
+                <span class="s2">"calculate() method must be implemented in engine-specific single-point "</span>
+                <span class="sa">f</span><span class="s2">"energy class '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">'."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;None&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'None' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="n">_errmsg</span><span class="p">)</span>
 
         <span class="c1"># Check if child class sets engine_name attribute</span>
-        <span class="k">if</span> <span class="s2">&quot;engine_name&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="s2">"engine_name"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
             <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;Attribute &#39;engine_name&#39; must be set in engine-specific single-point energy class &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39;.&quot;</span>
+                <span class="s2">"Attribute 'engine_name' must be set in engine-specific single-point energy class "</span>
+                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">'."</span>
             <span class="p">)</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;None&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'None' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="BaseSinglePoint.run">
 <a class="viewcode-back" href="../../../bonafide.utils.html#bonafide.utils.base_single_point.BaseSinglePoint.run">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">write_el_struc_file</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">str</span><span class="p">]],</span> <span class="n">List</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run a single-point energy calculation for all conformers of the molecule in the</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">stop_on_error</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">write_el_struc_file</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">str</span><span class="p">]],</span> <span class="n">List</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">Optional</span><span class="p">[</span><span class="ne">RuntimeError</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Run a single-point energy calculation for all conformers of the molecule in the</span>
 <span class="sd">        molecule vault.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        state : str</span>
-<span class="sd">            The redox state of the molecule to consider, either &quot;n&quot;, &quot;n+1&quot;, or &quot;n-1&quot;.</span>
+<span class="sd">            The redox state of the molecule to consider, either "n", "n+1", or "n-1".</span>
+<span class="sd">        stop_on_error : bool</span>
+<span class="sd">            If ``True``, the loop over the conformers is stopped as soon as a calculation fails</span>
+<span class="sd">            for a conformer. The failed conformer and all following conformers get ``None`` as</span>
+<span class="sd">            energy and electronic structure data, and the error is returned so that the caller</span>
+<span class="sd">            can raise it after the results were attached. If ``False``, the error is logged and the</span>
+<span class="sd">            calculation continues with the next conformer.</span>
 <span class="sd">        write_el_struc_file : bool, optional</span>
 <span class="sd">            Whether to write the calculated electronic structure of the molecule to an electronic</span>
 <span class="sd">            structure data file, by default ``True``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        Tuple[List[Tuple[Optional[float], str]], List[Optional[str]]]</span>
-<span class="sd">            A tuple containing the data for each conformer:</span>
+<span class="sd">        Tuple[List[Tuple[Optional[float], str]], List[Optional[str]], Optional[RuntimeError]]</span>
+<span class="sd">            A tuple containing:</span>
 
-<span class="sd">            * A list of tuples with the electronic energy in kJ/mol (value, unit pair). In case</span>
-<span class="sd">              the calculation failed, the energy is ``None``.</span>
-<span class="sd">            * A list of paths to the electronic structure data files. If they were not requested,</span>
-<span class="sd">              the paths are ``None``.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="sd">            * A list of tuples with the electronic energy in kJ/mol (value, unit pair) for each</span>
+<span class="sd">              conformer. In case the calculation failed or was not run, the energy is ``None``.</span>
+<span class="sd">            * A list of paths to the electronic structure data files for each conformer. If they</span>
+<span class="sd">              were not requested or the calculation failed or was not run, the paths are</span>
+<span class="sd">              ``None``.</span>
+<span class="sd">            * The error that stopped the calculation if ``stop_on_error`` is ``True`` and a</span>
+<span class="sd">              calculation failed (chained to the original exception), otherwise ``None``.</span>
+<span class="sd">        """</span>
+        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Define additional attributes</span>
         <span class="c1"># It is ensured that the molecule vault contains the required data for the single-point</span>
@@ -410,34 +419,36 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">charge</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">charge</span>  <span class="c1"># type: ignore[assignment]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">multiplicity</span>  <span class="c1"># type: ignore[assignment]</span>
 
-        <span class="n">energies</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="n">electronic_strucs</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">energies</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">electronic_strucs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">stop_error</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="ne">RuntimeError</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="c1"># Loop over all conformers in the molecule vault</span>
         <span class="k">for</span> <span class="n">conf_idx</span><span class="p">,</span> <span class="n">mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">):</span>
             <span class="c1"># Setup up working directory and change to it</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">conformer_names</span><span class="p">[</span><span class="n">conf_idx</span><span class="p">]</span>
-            <span class="n">_namespace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">_namespace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_setup_work_dir</span><span class="p">()</span>
 
             <span class="c1"># Initialize results as None</span>
             <span class="n">energy</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="n">molden_file_path</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">error</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="ne">Exception</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
             <span class="c1"># Skip conformers that were labeled as invalid</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">is_valid</span><span class="p">[</span><span class="n">conf_idx</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">False</span> <span class="ow">and</span> <span class="n">state</span> <span class="o">==</span> <span class="s2">&quot;n&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">is_valid</span><span class="p">[</span><span class="n">conf_idx</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">False</span> <span class="ow">and</span> <span class="n">state</span> <span class="o">==</span> <span class="s2">"n"</span><span class="p">:</span>
                 <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Skipping conformer with index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> for &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;single-point energy calculation for state &#39;</span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2">&#39; with </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">engine_name</span><span class="si">}</span><span class="s2"> &quot;</span>
-                    <span class="s2">&quot;because it is invalid.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Skipping conformer with index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> for "</span>
+                    <span class="sa">f</span><span class="s2">"single-point energy calculation for state '</span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2">' with </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">engine_name</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="s2">"because it is invalid."</span>
                 <span class="p">)</span>
 
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
                     <span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Running </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">engine_name</span><span class="si">}</span><span class="s2"> single &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;point-energy calculation for conformer with index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> for &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;state &#39;</span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2">&#39;.&quot;</span>
+                        <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">Running </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">engine_name</span><span class="si">}</span><span class="s2"> single "</span>
+                        <span class="sa">f</span><span class="s2">"point-energy calculation for conformer with index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> for "</span>
+                        <span class="sa">f</span><span class="s2">"state '</span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2">'."</span>
                     <span class="p">)</span>
                 <span class="p">)</span>
 
@@ -452,21 +463,40 @@
                         <span class="n">write_el_struc_file</span><span class="o">=</span><span class="n">write_el_struc_file</span>
                     <span class="p">)</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                    <span class="n">error</span> <span class="o">=</span> <span class="n">e</span>
                     <span class="n">_errmsg</span> <span class="o">=</span> <span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Single-point energy calculation with </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">engine_name</span><span class="si">}</span><span class="s2"> failed for &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;conformer with index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> for state &#39;</span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2">&#39;: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Single-point energy calculation with </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">engine_name</span><span class="si">}</span><span class="s2"> failed for "</span>
+                        <span class="sa">f</span><span class="s2">"conformer with index </span><span class="si">{</span><span class="n">conf_idx</span><span class="si">}</span><span class="s2"> for state '</span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
                     <span class="p">)</span>
-                    <span class="k">if</span> <span class="n">_errmsg</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;..&quot;</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">_errmsg</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".."</span><span class="p">):</span>
                         <span class="n">_errmsg</span> <span class="o">=</span> <span class="n">_errmsg</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">stop_on_error</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                        <span class="n">_errmsg</span> <span class="o">+=</span> <span class="p">(</span>
+                            <span class="s2">" The calculation was stopped: the remaining conformers were not "</span>
+                            <span class="s2">"processed and, like the failed conformer, have no energy and "</span>
+                            <span class="s2">"electronic structure data. This behavior can be changed by setting "</span>
+                            <span class="s2">"the 'stop_on_error' parameter to False."</span>
+                        <span class="p">)</span>
+                    <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="c1"># Collect and store data</span>
-            <span class="n">energies</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">energy</span><span class="p">,</span> <span class="s2">&quot;kj_mol&quot;</span><span class="p">))</span>
+            <span class="n">energies</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">energy</span><span class="p">,</span> <span class="s2">"kj_mol"</span><span class="p">))</span>
             <span class="n">electronic_strucs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">molden_file_path</span><span class="p">)</span>
 
+            <span class="c1"># Leave and clean up the working directory (also in case of an error)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_save_output_files</span><span class="p">()</span>
 
-        <span class="k">return</span> <span class="p">(</span><span class="n">energies</span><span class="p">,</span> <span class="n">electronic_strucs</span><span class="p">)</span></div>
+            <span class="k">if</span> <span class="n">error</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">stop_on_error</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">stop_error</span> <span class="o">=</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">(): </span><span class="si">{</span><span class="n">_errmsg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="n">stop_error</span><span class="o">.</span><span class="n">__cause__</span> <span class="o">=</span> <span class="n">error</span>
+                <span class="k">break</span>
+
+        <span class="c1"># Fill in None for all conformers that were not processed</span>
+        <span class="n">_n_missing</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol_vault</span><span class="o">.</span><span class="n">mol_objects</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">energies</span><span class="p">)</span>
+        <span class="n">energies</span><span class="o">.</span><span class="n">extend</span><span class="p">([(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"kj_mol"</span><span class="p">)]</span> <span class="o">*</span> <span class="n">_n_missing</span><span class="p">)</span>
+        <span class="n">electronic_strucs</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">_n_missing</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="p">(</span><span class="n">energies</span><span class="p">,</span> <span class="n">electronic_strucs</span><span class="p">,</span> <span class="n">stop_error</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
@@ -487,7 +517,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -504,7 +534,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

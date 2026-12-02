@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.multiwfn_bond</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Bond order features from ``Multiwfn``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Bond order features from ``Multiwfn``."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -290,20 +290,20 @@
 <div class="viewcode-block" id="_Multiwfn3DBondOrder">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond._Multiwfn3DBondOrder">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Multiwfn3DBondOrder</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D bond order Multiwfn features.</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D bond order Multiwfn features.</span>
 
 <span class="sd">    For details, please refer to the Multiwfn manual (http://sobereva.com/multiwfn/, last accessed</span>
 <span class="sd">    on 12.09.2025).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Multiwfn3DBondOrder._run_multiwfn">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond._Multiwfn3DBondOrder._run_multiwfn">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_multiwfn</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run Multiwfn.</span>
+<span class="w">        </span><span class="sd">"""Run Multiwfn.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -314,7 +314,7 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Select bond order analysis</span>
         <span class="n">multiwfn_commands</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
         <span class="n">multiwfn_commands</span> <span class="o">=</span> <span class="p">[</span><span class="mi">9</span><span class="p">]</span>
@@ -323,27 +323,27 @@
         <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">command_list</span><span class="p">)</span>
 
         <span class="c1"># Exit program</span>
-        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;q&quot;</span><span class="p">])</span>
+        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">])</span>
 
         <span class="c1"># Set up environment variables</span>
         <span class="n">environment_variables</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">&quot;multiwfn&quot;</span><span class="p">]</span>
+            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">"multiwfn"</span><span class="p">]</span>
         <span class="p">}</span>
 
         <span class="c1"># Run Multiwfn</span>
         <span class="n">multiwfn_driver</span><span class="p">(</span>
             <span class="n">cmds</span><span class="o">=</span><span class="n">multiwfn_commands</span><span class="p">,</span>
             <span class="n">input_file_path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n</span><span class="p">),</span>
-            <span class="n">output_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">output_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">environment_variables</span><span class="o">=</span><span class="n">environment_variables</span><span class="p">,</span>
-            <span class="n">namespace</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+            <span class="n">namespace</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
         <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_Multiwfn3DBondOrder._read_output_file">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond._Multiwfn3DBondOrder._read_output_file">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">skip_n_lines</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -356,20 +356,20 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">_loc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">get_function_or_method_name</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Find relevant positions in the file</span>
@@ -382,30 +382,30 @@
         <span class="c1"># If start_idx_2 is found, start_idx_1 is also there)</span>
         <span class="k">if</span> <span class="n">start_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; does not &quot;</span>
-                <span class="s2">&quot;contain the requested data; probably the calculation failed. &quot;</span>
-                <span class="s2">&quot;Check the output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' does not "</span>
+                <span class="s2">"contain the requested data; probably the calculation failed. "</span>
+                <span class="s2">"Check the output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Save values to results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
-                <span class="n">atom_idx_1</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span>
-                <span class="n">atom_idx_2</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;)&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">:</span>
+                <span class="n">atom_idx_1</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="n">atom_idx_2</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">")"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;)&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                    <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">")"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
                 <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-                    <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                    <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 
                 <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondBetweenAtoms</span><span class="p">(</span><span class="n">atom_idx_1</span><span class="p">,</span> <span class="n">atom_idx_2</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">bond</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">_namespace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                    <span class="n">_namespace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
                     <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">&#39; | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">A bond feature was calculated between atoms &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">atom_idx_1</span><span class="si">}</span><span class="s2">&#39; and &#39;</span><span class="si">{</span><span class="n">atom_idx_2</span><span class="si">}</span><span class="s2">&#39;, but no bond is defined between these &quot;</span>
-                        <span class="s2">&quot;two atoms. Check your input and output to ensure that this is correct &quot;</span>
-                        <span class="s2">&quot;behavior.&quot;</span>
+                        <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">_namespace</span><span class="si">}</span><span class="s2">' | </span><span class="si">{</span><span class="n">_loc</span><span class="si">}</span><span class="s2">()</span><span class="se">\n</span><span class="s2">A bond feature was calculated between atoms "</span>
+                        <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">atom_idx_1</span><span class="si">}</span><span class="s2">' and '</span><span class="si">{</span><span class="n">atom_idx_2</span><span class="si">}</span><span class="s2">', but no bond is defined between these "</span>
+                        <span class="s2">"two atoms. Check your input and output to ensure that this is correct "</span>
+                        <span class="s2">"behavior."</span>
                     <span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">bond</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">value</span><span class="p">}</span>
@@ -418,12 +418,12 @@
 <div class="viewcode-block" id="Multiwfn3DBondBondOrderFuzzy">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondBondOrderFuzzy">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DBondBondOrderFuzzy</span><span class="p">(</span><span class="n">_Multiwfn3DBondOrder</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature &quot;bond_order_fuzzy&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature "bond_order_fuzzy", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 427 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.bond_analysis&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.bond_analysis" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -431,9 +431,9 @@
 <div class="viewcode-block" id="Multiwfn3DBondBondOrderFuzzy.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondBondOrderFuzzy.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-bond-bond_order_fuzzy`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">start_string</span><span class="o">=</span><span class="s2">&quot; The total bond order &gt;=&quot;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-bond-bond_order_fuzzy`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">start_string</span><span class="o">=</span><span class="s2">" The total bond order &gt;="</span><span class="p">)</span></div>
 </div>
 
 
@@ -441,12 +441,12 @@
 <div class="viewcode-block" id="Multiwfn3DBondBondOrderLaplacian">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondBondOrderLaplacian">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DBondBondOrderLaplacian</span><span class="p">(</span><span class="n">_Multiwfn3DBondOrder</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature &quot;bond_order_laplacian&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature "bond_order_laplacian", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 428 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.bond_analysis&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.bond_analysis" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -454,9 +454,9 @@
 <div class="viewcode-block" id="Multiwfn3DBondBondOrderLaplacian.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondBondOrderLaplacian.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-bond-bond_order_laplacian`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">start_string</span><span class="o">=</span><span class="s2">&quot; The bond orders &gt;=&quot;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-bond-bond_order_laplacian`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">start_string</span><span class="o">=</span><span class="s2">" The bond orders &gt;="</span><span class="p">)</span></div>
 </div>
 
 
@@ -464,12 +464,12 @@
 <div class="viewcode-block" id="Multiwfn3DBondBondOrderMayer">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondBondOrderMayer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DBondBondOrderMayer</span><span class="p">(</span><span class="n">_Multiwfn3DBondOrder</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature &quot;bond_order_mayer&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature "bond_order_mayer", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 429 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.bond_analysis&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.bond_analysis" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -477,9 +477,9 @@
 <div class="viewcode-block" id="Multiwfn3DBondBondOrderMayer.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondBondOrderMayer.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-bond-bond_order_mayer`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">start_string</span><span class="o">=</span><span class="s2">&quot; Bond orders with absolute value &gt;=&quot;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-bond-bond_order_mayer`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">start_string</span><span class="o">=</span><span class="s2">" Bond orders with absolute value &gt;="</span><span class="p">)</span></div>
 </div>
 
 
@@ -487,12 +487,12 @@
 <div class="viewcode-block" id="Multiwfn3DBondBondOrderMulliken">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondBondOrderMulliken">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DBondBondOrderMulliken</span><span class="p">(</span><span class="n">_Multiwfn3DBondOrder</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature &quot;bond_order_mulliken&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature "bond_order_mulliken", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 430 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.bond_analysis&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.bond_analysis" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -500,9 +500,9 @@
 <div class="viewcode-block" id="Multiwfn3DBondBondOrderMulliken.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondBondOrderMulliken.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-bond-bond_order_mulliken`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">start_string</span><span class="o">=</span><span class="s2">&quot; Bond orders with absolute value &gt;=&quot;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-bond-bond_order_mulliken`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">start_string</span><span class="o">=</span><span class="s2">" Bond orders with absolute value &gt;="</span><span class="p">)</span></div>
 </div>
 
 
@@ -510,12 +510,12 @@
 <div class="viewcode-block" id="Multiwfn3DBondBondOrderWiberg">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondBondOrderWiberg">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DBondBondOrderWiberg</span><span class="p">(</span><span class="n">_Multiwfn3DBondOrder</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature &quot;bond_order_wiberg&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature "bond_order_wiberg", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 431 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.bond_analysis&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.bond_analysis" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -523,9 +523,9 @@
 <div class="viewcode-block" id="Multiwfn3DBondBondOrderWiberg.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondBondOrderWiberg.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-bond-bond_order_wiberg`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">start_string</span><span class="o">=</span><span class="s2">&quot; Bond orders with absolute value &gt;=&quot;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-bond-bond_order_wiberg`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span><span class="n">start_string</span><span class="o">=</span><span class="s2">" Bond orders with absolute value &gt;="</span><span class="p">)</span></div>
 </div>
 
 
@@ -533,13 +533,13 @@
 <div class="viewcode-block" id="Multiwfn3DBondIntrinsicBondStrengthIndex">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondIntrinsicBondStrengthIndex">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DBondIntrinsicBondStrengthIndex</span><span class="p">(</span><span class="n">_Multiwfn3DBondOrder</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature &quot;intrinsic_bond_strength_index&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature "intrinsic_bond_strength_index", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 445 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.bond_analysis&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.bond_analysis" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">ibsi_grid</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">ibis_igm_type</span><span class="p">:</span> <span class="nb">str</span>
@@ -550,7 +550,7 @@
 <div class="viewcode-block" id="Multiwfn3DBondIntrinsicBondStrengthIndex.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_bond.Multiwfn3DBondIntrinsicBondStrengthIndex.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-bond-intrinsic_bond_strength_index`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-bond-intrinsic_bond_strength_index`` feature."""</span>
         <span class="c1"># For the IBSI, electronic structure data is not necessarily required. It can be calculated</span>
         <span class="c1"># with an SD or electronic structure file as input.</span>
 
@@ -562,24 +562,24 @@
         <span class="n">_no_el_struc</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># Check if electronic structure data is available</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibis_igm_type</span> <span class="o">==</span> <span class="s2">&quot;hirshfeld&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibis_igm_type</span> <span class="o">==</span> <span class="s2">"hirshfeld"</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;for calculating the &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">&#39; feature with the IGM type &quot;</span>
-                    <span class="s2">&quot;&#39;hirshfeld&#39;, electronic structure data is required but is not available. &quot;</span>
-                    <span class="s2">&quot;Attach precomputed electronic structure data or calculate it from scratch&quot;</span>
+                    <span class="sa">f</span><span class="s2">"for calculating the '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">' feature with the IGM type "</span>
+                    <span class="s2">"'hirshfeld', electronic structure data is required but is not available. "</span>
+                    <span class="s2">"Attach precomputed electronic structure data or calculate it from scratch"</span>
                 <span class="p">)</span>
                 <span class="k">return</span>
 
             <span class="c1"># Write temporary SDF input</span>
-            <span class="n">write_sd_file</span><span class="p">(</span><span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">file_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.sdf&quot;</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.sdf&quot;</span>
+            <span class="n">write_sd_file</span><span class="p">(</span><span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">file_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.sdf"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.sdf"</span>
             <span class="n">_no_el_struc</span> <span class="o">=</span> <span class="kc">True</span>
 
         <span class="c1"># Select type of IGM</span>
         <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibis_igm_type</span> <span class="o">==</span> <span class="s2">&quot;promolecular&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibis_igm_type</span> <span class="o">==</span> <span class="s2">"promolecular"</span><span class="p">:</span>
             <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibis_igm_type</span> <span class="o">==</span> <span class="s2">&quot;hirshfeld&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ibis_igm_type</span> <span class="o">==</span> <span class="s2">"hirshfeld"</span><span class="p">:</span>
             <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 
         <span class="c1"># Start calculation command</span>
@@ -597,13 +597,13 @@
 
         <span class="c1"># Read output file</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file</span><span class="p">(</span>
-            <span class="n">start_string</span><span class="o">=</span><span class="s1">&#39; Note: &quot;Dist&quot; is distance between the two atoms in Angstrom, &#39;</span>
-            <span class="s2">&quot;Int(dg_pair)&quot;</span><span class="p">,</span>
+            <span class="n">start_string</span><span class="o">=</span><span class="s1">' Note: "Dist" is distance between the two atoms in Angstrom, '</span>
+            <span class="s2">"Int(dg_pair)"</span><span class="p">,</span>
             <span class="n">skip_n_lines</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="c1"># Clean up (remove temporary SDF file)</span>
-        <span class="n">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.sdf&quot;</span><span class="p">])</span></div>
+        <span class="n">clean_up</span><span class="p">(</span><span class="n">to_be_removed</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.sdf"</span><span class="p">])</span></div>
 </div>
 
 </pre></div>
@@ -624,7 +624,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -641,7 +641,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

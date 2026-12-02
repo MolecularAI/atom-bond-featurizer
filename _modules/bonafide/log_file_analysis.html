@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.log_file_analysis</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Utility methods for analyzing log files from BONAFIDE after or during feature generation.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Utility methods for analyzing log files from BONAFIDE after or during feature generation."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
@@ -285,7 +285,7 @@
 <div class="viewcode-block" id="LogFileAnalyzer">
 <a class="viewcode-back" href="../../bonafide.html#bonafide.log_file_analysis.LogFileAnalyzer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LogFileAnalyzer</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Analyze a log file from the Bond and Atom Featurizer and Descriptor Extractor (BONAFIDE).</span>
+<span class="w">    </span><span class="sd">"""Analyze a log file from the Bond and Atom Featurizer and Descriptor Extractor (BONAFIDE).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -296,7 +296,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    log_file_lines : List[str]</span>
 <span class="sd">        A list of the lines of the log file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log_file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">log_file_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">log_file_path</span>
@@ -307,74 +307,74 @@
 <div class="viewcode-block" id="LogFileAnalyzer._read_file">
 <a class="viewcode-back" href="../../bonafide.html#bonafide.log_file_analysis.LogFileAnalyzer._read_file">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_file</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the log file.</span>
+<span class="w">        </span><span class="sd">"""Read the log file.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log_file_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log_file_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">IOError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error reading log file: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">IOError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error reading log file: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">:</span>
-            <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="LogFileAnalyzer._get_time_stamp">
 <a class="viewcode-back" href="../../bonafide.html#bonafide.log_file_analysis.LogFileAnalyzer._get_time_stamp">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_time_stamp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert a time string to a datetime object.</span>
+<span class="w">        </span><span class="sd">"""Convert a time string to a datetime object.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        time_string : str</span>
-<span class="sd">            The time string to convert, expected format: &quot;YYYY-MM-DD HH:MM:SS&quot;.</span>
+<span class="sd">            The time string to convert, expected format: "YYYY-MM-DD HH:MM:SS".</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        datetime</span>
 <span class="sd">            The corresponding datetime object if the conversion was successful.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">time_string</span><span class="p">,</span> <span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">time_string</span><span class="p">,</span> <span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S"</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error parsing time string: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error parsing time string: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="LogFileAnalyzer.get_level_log_messages">
 <a class="viewcode-back" href="../../bonafide.html#bonafide.log_file_analysis.LogFileAnalyzer.get_level_log_messages">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_level_log_messages</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log_level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;ERROR&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get all log messages of a specific logging level.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_level_log_messages</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log_level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ERROR"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get all log messages of a specific logging level.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        log_level : str, optional</span>
-<span class="sd">            The desired logging level, by default &quot;ERROR&quot;.</span>
+<span class="sd">            The desired logging level, by default "ERROR".</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
 <span class="sd">            A string containing all log messages of the specified logging level, including</span>
 <span class="sd">            any indented lines that follow each log message.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">log_level</span> <span class="o">=</span> <span class="n">log_level</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
 
-        <span class="n">all_to_be_returned</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">all_to_be_returned</span> <span class="o">=</span> <span class="s2">""</span>
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">):</span>
-            <span class="k">if</span> <span class="sa">f</span><span class="s2">&quot;| </span><span class="si">{</span><span class="n">log_level</span><span class="si">}</span><span class="s2"> |&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">if</span> <span class="sa">f</span><span class="s2">"| </span><span class="si">{</span><span class="n">log_level</span><span class="si">}</span><span class="s2"> |"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
                 <span class="n">to_be_returned</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span><span class="p">]</span>
 
                 <span class="k">for</span> <span class="n">line2</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">[</span><span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]:</span>
-                    <span class="k">if</span> <span class="n">line2</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">line2</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" "</span><span class="p">):</span>
                         <span class="n">to_be_returned</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line2</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="k">break</span>
 
-                <span class="n">all_to_be_returned</span> <span class="o">+=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">to_be_returned</span><span class="p">)</span>
+                <span class="n">all_to_be_returned</span> <span class="o">+=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">to_be_returned</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">all_to_be_returned</span></div>
 
@@ -382,7 +382,7 @@
 <div class="viewcode-block" id="LogFileAnalyzer.check_string_in_last_line">
 <a class="viewcode-back" href="../../bonafide.html#bonafide.log_file_analysis.LogFileAnalyzer.check_string_in_last_line">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_string_in_last_line</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if a specific string is present in the last line of the log file.</span>
+<span class="w">        </span><span class="sd">"""Check if a specific string is present in the last line of the log file.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -393,35 +393,35 @@
 <span class="sd">        -------</span>
 <span class="sd">        bool</span>
 <span class="sd">            ``True`` if the target string is found in the last line, ``False`` otherwise.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">target_string</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="LogFileAnalyzer.get_time_for_individual_features">
 <a class="viewcode-back" href="../../bonafide.html#bonafide.log_file_analysis.LogFileAnalyzer.get_time_for_individual_features">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_time_for_individual_features</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the elapsed time for each individual feature.</span>
+<span class="w">        </span><span class="sd">"""Get the elapsed time for each individual feature.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        pd.DataFrame</span>
 <span class="sd">            DataFrame with feature names as index and columns for elapsed time, start time,</span>
 <span class="sd">            end time, and feature type.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">time_dict</span> <span class="o">=</span> <span class="p">{}</span>
 
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">):</span>
-            <span class="k">if</span> <span class="s2">&quot;Validated configuration settings: {&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"Validated configuration settings: {"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
                 <span class="n">start_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">[</span><span class="n">line_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;|&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">[</span><span class="n">line_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
                 <span class="p">)</span>
 
                 <span class="n">feature_name</span> <span class="o">=</span> <span class="kc">None</span>
                 <span class="k">for</span> <span class="n">line_idx2</span><span class="p">,</span> <span class="n">line2</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">[</span><span class="n">line_idx</span><span class="p">:]):</span>
                     <span class="k">if</span> <span class="p">(</span>
-                        <span class="s2">&quot;-atom-&quot;</span> <span class="ow">in</span> <span class="n">line2</span> <span class="ow">or</span> <span class="s2">&quot;-bond-&quot;</span> <span class="ow">in</span> <span class="n">line2</span>
-                    <span class="p">)</span> <span class="ow">and</span> <span class="s2">&quot;configuration settings:&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line2</span><span class="p">:</span>
-                        <span class="n">feature_name</span> <span class="o">=</span> <span class="n">line2</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+                        <span class="s2">"-atom-"</span> <span class="ow">in</span> <span class="n">line2</span> <span class="ow">or</span> <span class="s2">"-bond-"</span> <span class="ow">in</span> <span class="n">line2</span>
+                    <span class="p">)</span> <span class="ow">and</span> <span class="s2">"configuration settings:"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line2</span><span class="p">:</span>
+                        <span class="n">feature_name</span> <span class="o">=</span> <span class="n">line2</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"'"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
                         <span class="k">break</span>
 
                 <span class="k">if</span> <span class="n">feature_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -429,71 +429,71 @@
 
                 <span class="n">lines_inverted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
                 <span class="k">for</span> <span class="n">line_idx3</span><span class="p">,</span> <span class="n">line3</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lines_inverted</span><span class="p">):</span>
-                    <span class="k">if</span> <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">&#39;&quot;</span> <span class="ow">in</span> <span class="n">line3</span> <span class="ow">and</span> <span class="s2">&quot;configuration settings:&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line3</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">'"</span> <span class="ow">in</span> <span class="n">line3</span> <span class="ow">and</span> <span class="s2">"configuration settings:"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line3</span><span class="p">:</span>
                         <span class="k">if</span> <span class="p">(</span>
-                            <span class="s2">&quot;AtomBondFeaturizer.featurize_atoms()&quot;</span> <span class="ow">in</span> <span class="n">lines_inverted</span><span class="p">[</span><span class="n">line_idx3</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
-                            <span class="ow">or</span> <span class="s2">&quot;AtomBondFeaturizer.featurize_bonds()&quot;</span>
+                            <span class="s2">"AtomBondFeaturizer.featurize_atoms()"</span> <span class="ow">in</span> <span class="n">lines_inverted</span><span class="p">[</span><span class="n">line_idx3</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+                            <span class="ow">or</span> <span class="s2">"AtomBondFeaturizer.featurize_bonds()"</span>
                             <span class="ow">in</span> <span class="n">lines_inverted</span><span class="p">[</span><span class="n">line_idx3</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
                         <span class="p">):</span>
                             <span class="n">end_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span>
-                                <span class="n">lines_inverted</span><span class="p">[</span><span class="n">line_idx3</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;|&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                                <span class="n">lines_inverted</span><span class="p">[</span><span class="n">line_idx3</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
                             <span class="p">)</span>
 
                         <span class="k">elif</span> <span class="p">(</span>
-                            <span class="s2">&quot;AtomBondFeaturizer.featurize_atoms()&quot;</span> <span class="ow">in</span> <span class="n">lines_inverted</span><span class="p">[</span><span class="n">line_idx3</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
-                            <span class="ow">or</span> <span class="s2">&quot;AtomBondFeaturizer.featurize_bonds()&quot;</span>
+                            <span class="s2">"AtomBondFeaturizer.featurize_atoms()"</span> <span class="ow">in</span> <span class="n">lines_inverted</span><span class="p">[</span><span class="n">line_idx3</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+                            <span class="ow">or</span> <span class="s2">"AtomBondFeaturizer.featurize_bonds()"</span>
                             <span class="ow">in</span> <span class="n">lines_inverted</span><span class="p">[</span><span class="n">line_idx3</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
                         <span class="p">):</span>
                             <span class="n">end_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span>
-                                <span class="n">lines_inverted</span><span class="p">[</span><span class="n">line_idx3</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;|&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                                <span class="n">lines_inverted</span><span class="p">[</span><span class="n">line_idx3</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
                             <span class="p">)</span>
                         <span class="k">else</span><span class="p">:</span>
-                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Could not find end time for feature.&quot;</span><span class="p">)</span>
+                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Could not find end time for feature."</span><span class="p">)</span>
 
                         <span class="k">break</span>
 
                 <span class="n">elapsed_time</span> <span class="o">=</span> <span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span>
                 <span class="n">time_dict</span><span class="p">[</span><span class="n">feature_name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="s2">&quot;elapsed_time [s]&quot;</span><span class="p">:</span> <span class="n">elapsed_time</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">(),</span>
-                    <span class="s2">&quot;start_time&quot;</span><span class="p">:</span> <span class="n">start_time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%H:%M:%S&quot;</span><span class="p">),</span>
-                    <span class="s2">&quot;end_time&quot;</span><span class="p">:</span> <span class="n">end_time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%H:%M:%S&quot;</span><span class="p">),</span>
-                    <span class="s2">&quot;feature_type&quot;</span><span class="p">:</span> <span class="s2">&quot;atom&quot;</span> <span class="k">if</span> <span class="s2">&quot;-atom-&quot;</span> <span class="ow">in</span> <span class="n">feature_name</span> <span class="k">else</span> <span class="s2">&quot;bond&quot;</span><span class="p">,</span>
+                    <span class="s2">"elapsed_time [s]"</span><span class="p">:</span> <span class="n">elapsed_time</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">(),</span>
+                    <span class="s2">"start_time"</span><span class="p">:</span> <span class="n">start_time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%H:%M:%S"</span><span class="p">),</span>
+                    <span class="s2">"end_time"</span><span class="p">:</span> <span class="n">end_time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%H:%M:%S"</span><span class="p">),</span>
+                    <span class="s2">"feature_type"</span><span class="p">:</span> <span class="s2">"atom"</span> <span class="k">if</span> <span class="s2">"-atom-"</span> <span class="ow">in</span> <span class="n">feature_name</span> <span class="k">else</span> <span class="s2">"bond"</span><span class="p">,</span>
                 <span class="p">}</span>
 
-        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">time_dict</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;elapsed_time [s]&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-        <span class="n">df</span><span class="p">[</span><span class="s2">&quot;elapsed_time [s]&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;elapsed_time [s]&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">time_dict</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"elapsed_time [s]"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"elapsed_time [s]"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"elapsed_time [s]"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">df</span></div>
 
 
 <div class="viewcode-block" id="LogFileAnalyzer.get_total_time_for_atom_featurization">
 <a class="viewcode-back" href="../../bonafide.html#bonafide.log_file_analysis.LogFileAnalyzer.get_total_time_for_atom_featurization">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_total_time_for_atom_featurization</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the total time taken for atom featurization.</span>
+<span class="w">        </span><span class="sd">"""Get the total time taken for atom featurization.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        float</span>
 <span class="sd">            The total time taken for atom featurization in seconds.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">start_time</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">end_time</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s2">&quot;| AtomBondFeaturizer.featurize_atoms() | START&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"| AtomBondFeaturizer.featurize_atoms() | START"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">start_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;|&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+                    <span class="n">start_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error parsing start time for atom featurization: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error parsing start time for atom featurization: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-            <span class="k">if</span> <span class="s2">&quot;| AtomBondFeaturizer.featurize_atoms() | DONE&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"| AtomBondFeaturizer.featurize_atoms() | DONE"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">end_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;|&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+                    <span class="n">end_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error parsing end time for atom featurization: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error parsing end time for atom featurization: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">start_time</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">end_time</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Could not find start and/or end time for atom featurization in log file.&quot;</span>
+                <span class="s2">"Could not find start and/or end time for atom featurization in log file."</span>
             <span class="p">)</span>
 
         <span class="k">return</span> <span class="p">(</span><span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span></div>
@@ -502,32 +502,32 @@
 <div class="viewcode-block" id="LogFileAnalyzer.get_total_time_for_bond_featurization">
 <a class="viewcode-back" href="../../bonafide.html#bonafide.log_file_analysis.LogFileAnalyzer.get_total_time_for_bond_featurization">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_total_time_for_bond_featurization</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the total time taken for bond featurization.</span>
+<span class="w">        </span><span class="sd">"""Get the total time taken for bond featurization.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        float</span>
 <span class="sd">            The total time taken for bond featurization in seconds.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">start_time</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">end_time</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s2">&quot;| AtomBondFeaturizer.featurize_bonds() | START&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"| AtomBondFeaturizer.featurize_bonds() | START"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">start_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;|&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+                    <span class="n">start_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error parsing start time for bond featurization: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error parsing start time for bond featurization: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-            <span class="k">if</span> <span class="s2">&quot;| AtomBondFeaturizer.featurize_bonds() | DONE&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"| AtomBondFeaturizer.featurize_bonds() | DONE"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">end_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;|&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+                    <span class="n">end_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error parsing end time for bond featurization: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error parsing end time for bond featurization: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">start_time</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">end_time</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Could not find start and/or end time for bond featurization in log file.&quot;</span>
+                <span class="s2">"Could not find start and/or end time for bond featurization in log file."</span>
             <span class="p">)</span>
 
         <span class="k">return</span> <span class="p">(</span><span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span></div>
@@ -536,36 +536,36 @@
 <div class="viewcode-block" id="LogFileAnalyzer.get_total_runtime">
 <a class="viewcode-back" href="../../bonafide.html#bonafide.log_file_analysis.LogFileAnalyzer.get_total_runtime">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_total_runtime</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the total runtime.</span>
+<span class="w">        </span><span class="sd">"""Get the total runtime.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        float</span>
 <span class="sd">            The total runtime in seconds.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Log file is empty.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Log file is empty."</span><span class="p">)</span>
 
         <span class="n">first_line</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="n">last_line</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_file_lines</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" "</span><span class="p">):</span>
                 <span class="n">last_line</span> <span class="o">=</span> <span class="n">line</span>
                 <span class="k">break</span>
 
         <span class="k">if</span> <span class="n">last_line</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Could not find a valid last line in log file.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Could not find a valid last line in log file."</span><span class="p">)</span>
 
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">start_time</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">first_line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;|&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S&quot;</span><span class="p">)</span>
+            <span class="n">start_time</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">first_line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S"</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error parsing start time from log file: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error parsing start time from log file: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">end_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span><span class="n">last_line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;|&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+            <span class="n">end_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_time_stamp</span><span class="p">(</span><span class="n">last_line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error parsing end time from log file: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error parsing end time from log file: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="p">(</span><span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span></div>
 </div>
@@ -588,7 +588,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -605,7 +605,7 @@
   </div>
 </div><script src="../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

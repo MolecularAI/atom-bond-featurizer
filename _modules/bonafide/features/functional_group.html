@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.functional_group</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Functional group match feature based on predefined SMARTS patterns.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Functional group match feature based on predefined SMARTS patterns."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -294,26 +294,26 @@
 <div class="viewcode-block" id="Bonafide2DAtomFunctionalGroupMatch">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.functional_group.Bonafide2DAtomFunctionalGroupMatch">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bonafide2DAtomFunctionalGroupMatch</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;functional_group_match&quot;, implemented within this</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "functional_group_match", implemented within this</span>
 <span class="sd">    package.</span>
 
 <span class="sd">    The index of this feature is 27 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;bonafide.functional_group&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "bonafide.functional_group" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">_functional_groups_smarts</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Chem</span><span class="o">.</span><span class="n">rdchem</span><span class="o">.</span><span class="n">Mol</span><span class="p">]]]</span>
     <span class="n">custom_groups</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span>
     <span class="n">key_level</span><span class="p">:</span> <span class="nb">str</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Bonafide2DAtomFunctionalGroupMatch.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.functional_group.Bonafide2DAtomFunctionalGroupMatch.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``bonafide2D-atom-functional_group_match`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``bonafide2D-atom-functional_group_match`` feature."""</span>
         <span class="c1"># Read in the functional group SMARTS patterns file</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_functional_group_smarts</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -330,22 +330,22 @@
                 <span class="k">for</span> <span class="n">atom_idx</span> <span class="ow">in</span> <span class="n">match</span><span class="p">:</span>
                     <span class="n">atom_idx_to_key</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fg_name</span><span class="p">)</span>
 
-        <span class="c1"># Add &quot;no match&quot; for atoms without any functional group matches</span>
+        <span class="c1"># Add "no match" for atoms without any functional group matches</span>
         <span class="k">for</span> <span class="n">atom_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetNumAtoms</span><span class="p">()):</span>
             <span class="k">if</span> <span class="n">atom_idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">atom_idx_to_key</span><span class="p">:</span>
-                <span class="n">atom_idx_to_key</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;no match&quot;</span><span class="p">)</span>
+                <span class="n">atom_idx_to_key</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"no match"</span><span class="p">)</span>
 
         <span class="c1"># Write the features to the results dictionary</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">atom_idx_to_key</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">res</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
             <span class="n">res</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">res</span><span class="p">)}</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">res</span><span class="p">)}</span></div>
 
 
 <div class="viewcode-block" id="Bonafide2DAtomFunctionalGroupMatch._read_functional_group_smarts">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.functional_group.Bonafide2DAtomFunctionalGroupMatch._read_functional_group_smarts">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_functional_group_smarts</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the functional groups SMARTS patterns and store them in a hierarchical dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the functional groups SMARTS patterns and store them in a hierarchical dictionary.</span>
 
 <span class="sd">        The SMARTS patterns are only read and processed if not already done, i.e. if the</span>
 <span class="sd">        ``_functional_groups_smarts`` attribute is not empty.</span>
@@ -353,28 +353,28 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_functional_groups_smarts</span> <span class="o">!=</span> <span class="p">{}:</span>
             <span class="k">return</span>
 
         <span class="c1"># Read the functional groups SMARTS from the library file</span>
         <span class="n">_file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)),</span>
-            <span class="s2">&quot;utils&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;SMARTS_RX.txt&quot;</span><span class="p">,</span>
+            <span class="s2">"utils"</span><span class="p">,</span>
+            <span class="s2">"SMARTS_RX.txt"</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="c1"># Check if the file exists</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_file_path</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Functional groups SMARTS file not found at &#39;</span><span class="si">{</span><span class="n">_file_path</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Functional groups SMARTS file not found at '</span><span class="si">{</span><span class="n">_file_path</span><span class="si">}</span><span class="s2">'"</span>
             <span class="k">return</span>
 
         <span class="n">_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
             <span class="n">_file_path</span><span class="p">,</span>
-            <span class="n">sep</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">,</span>
+            <span class="n">sep</span><span class="o">=</span><span class="s2">" "</span><span class="p">,</span>
             <span class="n">usecols</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
             <span class="n">header</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-            <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;l0&quot;</span><span class="p">,</span> <span class="s2">&quot;l1&quot;</span><span class="p">,</span> <span class="s2">&quot;l2&quot;</span><span class="p">,</span> <span class="s2">&quot;smarts&quot;</span><span class="p">],</span>
+            <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">"l0"</span><span class="p">,</span> <span class="s2">"l1"</span><span class="p">,</span> <span class="s2">"l2"</span><span class="p">,</span> <span class="s2">"smarts"</span><span class="p">],</span>
         <span class="p">)</span>
 
         <span class="c1"># Add custom functional groups</span>
@@ -390,23 +390,23 @@
 <div class="viewcode-block" id="Bonafide2DAtomFunctionalGroupMatch._add_custom_functional_groups">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.functional_group.Bonafide2DAtomFunctionalGroupMatch._add_custom_functional_groups">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_custom_functional_groups</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add custom functional groups to the functional groups SMARTS DataFrame.</span>
+<span class="w">        </span><span class="sd">"""Add custom functional groups to the functional groups SMARTS DataFrame.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        Optional[pd.DataFrame]</span>
 <span class="sd">            The updated functional groups SMARTS DataFrame, or ``None`` if a custom functional</span>
 <span class="sd">            group name was provided that already exists in the original SMARTS DataFrame.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">custom_fg</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">custom_groups</span><span class="p">:</span>
             <span class="n">_name</span> <span class="o">=</span> <span class="n">custom_fg</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="n">_smarts</span> <span class="o">=</span> <span class="n">custom_fg</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 
             <span class="c1"># Check if the custom functional group name already exists</span>
             <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
-                <span class="p">[(</span><span class="n">_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;l2&quot;</span><span class="p">])),</span> <span class="p">(</span><span class="n">_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;l1&quot;</span><span class="p">])),</span> <span class="p">(</span><span class="n">_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;l0&quot;</span><span class="p">]))]</span>
+                <span class="p">[(</span><span class="n">_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"l2"</span><span class="p">])),</span> <span class="p">(</span><span class="n">_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"l1"</span><span class="p">])),</span> <span class="p">(</span><span class="n">_name</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"l0"</span><span class="p">]))]</span>
             <span class="p">):</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Custom functional group name &#39;</span><span class="si">{</span><span class="n">_name</span><span class="si">}</span><span class="s2">&#39; already exists&quot;</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Custom functional group name '</span><span class="si">{</span><span class="n">_name</span><span class="si">}</span><span class="s2">' already exists"</span>
                 <span class="k">return</span> <span class="kc">None</span>
 
             <span class="c1"># Append the custom functional group to the DataFrame</span>
@@ -415,10 +415,10 @@
                     <span class="n">df</span><span class="p">,</span>
                     <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
                         <span class="p">{</span>
-                            <span class="s2">&quot;l0&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">_name</span><span class="p">],</span>
-                            <span class="s2">&quot;l1&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">_name</span><span class="p">],</span>
-                            <span class="s2">&quot;l2&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">_name</span><span class="p">],</span>
-                            <span class="s2">&quot;smarts&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">_smarts</span><span class="p">],</span>
+                            <span class="s2">"l0"</span><span class="p">:</span> <span class="p">[</span><span class="n">_name</span><span class="p">],</span>
+                            <span class="s2">"l1"</span><span class="p">:</span> <span class="p">[</span><span class="n">_name</span><span class="p">],</span>
+                            <span class="s2">"l2"</span><span class="p">:</span> <span class="p">[</span><span class="n">_name</span><span class="p">],</span>
+                            <span class="s2">"smarts"</span><span class="p">:</span> <span class="p">[</span><span class="n">_smarts</span><span class="p">],</span>
                         <span class="p">}</span>
                     <span class="p">),</span>
                 <span class="p">],</span>
@@ -431,16 +431,16 @@
 <div class="viewcode-block" id="Bonafide2DAtomFunctionalGroupMatch._validate_and_format_smarts_df">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.functional_group.Bonafide2DAtomFunctionalGroupMatch._validate_and_format_smarts_df">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_validate_and_format_smarts_df</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate RDKit mol objects from the SMARTS patterns and format the SMARTS DataFrame</span>
+<span class="w">        </span><span class="sd">"""Generate RDKit mol objects from the SMARTS patterns and format the SMARTS DataFrame</span>
 <span class="sd">        into a hierarchical dictionary.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Read and validate SMARTS patterns</span>
         <span class="n">_smarts_mols</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">smarts</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;smarts&quot;</span><span class="p">]):</span>
+        <span class="k">for</span> <span class="n">smarts</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"smarts"</span><span class="p">]):</span>
             <span class="n">smarts_mol</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="n">read_smarts</span><span class="p">(</span><span class="n">smarts</span><span class="o">=</span><span class="n">smarts</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -450,13 +450,13 @@
             <span class="n">_smarts_mols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">smarts_mol</span><span class="p">)</span>
 
         <span class="c1"># Write RDKit mol objects to the pandas DataFrame</span>
-        <span class="n">df</span><span class="p">[</span><span class="s2">&quot;smarts&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_smarts_mols</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"smarts"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_smarts_mols</span>
 
         <span class="c1"># Populate _functional_groups_smarts</span>
-        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">x</span> <span class="o">!=</span> <span class="s2">&quot;smarts&quot;</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">x</span> <span class="o">!=</span> <span class="s2">"smarts"</span><span class="p">]:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_functional_groups_smarts</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
                 <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span> <span class="n">smarts_mol</span><span class="p">)</span>
-                <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">smarts_mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;smarts&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">smarts_mol</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"smarts"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
             <span class="p">]</span></div>
 </div>
 
@@ -478,7 +478,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -495,7 +495,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

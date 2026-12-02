@@ -282,82 +282,68 @@
         <article role="main" id="furo-main-content">
           <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
-<p>Please complete the following steps to install <code class="docutils literal notranslate"><span class="pre">BONAFIDE</span></code> and its <a class="reference internal" href="dependencies.html"><span class="doc">dependencies</span></a>.</p>
+<p>Please complete the following steps to install <code class="docutils literal notranslate"><span class="pre">BONAFIDE</span></code> and its <a class="reference internal" href="dependencies.html"><span class="doc">dependencies</span></a>. The environment is managed with <a class="reference external" href="https://pixi.sh">pixi</a>, which installs all
+dependencies from conda-forge and PyPI. Only Multiwfn must be installed manually.</p>
 <section id="bonafide-and-its-python-dependencies">
 <h2>BONAFIDE and its Python dependencies<a class="headerlink" href="#bonafide-and-its-python-dependencies" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
+<li><p>Install <strong>pixi</strong> (if not already installed). See the <a class="reference external" href="https://pixi.sh/latest/installation/">pixi installation guide</a> for further options.</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://pixi.sh/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
 <li><p>Clone the <strong>GitHub repository</strong> and change to its root directory.</p></li>
 </ol>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MolecularAI/atom-bond-featurizer.git
 $<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>atom-bond-featurizer
 </pre></div>
 </div>
-<ol class="arabic simple" start="2">
-<li><p>Create a new <strong>conda environment</strong> and activate it.</p></li>
+<ol class="arabic simple" start="3">
+<li><p>Install the <strong>environment</strong>. This installs BONAFIDE (in editable mode) together with all its
+dependencies at the exact versions recorded in the <code class="docutils literal notranslate"><span class="pre">pixi.lock</span></code> file.</p></li>
 </ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>bonafide_env<span class="w"> </span>-f<span class="w"> </span>bonafide_env.yml<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
-$<span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>bonafide_env
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pixi<span class="w"> </span>install
 </pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">bonafide_env.yml</span></code> provides the necessary dependencies for calculating features with BONAFIDE,
-whereas <code class="docutils literal notranslate"><span class="pre">bonafide_env_dev.yml</span></code> contains additional dependencies for development purposes (<em>e.g.</em>,
-testing, documentation building).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">default</span></code> environment provides the necessary dependencies for calculating features with
+BONAFIDE, whereas the <code class="docutils literal notranslate"><span class="pre">dev</span></code> environment contains additional dependencies for development
+purposes (<em>e.g.</em>, testing, documentation building, Jupyter kernel).</p>
 </div>
-<ol class="arabic simple" start="3">
-<li><p>Install the <code class="docutils literal notranslate"><span class="pre">kallisto</span></code> package (in case its usage is intended). This is done separately due to
-version conflicts between kallisto dependencies and other BONAFIDE dependencies.</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>kallisto<span class="w"> </span>--no-deps
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pixi<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>dev
 </pre></div>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>qmdesc (and with it PyTorch) is installed by default. To leave it out, use the <code class="docutils literal notranslate"><span class="pre">no-qmdesc</span></code>
+environment instead (<code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">no-qmdesc</span></code> and <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">-e</span> <span class="pre">no-qmdesc</span> <span class="pre">...</span></code>). The
+qmdesc features cannot be calculated in this environment.</p>
+</div>
 <ol class="arabic simple" start="4">
-<li><p>Install BONAFIDE and run the <code class="docutils literal notranslate"><span class="pre">post_install_setup.py</span></code> script to complete the installation.</p></li>
+<li><p>Run BONAFIDE within the environment, either by prefixing commands with <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span></code> or by
+activating the environment in the current shell with <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">shell</span></code>.</p></li>
 </ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">pwd</span>
-.../atom-bond-featurizer
-$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
-$<span class="w"> </span>python<span class="w"> </span>post_install_setup.py
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pixi<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>my_script.py
+$<span class="w"> </span>pixi<span class="w"> </span>shell
+$<span class="w"> </span>python<span class="w"> </span>my_script.py
 </pre></div>
 </div>
 </section>
 <section id="alfabet">
 <h2>ALFABET<a class="headerlink" href="#alfabet" title="Link to this heading">¶</a></h2>
-<p>The environment for the machine learning model <code class="docutils literal notranslate"><span class="pre">ALFABET</span></code> is not compatible with BONAFIDE’s
-environment. It must therefore be installed in a <strong>separate environment</strong> if the model is intended
-to be used through BONAFIDE.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>alfabet_env<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.7<span class="w"> </span>rdkit
-$<span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>alfabet_env
-$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>tensorflow
-$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>alfabet
+<p>The machine learning model <code class="docutils literal notranslate"><span class="pre">ALFABET</span></code> requires Python 3.7 and TensorFlow and is therefore not
+compatible with BONAFIDE’s environment. It is installed in a <strong>separate environment</strong> named
+<code class="docutils literal notranslate"><span class="pre">alfabet-env</span></code> if the model is intended to be used through BONAFIDE.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pixi<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>alfabet-env
 </pre></div>
 </div>
-<p>To allow BONAFIDE to discover the environment in which ALFABET is installed, go through the
-following steps.</p>
-<ol class="arabic simple">
-<li><p>Create an instance of BONAFIDE’s <code class="docutils literal notranslate"><span class="pre">AtomBondFeaturizer</span></code> class and inspect <strong>ALFABET’s
-configuration settings</strong>.</p></li>
-</ol>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">bonafide</span><span class="w"> </span><span class="kn">import</span> <span class="n">AtomBondFeaturizer</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">AtomBondFeaturizer</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">print_options</span><span class="p">(</span><span class="s2">&quot;alfabet&quot;</span><span class="p">)</span>
-<span class="go">Default configuration settings at:</span>
-<span class="go">.../src/bonafide/_feature_config.toml</span>
-
-<span class="go">alfabet</span>
-<span class="go">   python_interpreter_path: ~/miniconda3/envs/alfabet_env/bin/python</span>
-</pre></div>
-</div>
-<ol class="arabic simple" start="2">
-<li><p>Go to the <code class="docutils literal notranslate"><span class="pre">_feature_config.toml</span></code> file and change the value of <code class="docutils literal notranslate"><span class="pre">python_interpreter_path</span></code> to
-point to the Python interpreter of <code class="docutils literal notranslate"><span class="pre">alfabet_env</span></code>. The path to the file is shown at the top of
-the output from the <code class="docutils literal notranslate"><span class="pre">print_options()</span></code> method. The path to the Python interpreter can be found
-out with the following commands.</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>alfabet_env
-$<span class="w"> </span>which<span class="w"> </span>python
-.../alfabet_env/bin/python
+<p>BONAFIDE finds the Python interpreter of this environment through the <code class="docutils literal notranslate"><span class="pre">BONAFIDE_ALFABET_PYTHON</span></code>
+environment variable, which is set automatically in BONAFIDE’s pixi environments. To use an ALFABET
+installation in a different environment, set <code class="docutils literal notranslate"><span class="pre">BONAFIDE_ALFABET_PYTHON</span></code> to the path of that
+environment’s Python interpreter.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">BONAFIDE_ALFABET_PYTHON</span><span class="o">=</span>/path/to/alfabet_env/bin/python
 </pre></div>
 </div>
 </section>
@@ -365,9 +351,11 @@ $<span class="w"> </span>which<span class="w"> </span>python
 <h2>Multiwfn<a class="headerlink" href="#multiwfn" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Multiwfn</span></code> is not a Python dependency and therefore must be <strong>installed separately</strong>. Go through
 the following steps to install the program (if not already installed). Additional information on the
-installation can be found in section 2.1 of the <a class="reference external" href="http://sobereva.com/multiwfn/download.html">Multiwfn manual</a>. BONAFIDE depends on the version 3.8 of Multiwfn.</p>
+installation can be found in section 2.1 of the <a class="reference external" href="http://sobereva.com/multiwfn/download.html">Multiwfn manual</a>. BONAFIDE was tested with the <strong>2026.10.18</strong> version
+of Multiwfn (<code class="docutils literal notranslate"><span class="pre">Multiwfn_2026.10.18_bin_Linux_noGUI</span></code>), which should be installed to ensure that
+the features are calculated as expected.</p>
 <ol class="arabic simple">
-<li><p>Download the <code class="docutils literal notranslate"><span class="pre">Multiwfn_3.8_bin_Linux_noGUI.zip</span></code> file from this <a class="reference external" href="http://sobereva.com/multiwfn/download.html">webpage</a>.</p></li>
+<li><p>Download the <code class="docutils literal notranslate"><span class="pre">Multiwfn_2026.10.18_bin_Linux_noGUI.zip</span></code> file (Linux, no GUI) from this <a class="reference external" href="http://sobereva.com/multiwfn/download.html">webpage</a>.</p></li>
 <li><p>Unzip the folder and place it in an appropriate directory which can be accessed by BONAFIDE.</p></li>
 <li><p>Ensure that the downloaded <code class="docutils literal notranslate"><span class="pre">Multiwfn_noGUI</span></code> file has <strong>executable permission</strong>. If not, this
 can be added by changing the current working directory to where Multiwfn was saved followed by
@@ -380,23 +368,26 @@ executing the following command.</p></li>
 <li><p>Add the following lines to your <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file. Replace <code class="docutils literal notranslate"><span class="pre">&lt;path</span> <span class="pre">to</span> <span class="pre">parent</span> <span class="pre">directory&gt;</span></code> with the
 correct path.</p></li>
 </ol>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">Multiwfnpath</span><span class="o">=</span>&lt;path<span class="w"> </span>to<span class="w"> </span>parent<span class="w"> </span>directory&gt;/Multiwfn_3.8_bin_Linux_noGUI
-<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:&lt;path<span class="w"> </span>to<span class="w"> </span>parent<span class="w"> </span>directory&gt;/Multiwfn_3.8_bin_Linux_noGUI
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">Multiwfnpath</span><span class="o">=</span>&lt;path<span class="w"> </span>to<span class="w"> </span>parent<span class="w"> </span>directory&gt;/Multiwfn_2026.10.18_bin_Linux_noGUI
+<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:&lt;path<span class="w"> </span>to<span class="w"> </span>parent<span class="w"> </span>directory&gt;/Multiwfn_2026.10.18_bin_Linux_noGUI
 </pre></div>
 </div>
 </section>
 <section id="finalization-and-checking">
 <h2>Finalization and checking<a class="headerlink" href="#finalization-and-checking" title="Link to this heading">¶</a></h2>
-<p>At any stage of the installation process, the <code class="docutils literal notranslate"><span class="pre">check_bonafide_installation.py</span></code> script can be
-executed to inspect the <strong>status of the installation</strong>. This script checks if all dependencies are
-installed correctly and whether BONAFIDE can access them. Ensure that BONAFIDE’s conda environment
-is activated before running the script.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>bonafide_env
-$<span class="w"> </span>python<span class="w"> </span>check_bonafide_installation.py
+<p>At any stage of the installation process, the <code class="docutils literal notranslate"><span class="pre">check_bonafide_installation</span></code> task can be executed
+to inspect the <strong>status of the installation</strong>. This task checks if all dependencies (including
+Multiwfn and the <code class="docutils literal notranslate"><span class="pre">alfabet-env</span></code> environment) are installed correctly and whether BONAFIDE can
+access them.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pixi<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>check_bonafide_installation.py
 ...
 </pre></div>
 </div>
-<p>If the output of this script ends with <code class="docutils literal notranslate"><span class="pre">==&gt;</span> <span class="pre">Hurray,</span> <span class="pre">all</span> <span class="pre">dependencies</span> <span class="pre">are</span> <span class="pre">installed</span> <span class="pre">correctly!</span></code>,
+<p>Alternatively, for the <code class="docutils literal notranslate"><span class="pre">dev</span></code> environment.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>dev<span class="w"> </span>python<span class="w"> </span>check_bonafide_installation.py
+</pre></div>
+</div>
+<p>If the output of this command ends with <code class="docutils literal notranslate"><span class="pre">==&gt;</span> <span class="pre">Hurray,</span> <span class="pre">all</span> <span class="pre">dependencies</span> <span class="pre">are</span> <span class="pre">installed</span> <span class="pre">correctly!</span></code>,
 the installation process was completed <strong>successfully</strong>.</p>
 </section>
 </section>
@@ -436,7 +427,7 @@ the installation process was completed <strong>successfully</strong>.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -475,7 +466,7 @@ the installation process was completed <strong>successfully</strong>.</p>
   </div>
 </div><script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

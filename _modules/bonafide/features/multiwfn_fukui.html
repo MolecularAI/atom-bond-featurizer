@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.multiwfn_fukui</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Fukui indices calculated with ``Multiwfn``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Fukui indices calculated with ``Multiwfn``."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
@@ -307,28 +307,28 @@
 <div class="viewcode-block" id="_Multiwfn3DAtomCdftCondensedOrbitalWeightedFukui">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui._Multiwfn3DAtomCdftCondensedOrbitalWeightedFukui">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Multiwfn3DAtomCdftCondensedOrbitalWeightedFukui</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D atom Multiwfn condensed orbital-weighted Fukui index</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D atom Multiwfn condensed orbital-weighted Fukui index</span>
 <span class="sd">    features.</span>
 
 <span class="sd">    For details, please refer to the Multiwfn manual (http://sobereva.com/multiwfn/, last accessed</span>
 <span class="sd">    on 12.09.2025).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">ow_delta</span><span class="p">:</span> <span class="nb">float</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Multiwfn3DAtomCdftCondensedOrbitalWeightedFukui._run_multiwfn">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui._Multiwfn3DAtomCdftCondensedOrbitalWeightedFukui._run_multiwfn">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_multiwfn</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run Multiwfn.</span>
+<span class="w">        </span><span class="sd">"""Run Multiwfn.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Select C-DFT analysis</span>
         <span class="n">multiwfn_commands</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
         <span class="n">multiwfn_commands</span> <span class="o">=</span> <span class="p">[</span><span class="mi">22</span><span class="p">]</span>
@@ -340,43 +340,43 @@
         <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
 
         <span class="c1"># Exit program</span>
-        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;q&quot;</span><span class="p">])</span>
+        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">])</span>
 
         <span class="c1"># Set up environment variables</span>
         <span class="n">environment_variables</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">&quot;multiwfn&quot;</span><span class="p">]</span>
+            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">"multiwfn"</span><span class="p">]</span>
         <span class="p">}</span>
 
         <span class="c1"># Run Multiwfn</span>
         <span class="n">multiwfn_driver</span><span class="p">(</span>
             <span class="n">cmds</span><span class="o">=</span><span class="n">multiwfn_commands</span><span class="p">,</span>
             <span class="n">input_file_path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n</span><span class="p">),</span>
-            <span class="n">output_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">output_file_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">environment_variables</span><span class="o">=</span><span class="n">environment_variables</span><span class="p">,</span>
-            <span class="n">namespace</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+            <span class="n">namespace</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
         <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_Multiwfn3DAtomCdftCondensedOrbitalWeightedFukui._read_output_file">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui._Multiwfn3DAtomCdftCondensedOrbitalWeightedFukui._read_output_file">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Find relevant position in the file</span>
@@ -384,11 +384,11 @@
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
             <span class="k">if</span> <span class="nb">all</span><span class="p">(</span>
                 <span class="p">[</span>
-                    <span class="s2">&quot;Atom index&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;OW f+&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;OW f-&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;OW f0&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;OW DD&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Atom index"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"OW f+"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"OW f-"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"OW f0"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"OW DD"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
                 <span class="p">]</span>
             <span class="p">):</span>
                 <span class="n">start_idx</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
@@ -396,17 +396,17 @@
         <span class="c1"># Check if start_idx was found</span>
         <span class="k">if</span> <span class="n">start_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; does not &quot;</span>
-                <span class="s2">&quot;contain the requested data; probably the calculation failed. Check the &quot;</span>
-                <span class="s2">&quot;output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' does not "</span>
+                <span class="s2">"contain the requested data; probably the calculation failed. Check the "</span>
+                <span class="s2">"output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Save values to results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
-            <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
 
             <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
             <span class="n">ow_f_plus</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">])</span>
@@ -415,10 +415,10 @@
             <span class="n">ow_f_dual</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">&quot;multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_plus&quot;</span><span class="p">:</span> <span class="n">ow_f_plus</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_minus&quot;</span><span class="p">:</span> <span class="n">ow_f_minus</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_zero&quot;</span><span class="p">:</span> <span class="n">ow_f_zero</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_dual&quot;</span><span class="p">:</span> <span class="n">ow_f_dual</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_plus"</span><span class="p">:</span> <span class="n">ow_f_plus</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_minus"</span><span class="p">:</span> <span class="n">ow_f_minus</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_zero"</span><span class="p">:</span> <span class="n">ow_f_zero</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_dual"</span><span class="p">:</span> <span class="n">ow_f_dual</span><span class="p">,</span>
             <span class="p">}</span></div>
 </div>
 
@@ -429,13 +429,13 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiDual</span><span class="p">(</span>
     <span class="n">_Multiwfn3DAtomCdftCondensedOrbitalWeightedFukui</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_orbital_weighted_fukui_dual&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_orbital_weighted_fukui_dual",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 204 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.cdft&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.cdft" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -443,11 +443,11 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiDual.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiDual.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_dual``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_dual``</span>
+<span class="sd">        feature."""</span>
         <span class="c1"># Feature is not defined for open-shell molecules</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">"_inaccessible"</span><span class="p">}</span>
             <span class="k">return</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">()</span>
@@ -461,13 +461,13 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiMinus</span><span class="p">(</span>
     <span class="n">_Multiwfn3DAtomCdftCondensedOrbitalWeightedFukui</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_orbital_weighted_fukui_minus&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_orbital_weighted_fukui_minus",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 205 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.cdft&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.cdft" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -475,11 +475,11 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiMinus.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiMinus.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_minus``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_minus``</span>
+<span class="sd">        feature."""</span>
         <span class="c1"># Feature is not defined for open-shell molecules</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">"_inaccessible"</span><span class="p">}</span>
             <span class="k">return</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">()</span>
@@ -493,13 +493,13 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiPlus</span><span class="p">(</span>
     <span class="n">_Multiwfn3DAtomCdftCondensedOrbitalWeightedFukui</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_orbital_weighted_fukui_plus&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_orbital_weighted_fukui_plus",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 206 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.cdft&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.cdft" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -507,11 +507,11 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiPlus.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiPlus.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_plus``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_plus``</span>
+<span class="sd">        feature."""</span>
         <span class="c1"># Feature is not defined for open-shell molecules</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">"_inaccessible"</span><span class="p">}</span>
             <span class="k">return</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">()</span>
@@ -525,13 +525,13 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiZero</span><span class="p">(</span>
     <span class="n">_Multiwfn3DAtomCdftCondensedOrbitalWeightedFukui</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_orbital_weighted_fukui_zero&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_orbital_weighted_fukui_zero",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 207 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.cdft&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.cdft" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -539,11 +539,11 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiZero.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedOrbitalWeightedFukuiZero.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_zero``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-cdft_condensed_orbital_weighted_fukui_zero``</span>
+<span class="sd">        feature."""</span>
         <span class="c1"># Feature is not defined for open-shell molecules</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">"_inaccessible"</span><span class="p">}</span>
             <span class="k">return</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">()</span>
@@ -555,11 +555,11 @@
 <div class="viewcode-block" id="_Multiwfn3DAtomCdftCondensedFukui">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui._Multiwfn3DAtomCdftCondensedFukui">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Multiwfn3DAtomCdftCondensedFukui</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D atom Multiwfn Fukui index features.</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D atom Multiwfn Fukui index features.</span>
 
 <span class="sd">    For details, please refer to the Multiwfn manual (http://sobereva.com/multiwfn/, last accessed</span>
 <span class="sd">    on 12.09.2025).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">ensemble_dimensionality</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">feature_cache_n_minus1</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]]]</span>
@@ -571,7 +571,7 @@
     <span class="n">OMP_STACKSIZE</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Multiwfn3DAtomCdftCondensedFukui._check_electronic_structure_data">
@@ -579,7 +579,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_electronic_structure_data</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">el_struc_data</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">data_name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the required electronic structure data is available.</span>
+<span class="w">        </span><span class="sd">"""Check if the required electronic structure data is available.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -592,12 +592,12 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">el_struc_data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;for requesting data from &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39;, electronic structure &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;data for the </span><span class="si">{</span><span class="n">data_name</span><span class="si">}</span><span class="s2"> is required but is not available. Attach precomputed &quot;</span>
-                <span class="s2">&quot;electronic structure data or calculate it from scratch&quot;</span>
+                <span class="sa">f</span><span class="s2">"for requesting data from '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">', electronic structure "</span>
+                <span class="sa">f</span><span class="s2">"data for the </span><span class="si">{</span><span class="n">data_name</span><span class="si">}</span><span class="s2"> is required but is not available. Attach precomputed "</span>
+                <span class="s2">"electronic structure data or calculate it from scratch"</span>
             <span class="p">)</span></div>
 
 
@@ -606,10 +606,10 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_run_calculation</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run Multiwfn to calculate the atomic partial charges required to calculate the Fukui</span>
+<span class="w">        </span><span class="sd">"""Run Multiwfn to calculate the atomic partial charges required to calculate the Fukui</span>
 <span class="sd">        indices.</span>
 
-<span class="sd">        This is done by initializing a &quot;child&quot; feature calculation pipeline as for all other</span>
+<span class="sd">        This is done by initializing a "child" feature calculation pipeline as for all other</span>
 <span class="sd">        features. After this is completed, the Fukui indices are calculated.</span>
 
 <span class="sd">        Parameters</span>
@@ -617,91 +617,91 @@
 <span class="sd">        **kwargs : Any</span>
 <span class="sd">            Additional keyword arguments passed to the ``calculate()`` method of the feature</span>
 <span class="sd">            factory for calculating the partial charges. These parameters are set as attributes</span>
-<span class="sd">            of the &quot;child&quot; feature factory instance.</span>
+<span class="sd">            of the "child" feature factory instance.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        Tuple[Optional[Union[int, float, bool, str]], Optional[str]]</span>
-<span class="sd">            The calculated partial charge and the error message from the &quot;child&quot; feature factory</span>
-<span class="sd">            call. The error message is ``None`` if the &quot;child&quot; feature factory did not encounter</span>
+<span class="sd">            The calculated partial charge and the error message from the "child" feature factory</span>
+<span class="sd">            call. The error message is ``None`` if the "child" feature factory did not encounter</span>
 <span class="sd">            an error.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Check if the &quot;child&quot; output files folder already exists</span>
-        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">&quot;_temp_out_files_child_dir&quot;</span><span class="p">):</span>
-            <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">&quot;_temp_out_files_child_dir&quot;</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="s2">&quot;_temp_out_files_child_dir&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="c1"># Check if the "child" output files folder already exists</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">"_temp_out_files_child_dir"</span><span class="p">):</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">"_temp_out_files_child_dir"</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="s2">"_temp_out_files_child_dir"</span><span class="p">)</span>
 
         <span class="c1"># Mapping dictionary to use the correct feature factory of the selected charge scheme.</span>
         <span class="n">charge_scheme_mapping</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;becke&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">Multiwfn3DAtomPartialChargeBecke</span><span class="p">,</span> <span class="s2">&quot;multiwfn3D-atom-partial_charge_becke&quot;</span><span class="p">),</span>
-            <span class="s2">&quot;chelpg&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">Multiwfn3DAtomPartialChargeChelpg</span><span class="p">,</span> <span class="s2">&quot;multiwfn3D-atom-partial_charge_chelpg&quot;</span><span class="p">),</span>
-            <span class="s2">&quot;cm5&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">Multiwfn3DAtomPartialChargeCm5</span><span class="p">,</span> <span class="s2">&quot;multiwfn3D-atom-partial_charge_cm5&quot;</span><span class="p">),</span>
-            <span class="s2">&quot;scaled_cm5&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"becke"</span><span class="p">:</span> <span class="p">(</span><span class="n">Multiwfn3DAtomPartialChargeBecke</span><span class="p">,</span> <span class="s2">"multiwfn3D-atom-partial_charge_becke"</span><span class="p">),</span>
+            <span class="s2">"chelpg"</span><span class="p">:</span> <span class="p">(</span><span class="n">Multiwfn3DAtomPartialChargeChelpg</span><span class="p">,</span> <span class="s2">"multiwfn3D-atom-partial_charge_chelpg"</span><span class="p">),</span>
+            <span class="s2">"cm5"</span><span class="p">:</span> <span class="p">(</span><span class="n">Multiwfn3DAtomPartialChargeCm5</span><span class="p">,</span> <span class="s2">"multiwfn3D-atom-partial_charge_cm5"</span><span class="p">),</span>
+            <span class="s2">"scaled_cm5"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeCm5Scaled1point2</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_cm5_scaled_1point2&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_cm5_scaled_1point2"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;corrected_hirshfeld&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"corrected_hirshfeld"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeCorrectedHirshfeld</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_corrected_hirshfeld&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_corrected_hirshfeld"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;hirshfeld&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"hirshfeld"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeHirshfeld</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_hirshfeld&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_hirshfeld"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;lowdin&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">Multiwfn3DAtomPartialChargeLowdin</span><span class="p">,</span> <span class="s2">&quot;multiwfn3D-atom-partial_charge_lowdin&quot;</span><span class="p">),</span>
-            <span class="s2">&quot;merz_kollmann&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"lowdin"</span><span class="p">:</span> <span class="p">(</span><span class="n">Multiwfn3DAtomPartialChargeLowdin</span><span class="p">,</span> <span class="s2">"multiwfn3D-atom-partial_charge_lowdin"</span><span class="p">),</span>
+            <span class="s2">"merz_kollmann"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeMerzKollmann</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_merz_kollmann&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_merz_kollmann"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;mulliken&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"mulliken"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeMulliken</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_mulliken&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_mulliken"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;mulliken_bickelhaupt&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"mulliken_bickelhaupt"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeMullikenBickelhaupt</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_mulliken_bickelhaupt&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_mulliken_bickelhaupt"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;mulliken_ros_schuit&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"mulliken_ros_schuit"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeMullikenRosSchuit</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_mulliken_ros_schuit&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_mulliken_ros_schuit"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;mulliken_stout_politzer&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"mulliken_stout_politzer"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeMullikenStoutPolitzer</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_mulliken_stout_politzer&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_mulliken_stout_politzer"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;resp_chelpg_one_stage&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"resp_chelpg_one_stage"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeRespChelpgOneStage</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_resp_chelpg_one_stage&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_resp_chelpg_one_stage"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;resp_chelpg_two_stage&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"resp_chelpg_two_stage"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeRespChelpgTwoStage</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_resp_chelpg_two_stage&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_resp_chelpg_two_stage"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;resp_merz_kollmann_one_stage&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"resp_merz_kollmann_one_stage"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeRespMerzKollmannOneStage</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_resp_merz_kollmann_one_stage&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_resp_merz_kollmann_one_stage"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;resp_merz_kollmann_two_stage&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"resp_merz_kollmann_two_stage"</span><span class="p">:</span> <span class="p">(</span>
                 <span class="n">Multiwfn3DAtomPartialChargeRespMerzKollmannTwoStage</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-partial_charge_resp_kollmann_two_stage&quot;</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-partial_charge_resp_kollmann_two_stage"</span><span class="p">,</span>
             <span class="p">),</span>
-            <span class="s2">&quot;vdd&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">Multiwfn3DAtomPartialChargeVdd</span><span class="p">,</span> <span class="s2">&quot;multiwfn3D-atom-partial_charge_vdd&quot;</span><span class="p">),</span>
+            <span class="s2">"vdd"</span><span class="p">:</span> <span class="p">(</span><span class="n">Multiwfn3DAtomPartialChargeVdd</span><span class="p">,</span> <span class="s2">"multiwfn3D-atom-partial_charge_vdd"</span><span class="p">),</span>
         <span class="p">}</span>
 
         <span class="c1"># Calculate the atomic charges required to get the Fukui indices</span>
-        <span class="n">feature_factory</span><span class="p">,</span> <span class="n">feature_name</span> <span class="o">=</span> <span class="n">charge_scheme_mapping</span><span class="p">[</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;charge_scheme&quot;</span><span class="p">]]</span>
+        <span class="n">feature_factory</span><span class="p">,</span> <span class="n">feature_name</span> <span class="o">=</span> <span class="n">charge_scheme_mapping</span><span class="p">[</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">"charge_scheme"</span><span class="p">]]</span>
         <span class="n">new_params</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
-        <span class="n">new_params</span><span class="p">[</span><span class="s2">&quot;feature_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">feature_name</span>
+        <span class="n">new_params</span><span class="p">[</span><span class="s2">"feature_name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">feature_name</span>
 
         <span class="n">calc_feature</span> <span class="o">=</span> <span class="n">feature_factory</span><span class="p">()</span>
         <span class="n">feature_value</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="n">calc_feature</span><span class="p">(</span><span class="o">**</span><span class="n">new_params</span><span class="p">)</span>
 
         <span class="c1"># Handle the output files</span>
-        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;_keep_output_files&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"_keep_output_files"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_save_output_files2</span><span class="p">()</span>
-        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">&quot;_temp_out_files_child_dir&quot;</span><span class="p">)</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">"_temp_out_files_child_dir"</span><span class="p">)</span>
 
-        <span class="c1"># Return the feature value and the error message of the &quot;child&quot; feature calculation</span>
+        <span class="c1"># Return the feature value and the error message of the "child" feature calculation</span>
         <span class="c1"># process, which is the calculation of the partial atomic charges</span>
         <span class="k">return</span> <span class="n">feature_value</span><span class="p">,</span> <span class="n">error_message</span></div>
 
@@ -709,14 +709,14 @@
 <div class="viewcode-block" id="_Multiwfn3DAtomCdftCondensedFukui._save_output_files2">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui._Multiwfn3DAtomCdftCondensedFukui._save_output_files2">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_save_output_files2</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Save the generated output files of the &quot;child&quot; feature factory.</span>
+<span class="w">        </span><span class="sd">"""Save the generated output files of the "child" feature factory.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s2">&quot;_temp_out_files_child_dir&quot;</span><span class="p">):</span>
-            <span class="n">source</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;_temp_out_files_child_dir&quot;</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s2">"_temp_out_files_child_dir"</span><span class="p">):</span>
+            <span class="n">source</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"_temp_out_files_child_dir"</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
             <span class="n">dest</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()),</span> <span class="n">item</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">source</span><span class="p">):</span>
                 <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">dest</span><span class="p">)</span></div>
@@ -727,13 +727,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedFukuiDual">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedFukuiDual">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomCdftCondensedFukuiDual</span><span class="p">(</span><span class="n">_Multiwfn3DAtomCdftCondensedFukui</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_fukui_dual&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_fukui_dual", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 200 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.cdft&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.cdft" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -741,24 +741,24 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedFukuiDual.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedFukuiDual.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-cdft_condensed_fukui_dual`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-cdft_condensed_fukui_dual`` feature."""</span>
         <span class="c1"># Check if both (radical anion and cation) electronic structure data is available</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_check_electronic_structure_data</span><span class="p">(</span>
             <span class="n">el_struc_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_plus1</span><span class="p">,</span>
-            <span class="n">data_name</span><span class="o">=</span><span class="s2">&quot;radical anion (actual molecule plus one electron)&quot;</span><span class="p">,</span>
+            <span class="n">data_name</span><span class="o">=</span><span class="s2">"radical anion (actual molecule plus one electron)"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_check_electronic_structure_data</span><span class="p">(</span>
             <span class="n">el_struc_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_minus1</span><span class="p">,</span>
-            <span class="n">data_name</span><span class="o">=</span><span class="s2">&quot;radical cation (actual molecule minus one electron)&quot;</span><span class="p">,</span>
+            <span class="n">data_name</span><span class="o">=</span><span class="s2">"radical cation (actual molecule minus one electron)"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
 
         <span class="c1"># Modify feature_name to also include the name of the charge scheme</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Get charges of the actual molecule</span>
         <span class="n">feature_value_n</span><span class="p">,</span> <span class="n">error_message_n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_calculation</span><span class="p">(</span>
@@ -797,7 +797,7 @@
             <span class="n">feature_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_dimensionality</span><span class="p">,</span>
             <span class="n">ensemble_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ensemble_dimensionality</span><span class="p">,</span>
             <span class="n">conformer_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">,</span>
-            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n+1&quot;</span><span class="p">,</span>
+            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n+1"</span><span class="p">,</span>
             <span class="n">electronic_struc_n</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_plus1</span><span class="p">,</span>  <span class="c1"># pass electronic structure data for n+1 state to Multiwfn</span>
             <span class="n">feature_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span><span class="p">,</span>
             <span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span>
@@ -825,7 +825,7 @@
             <span class="n">feature_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_dimensionality</span><span class="p">,</span>
             <span class="n">ensemble_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ensemble_dimensionality</span><span class="p">,</span>
             <span class="n">conformer_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">,</span>
-            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n-1&quot;</span><span class="p">,</span>
+            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n-1"</span><span class="p">,</span>
             <span class="n">electronic_struc_n</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_minus1</span><span class="p">,</span>  <span class="c1"># pass electronic structure data for n-1 state to Multiwfn</span>
             <span class="n">feature_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span><span class="p">,</span>
             <span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span>
@@ -854,13 +854,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedFukuiMinus">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedFukuiMinus">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomCdftCondensedFukuiMinus</span><span class="p">(</span><span class="n">_Multiwfn3DAtomCdftCondensedFukui</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_fukui_minus&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_fukui_minus", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 201 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.cdft&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.cdft" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -868,17 +868,17 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedFukuiMinus.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedFukuiMinus.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-cdft_condensed_fukui_minus`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-cdft_condensed_fukui_minus`` feature."""</span>
         <span class="c1"># Check if all electronic structure data is available</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_check_electronic_structure_data</span><span class="p">(</span>
             <span class="n">el_struc_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_minus1</span><span class="p">,</span>
-            <span class="n">data_name</span><span class="o">=</span><span class="s2">&quot;actual molecule minus one electron&quot;</span><span class="p">,</span>
+            <span class="n">data_name</span><span class="o">=</span><span class="s2">"actual molecule minus one electron"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
 
         <span class="c1"># Modify feature_name to also include the name of the charge scheme</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Get charges of the actual molecule</span>
         <span class="n">feature_value_n</span><span class="p">,</span> <span class="n">error_message_n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_calculation</span><span class="p">(</span>
@@ -917,7 +917,7 @@
             <span class="n">feature_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_dimensionality</span><span class="p">,</span>
             <span class="n">ensemble_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ensemble_dimensionality</span><span class="p">,</span>
             <span class="n">conformer_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">,</span>
-            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n-1&quot;</span><span class="p">,</span>
+            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n-1"</span><span class="p">,</span>
             <span class="n">electronic_struc_n</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_minus1</span><span class="p">,</span>  <span class="c1"># pass electronic structure data for n-1 state to Multiwfn</span>
             <span class="n">feature_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span><span class="p">,</span>
             <span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span>
@@ -943,13 +943,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedFukuiPlus">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedFukuiPlus">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomCdftCondensedFukuiPlus</span><span class="p">(</span><span class="n">_Multiwfn3DAtomCdftCondensedFukui</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_fukui_plus&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_fukui_plus", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 202 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.cdft&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.cdft" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -957,17 +957,17 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedFukuiPlus.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedFukuiPlus.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-cdft_condensed_fukui_plus`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-cdft_condensed_fukui_plus`` feature."""</span>
         <span class="c1"># Check if the second electronic structure data is available</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_check_electronic_structure_data</span><span class="p">(</span>
             <span class="n">el_struc_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_plus1</span><span class="p">,</span>
-            <span class="n">data_name</span><span class="o">=</span><span class="s2">&quot;actual molecule plus one electron&quot;</span><span class="p">,</span>
+            <span class="n">data_name</span><span class="o">=</span><span class="s2">"actual molecule plus one electron"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
 
         <span class="c1"># Modify feature_name to also include the name of the charge scheme</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Get charges of the actual molecule</span>
         <span class="n">feature_value_n</span><span class="p">,</span> <span class="n">error_message_n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_calculation</span><span class="p">(</span>
@@ -1006,7 +1006,7 @@
             <span class="n">feature_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_dimensionality</span><span class="p">,</span>
             <span class="n">ensemble_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ensemble_dimensionality</span><span class="p">,</span>
             <span class="n">conformer_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">,</span>
-            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n+1&quot;</span><span class="p">,</span>
+            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n+1"</span><span class="p">,</span>
             <span class="n">electronic_struc_n</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_plus1</span><span class="p">,</span>  <span class="c1"># pass electronic structure data for n+1 state to Multiwfn</span>
             <span class="n">feature_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span><span class="p">,</span>
             <span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span>
@@ -1032,13 +1032,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedFukuiZero">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedFukuiZero">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomCdftCondensedFukuiZero</span><span class="p">(</span><span class="n">_Multiwfn3DAtomCdftCondensedFukui</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;cdft_condensed_fukui_zero&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "cdft_condensed_fukui_zero", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 203 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.cdft&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.cdft" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1046,24 +1046,24 @@
 <div class="viewcode-block" id="Multiwfn3DAtomCdftCondensedFukuiZero.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fukui.Multiwfn3DAtomCdftCondensedFukuiZero.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-cdft_condensed_fukui_zero`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-cdft_condensed_fukui_zero`` feature."""</span>
         <span class="c1"># Check if both (radical anion and cation) electronic structure data is available</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_check_electronic_structure_data</span><span class="p">(</span>
             <span class="n">el_struc_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_plus1</span><span class="p">,</span>
-            <span class="n">data_name</span><span class="o">=</span><span class="s2">&quot;actual molecule plus one electron&quot;</span><span class="p">,</span>
+            <span class="n">data_name</span><span class="o">=</span><span class="s2">"actual molecule plus one electron"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_check_electronic_structure_data</span><span class="p">(</span>
             <span class="n">el_struc_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_minus1</span><span class="p">,</span>
-            <span class="n">data_name</span><span class="o">=</span><span class="s2">&quot;actual molecule minus one electron&quot;</span><span class="p">,</span>
+            <span class="n">data_name</span><span class="o">=</span><span class="s2">"actual molecule minus one electron"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
 
         <span class="c1"># Modify feature_name to also include the name of the charge scheme</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">iterable_option</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Calculate multiplicity of radical anion</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
@@ -1080,7 +1080,7 @@
             <span class="n">feature_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_dimensionality</span><span class="p">,</span>
             <span class="n">ensemble_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ensemble_dimensionality</span><span class="p">,</span>
             <span class="n">conformer_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">,</span>
-            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n+1&quot;</span><span class="p">,</span>
+            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n+1"</span><span class="p">,</span>
             <span class="n">electronic_struc_n</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_plus1</span><span class="p">,</span>  <span class="c1"># pass electronic structure data for n+1 state to Multiwfn</span>
             <span class="n">feature_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span><span class="p">,</span>
             <span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span>
@@ -1108,7 +1108,7 @@
             <span class="n">feature_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_dimensionality</span><span class="p">,</span>
             <span class="n">ensemble_dimensionality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ensemble_dimensionality</span><span class="p">,</span>
             <span class="n">conformer_idx</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">,</span>
-            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n-1&quot;</span><span class="p">,</span>
+            <span class="n">conformer_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">__n-1"</span><span class="p">,</span>
             <span class="n">electronic_struc_n</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">electronic_struc_n_minus1</span><span class="p">,</span>  <span class="c1"># pass electronic structure data for n-1 state to Multiwfn</span>
             <span class="n">feature_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_type</span><span class="p">,</span>
             <span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span>
@@ -1147,7 +1147,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -1164,7 +1164,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

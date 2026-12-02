@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.multiwfn_fuzzy_space</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Fuzzy space features from ``Multiwfn``.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Fuzzy space features from ``Multiwfn``."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
@@ -289,11 +289,11 @@
 <div class="viewcode-block" id="_Multiwfn3DFuzzySpace">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space._Multiwfn3DFuzzySpace">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Multiwfn3DFuzzySpace</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 3D atom and bond Multiwfn fuzzy space features.</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 3D atom and bond Multiwfn fuzzy space features.</span>
 
 <span class="sd">    For details, please refer to the Multiwfn manual (http://sobereva.com/multiwfn/, last accessed</span>
 <span class="sd">    on 12.09.2025).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">exclude_atoms</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
     <span class="n">integration_grid</span><span class="p">:</span> <span class="nb">int</span>
@@ -303,7 +303,7 @@
     <span class="n">real_space_function</span><span class="p">:</span> <span class="nb">int</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;multi&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"multi"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Multiwfn3DFuzzySpace._run_multiwfn">
@@ -316,7 +316,7 @@
         <span class="n">enforce_closed_shell</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">enforce_open_shell</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run Multiwfn.</span>
+<span class="w">        </span><span class="sd">"""Run Multiwfn.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -344,18 +344,18 @@
 <span class="sd">            Returns ``False`` if a feature only defined for closed-shell molecules is requested for</span>
 <span class="sd">            an open-shell molecule. If the input is correct and Multiwfn is executed, ``True`` is</span>
 <span class="sd">            returned.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Is open-shell but must be closed-shell case</span>
-        <span class="n">_namespace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;__&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">_namespace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">enforce_closed_shell</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># Set one atom/bond feature to _inaccessible, the rest is done by the base featurizer</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">"_inaccessible"</span><span class="p">}</span>
             <span class="k">return</span> <span class="kc">False</span>
 
         <span class="c1"># Is closed-shell but must be open-shell case</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">enforce_open_shell</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="c1"># Set one atom feature to _inaccessible, the rest is done by the base featurizer</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;_inaccessible&quot;</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">"_inaccessible"</span><span class="p">}</span>
             <span class="k">return</span> <span class="kc">False</span>
 
         <span class="c1"># Select fuzzy space</span>
@@ -370,7 +370,7 @@
             <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
                 <span class="p">[</span>
                     <span class="o">-</span><span class="mi">5</span><span class="p">,</span>
-                    <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                    <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
                         <span class="p">[</span>
                             <span class="nb">str</span><span class="p">(</span><span class="n">atom</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
                             <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">()</span>
@@ -394,17 +394,17 @@
         <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">command_list</span><span class="p">)</span>
 
         <span class="c1"># Exit Multiwfn</span>
-        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;q&quot;</span><span class="p">])</span>
+        <span class="n">multiwfn_commands</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">])</span>
 
         <span class="c1"># Modify output file name</span>
         <span class="k">if</span> <span class="n">output_file_prefix</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">output_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">output_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">output_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_file_prefix</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">output_file_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_file_prefix</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="c1"># Set up environment variables</span>
         <span class="n">environment_variables</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">&quot;multiwfn&quot;</span><span class="p">]</span>
+            <span class="n">var</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">PROGRAM_ENVIRONMENT_VARIABLES</span><span class="p">[</span><span class="s2">"multiwfn"</span><span class="p">]</span>
         <span class="p">}</span>
 
         <span class="c1"># Run Multiwfn</span>
@@ -421,25 +421,25 @@
 <div class="viewcode-block" id="_Multiwfn3DFuzzySpace._read_output_file_atom">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space._Multiwfn3DFuzzySpace._read_output_file_atom">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file_atom</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is used read the data for the integration descriptor features.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Find relevant position in the file</span>
@@ -447,10 +447,10 @@
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
             <span class="k">if</span> <span class="nb">all</span><span class="p">(</span>
                 <span class="p">[</span>
-                    <span class="s2">&quot;Atomic space&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;Value&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;</span><span class="si">% o</span><span class="s2">f sum&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="s2">&quot;</span><span class="si">% o</span><span class="s2">f sum abs&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Atomic space"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"Value"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"</span><span class="si">% o</span><span class="s2">f sum"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="s2">"</span><span class="si">% o</span><span class="s2">f sum abs"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
                 <span class="p">]</span>
             <span class="p">):</span>
                 <span class="n">start_idx</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
@@ -458,34 +458,34 @@
         <span class="c1"># Check if start_idx was found</span>
         <span class="k">if</span> <span class="n">start_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; does not &quot;</span>
-                <span class="s2">&quot;contain the requested data; probably the calculation failed. Check the &quot;</span>
-                <span class="s2">&quot;output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' does not "</span>
+                <span class="s2">"contain the requested data; probably the calculation failed. Check the "</span>
+                <span class="s2">"output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Extract data and write it to the results dictionary</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Summing up above values:&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Summing up above values:"</span><span class="p">):</span>
                 <span class="k">break</span>
 
-            <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
             <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
             <span class="n">val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">])</span>
             <span class="n">rel_sum</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
             <span class="n">abs_rel_sum</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_integration_descriptor&quot;</span><span class="p">:</span> <span class="n">val</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_integration_descriptor_relative&quot;</span><span class="p">:</span> <span class="n">rel_sum</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_integration_descriptor_abs_relative&quot;</span><span class="p">:</span> <span class="n">abs_rel_sum</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-fuzzy_space_integration_descriptor"</span><span class="p">:</span> <span class="n">val</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-fuzzy_space_integration_descriptor_relative"</span><span class="p">:</span> <span class="n">rel_sum</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-atom-fuzzy_space_integration_descriptor_abs_relative"</span><span class="p">:</span> <span class="n">abs_rel_sum</span><span class="p">,</span>
             <span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="_Multiwfn3DFuzzySpace._read_output_file_atom2">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space._Multiwfn3DFuzzySpace._read_output_file_atom2">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file_atom2</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">is_open_shell</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is used read the data for the atomic valence and localization index features.</span>
 
@@ -497,18 +497,18 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Find relevant positions in the file</span>
@@ -520,27 +520,27 @@
         <span class="n">start_idx6</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span>
-                <span class="s2">&quot; **************** Delocalization index matrix for alpha spin ****************&quot;</span>
+                <span class="s2">" **************** Delocalization index matrix for alpha spin ****************"</span>
             <span class="p">):</span>
                 <span class="n">start_idx</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Localization index for alpha spin:&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Localization index for alpha spin:"</span><span class="p">):</span>
                 <span class="n">start_idx2</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
             <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span>
-                <span class="s2">&quot; ***************** Delocalization index matrix for beta spin *****************&quot;</span>
+                <span class="s2">" ***************** Delocalization index matrix for beta spin *****************"</span>
             <span class="p">):</span>
                 <span class="n">start_idx3</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Localization index for beta spin:&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Localization index for beta spin:"</span><span class="p">):</span>
                 <span class="n">start_idx4</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
             <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span>
-                <span class="s2">&quot; ********************* Total delocalization index matrix *********************&quot;</span>
+                <span class="s2">" ********************* Total delocalization index matrix *********************"</span>
             <span class="p">):</span>
                 <span class="n">start_idx5</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Localization index:&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Localization index:"</span><span class="p">):</span>
                 <span class="n">start_idx6</span> <span class="o">=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
         <span class="c1"># Check if all required start indices were found (depending on open-/closed-shell)</span>
@@ -555,9 +555,9 @@
             <span class="p">]</span>
         <span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; does not &quot;</span>
-                <span class="s2">&quot;contain the requested data; probably the calculation failed. Check the &quot;</span>
-                <span class="s2">&quot;output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' does not "</span>
+                <span class="s2">"contain the requested data; probably the calculation failed. Check the "</span>
+                <span class="s2">"output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
@@ -572,34 +572,34 @@
 
         <span class="c1"># Data available in open- and closed-shell case</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx5</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
             <span class="n">delocalization_index_matrix</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx6</span><span class="p">:]:</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
             <span class="n">localization_index_block</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 
         <span class="c1"># Data only available in open-shell case</span>
         <span class="k">if</span> <span class="n">is_open_shell</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx</span><span class="p">:]:</span>
-                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                     <span class="k">break</span>
                 <span class="n">delocalization_index_matrix_alpha</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx3</span><span class="p">:]:</span>
-                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                     <span class="k">break</span>
                 <span class="n">delocalization_index_matrix_beta</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx2</span><span class="p">:]:</span>
-                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                     <span class="k">break</span>
                 <span class="n">localization_index_block_alpha</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">start_idx4</span><span class="p">:]:</span>
-                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                     <span class="k">break</span>
                 <span class="n">localization_index_block_beta</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 
@@ -607,40 +607,40 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_parse_delocalization_matrix</span><span class="p">(</span>
             <span class="n">files_lines</span><span class="o">=</span><span class="n">delocalization_index_matrix</span><span class="p">,</span>
             <span class="n">loc</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
-            <span class="n">feature_name</span><span class="o">=</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_atomic_valence&quot;</span><span class="p">,</span>
+            <span class="n">feature_name</span><span class="o">=</span><span class="s2">"multiwfn3D-atom-fuzzy_space_atomic_valence"</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_parse_localization_index_block</span><span class="p">(</span>
             <span class="n">files_lines</span><span class="o">=</span><span class="n">localization_index_block</span><span class="p">,</span>
-            <span class="n">feature_name</span><span class="o">=</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_localization_index&quot;</span><span class="p">,</span>
+            <span class="n">feature_name</span><span class="o">=</span><span class="s2">"multiwfn3D-atom-fuzzy_space_localization_index"</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">is_open_shell</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_parse_delocalization_matrix</span><span class="p">(</span>
                 <span class="n">files_lines</span><span class="o">=</span><span class="n">delocalization_index_matrix_alpha</span><span class="p">,</span>
                 <span class="n">loc</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
-                <span class="n">feature_name</span><span class="o">=</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_atomic_valence_alpha&quot;</span><span class="p">,</span>
+                <span class="n">feature_name</span><span class="o">=</span><span class="s2">"multiwfn3D-atom-fuzzy_space_atomic_valence_alpha"</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_parse_delocalization_matrix</span><span class="p">(</span>
                 <span class="n">files_lines</span><span class="o">=</span><span class="n">delocalization_index_matrix_beta</span><span class="p">,</span>
                 <span class="n">loc</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
-                <span class="n">feature_name</span><span class="o">=</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_atomic_valence_beta&quot;</span><span class="p">,</span>
+                <span class="n">feature_name</span><span class="o">=</span><span class="s2">"multiwfn3D-atom-fuzzy_space_atomic_valence_beta"</span><span class="p">,</span>
             <span class="p">)</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">_parse_localization_index_block</span><span class="p">(</span>
                 <span class="n">files_lines</span><span class="o">=</span><span class="n">localization_index_block_alpha</span><span class="p">,</span>
-                <span class="n">feature_name</span><span class="o">=</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_localization_index_alpha&quot;</span><span class="p">,</span>
+                <span class="n">feature_name</span><span class="o">=</span><span class="s2">"multiwfn3D-atom-fuzzy_space_localization_index_alpha"</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_parse_localization_index_block</span><span class="p">(</span>
                 <span class="n">files_lines</span><span class="o">=</span><span class="n">localization_index_block_beta</span><span class="p">,</span>
-                <span class="n">feature_name</span><span class="o">=</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_localization_index_beta&quot;</span><span class="p">,</span>
+                <span class="n">feature_name</span><span class="o">=</span><span class="s2">"multiwfn3D-atom-fuzzy_space_localization_index_beta"</span><span class="p">,</span>
             <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="_Multiwfn3DFuzzySpace._read_output_file_atom3">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space._Multiwfn3DFuzzySpace._read_output_file_atom3">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file_atom3</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is used to read the data for all fuzzy space features that are not covered by</span>
 <span class="sd">        the other methods (``_read_output_file_atom()``, ``_read_output_file_bond()``, and</span>
@@ -649,98 +649,98 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Extract data and write it to the results dictionary</span>
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
             <span class="k">if</span> <span class="nb">all</span><span class="p">(</span>
                 <span class="p">[</span>
-                    <span class="n">line</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">&quot;*****&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span>
-                    <span class="s2">&quot;Atom&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
-                    <span class="n">line</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span>
+                    <span class="n">line</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"*****"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span>
+                    <span class="s2">"Atom"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">,</span>
+                    <span class="n">line</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"("</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span>
                 <span class="p">]</span>
             <span class="p">):</span>
-                <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;Atom&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">atom_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"Atom"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
 
                 <span class="n">_results</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_monopole_moment&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-                    <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_dipole_moment&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-                    <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_dipole_moment_norm&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-                    <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-                    <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment_norm&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-                    <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_traceless_quadrupole_moment_tensor_magnitude&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-                    <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_quadrupole_moment_magnitude&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-                    <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_octopole_moment_magnitude&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-                    <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_atomic_electronic_spatial_extent&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="s2">"multiwfn3D-atom-fuzzy_space_monopole_moment"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="s2">"multiwfn3D-atom-fuzzy_space_dipole_moment"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="s2">"multiwfn3D-atom-fuzzy_space_dipole_moment_norm"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="s2">"multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="s2">"multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment_norm"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="s2">"multiwfn3D-atom-fuzzy_space_traceless_quadrupole_moment_tensor_magnitude"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="s2">"multiwfn3D-atom-fuzzy_space_quadrupole_moment_magnitude"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="s2">"multiwfn3D-atom-fuzzy_space_octopole_moment_magnitude"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="s2">"multiwfn3D-atom-fuzzy_space_atomic_electronic_spatial_extent"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
                 <span class="p">}</span>
 
                 <span class="k">for</span> <span class="n">line_idx_a</span><span class="p">,</span> <span class="n">line_a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">[</span><span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]):</span>
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                         <span class="k">break</span>
 
                     <span class="n">line_idx_a</span> <span class="o">+=</span> <span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span>
 
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Atomic monopole moment (from electrons):&quot;</span><span class="p">):</span>
-                        <span class="n">monopole</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line_a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-                        <span class="n">_results</span><span class="p">[</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_monopole_moment&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">monopole</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Atomic monopole moment (from electrons):"</span><span class="p">):</span>
+                        <span class="n">monopole</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line_a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                        <span class="n">_results</span><span class="p">[</span><span class="s2">"multiwfn3D-atom-fuzzy_space_monopole_moment"</span><span class="p">]</span> <span class="o">=</span> <span class="n">monopole</span>
 
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Atomic dipole moments:&quot;</span><span class="p">):</span>
-                        <span class="n">_x_</span><span class="p">,</span> <span class="n">_y_</span><span class="p">,</span> <span class="n">_z_</span><span class="p">,</span> <span class="n">norm_</span> <span class="o">=</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">line_idx_a</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Atomic dipole moments:"</span><span class="p">):</span>
+                        <span class="n">_x_</span><span class="p">,</span> <span class="n">_y_</span><span class="p">,</span> <span class="n">_z_</span><span class="p">,</span> <span class="n">norm_</span> <span class="o">=</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">line_idx_a</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"="</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
                         <span class="n">_x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">_x_</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
                         <span class="n">_y</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">_y_</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
                         <span class="n">_z</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">_z_</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
                         <span class="n">norm</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">norm_</span><span class="p">)</span>
-                        <span class="n">dipole</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">_x</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">_y</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">_z</span><span class="p">)])</span>
-                        <span class="n">_results</span><span class="p">[</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_dipole_moment&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dipole</span>
-                        <span class="n">_results</span><span class="p">[</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_dipole_moment_norm&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">norm</span>
+                        <span class="n">dipole</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">_x</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">_y</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">_z</span><span class="p">)])</span>
+                        <span class="n">_results</span><span class="p">[</span><span class="s2">"multiwfn3D-atom-fuzzy_space_dipole_moment"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dipole</span>
+                        <span class="n">_results</span><span class="p">[</span><span class="s2">"multiwfn3D-atom-fuzzy_space_dipole_moment_norm"</span><span class="p">]</span> <span class="o">=</span> <span class="n">norm</span>
 
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Contribution to molecular dipole moment:&quot;</span><span class="p">):</span>
-                        <span class="n">_x_</span><span class="p">,</span> <span class="n">_y_</span><span class="p">,</span> <span class="n">_z_</span><span class="p">,</span> <span class="n">contrib_norm_</span> <span class="o">=</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">line_idx_a</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="p">)[</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Contribution to molecular dipole moment:"</span><span class="p">):</span>
+                        <span class="n">_x_</span><span class="p">,</span> <span class="n">_y_</span><span class="p">,</span> <span class="n">_z_</span><span class="p">,</span> <span class="n">contrib_norm_</span> <span class="o">=</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">line_idx_a</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"="</span><span class="p">)[</span>
                             <span class="mi">1</span><span class="p">:</span>
                         <span class="p">]</span>
                         <span class="n">_x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">_x_</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
                         <span class="n">_y</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">_y_</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
                         <span class="n">_z</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">_z_</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
                         <span class="n">contrib_norm</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">contrib_norm_</span><span class="p">)</span>
-                        <span class="n">contrib_dipole</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">_x</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">_y</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">_z</span><span class="p">)])</span>
+                        <span class="n">contrib_dipole</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">_x</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">_y</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">_z</span><span class="p">)])</span>
                         <span class="n">_results</span><span class="p">[</span>
-                            <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment&quot;</span>
+                            <span class="s2">"multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment"</span>
                         <span class="p">]</span> <span class="o">=</span> <span class="n">contrib_dipole</span>
                         <span class="n">_results</span><span class="p">[</span>
-                            <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment_norm&quot;</span>
+                            <span class="s2">"multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment_norm"</span>
                         <span class="p">]</span> <span class="o">=</span> <span class="n">contrib_norm</span>
 
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Magnitude of the traceless quadrupole moment tensor:&quot;</span><span class="p">):</span>
-                        <span class="n">traceless_quadrupole</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line_a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Magnitude of the traceless quadrupole moment tensor:"</span><span class="p">):</span>
+                        <span class="n">traceless_quadrupole</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line_a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
                         <span class="n">_results</span><span class="p">[</span>
-                            <span class="s2">&quot;multiwfn3D-atom-fuzzy_space_traceless_quadrupole_moment_tensor_magnitude&quot;</span>
+                            <span class="s2">"multiwfn3D-atom-fuzzy_space_traceless_quadrupole_moment_tensor_magnitude"</span>
                         <span class="p">]</span> <span class="o">=</span> <span class="n">traceless_quadrupole</span>
 
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Magnitude: |Q_2|=&quot;</span><span class="p">):</span>
-                        <span class="n">quadrupole</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line_a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-                        <span class="n">_results</span><span class="p">[</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_quadrupole_moment_magnitude&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Magnitude: |Q_2|="</span><span class="p">):</span>
+                        <span class="n">quadrupole</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line_a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"="</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                        <span class="n">_results</span><span class="p">[</span><span class="s2">"multiwfn3D-atom-fuzzy_space_quadrupole_moment_magnitude"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
                             <span class="n">quadrupole</span>
                         <span class="p">)</span>
 
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Magnitude: |Q_3|=&quot;</span><span class="p">):</span>
-                        <span class="n">octopole</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line_a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-                        <span class="n">_results</span><span class="p">[</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_octopole_moment_magnitude&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">octopole</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Magnitude: |Q_3|="</span><span class="p">):</span>
+                        <span class="n">octopole</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line_a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"="</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                        <span class="n">_results</span><span class="p">[</span><span class="s2">"multiwfn3D-atom-fuzzy_space_octopole_moment_magnitude"</span><span class="p">]</span> <span class="o">=</span> <span class="n">octopole</span>
 
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Atomic electronic spatial extent &lt;r^2&gt;:&quot;</span><span class="p">):</span>
-                        <span class="n">spatial_extent</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line_a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-                        <span class="n">_results</span><span class="p">[</span><span class="s2">&quot;multiwfn3D-atom-fuzzy_space_atomic_electronic_spatial_extent&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Atomic electronic spatial extent &lt;r^2&gt;:"</span><span class="p">):</span>
+                        <span class="n">spatial_extent</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">line_a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                        <span class="n">_results</span><span class="p">[</span><span class="s2">"multiwfn3D-atom-fuzzy_space_atomic_electronic_spatial_extent"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
                             <span class="n">spatial_extent</span>
                         <span class="p">)</span>
 
@@ -750,25 +750,25 @@
 <div class="viewcode-block" id="_Multiwfn3DFuzzySpace._read_output_file_bond">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space._Multiwfn3DFuzzySpace._read_output_file_bond">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file_bond</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is used read the data for all fuzzy space bond features.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
-        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+        <span class="n">_opath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Extract matrix blocks</span>
@@ -777,26 +777,26 @@
         <span class="n">total_block</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span>
-                <span class="s2">&quot; ************* Integration of positive values in overlap region *************&quot;</span>
+                <span class="s2">" ************* Integration of positive values in overlap region *************"</span>
             <span class="p">):</span>
                 <span class="k">for</span> <span class="n">line_a</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]:</span>
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Summing up diagonal matrix elements:&quot;</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Summing up diagonal matrix elements:"</span><span class="p">):</span>
                         <span class="k">break</span>
                     <span class="n">positive_block</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line_a</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span>
-                <span class="s2">&quot; ************* Integration of negative values in overlap region *************&quot;</span>
+                <span class="s2">" ************* Integration of negative values in overlap region *************"</span>
             <span class="p">):</span>
                 <span class="k">for</span> <span class="n">line_a</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]:</span>
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Summing up diagonal matrix elements:&quot;</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Summing up diagonal matrix elements:"</span><span class="p">):</span>
                         <span class="k">break</span>
                     <span class="n">negative_block</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line_a</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span>
-                <span class="s2">&quot; **************** Integration of all values in overlap region ****************&quot;</span>
+                <span class="s2">" **************** Integration of all values in overlap region ****************"</span>
             <span class="p">):</span>
                 <span class="k">for</span> <span class="n">line_a</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]:</span>
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot; Summing up diagonal matrix elements:&quot;</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">" Summing up diagonal matrix elements:"</span><span class="p">):</span>
                         <span class="k">break</span>
                     <span class="n">total_block</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line_a</span><span class="p">)</span>
 
@@ -818,8 +818,8 @@
         <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">_errors</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">e</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; does not &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;contain the requested data: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">. Check the output file&quot;</span>
+                    <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' does not "</span>
+                    <span class="sa">f</span><span class="s2">"contain the requested data: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">. Check the output file"</span>
                 <span class="p">)</span>
                 <span class="k">return</span>
 
@@ -837,16 +837,16 @@
             <span class="n">tot</span> <span class="o">=</span> <span class="n">total_matrix</span><span class="p">[</span><span class="n">begin_atom_idx</span><span class="p">][</span><span class="n">end_atom_idx</span><span class="p">]</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">&quot;multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor_positive&quot;</span><span class="p">:</span> <span class="n">pos</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor_negative&quot;</span><span class="p">:</span> <span class="n">neg</span><span class="p">,</span>
-                <span class="s2">&quot;multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor&quot;</span><span class="p">:</span> <span class="n">tot</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor_positive"</span><span class="p">:</span> <span class="n">pos</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor_negative"</span><span class="p">:</span> <span class="n">neg</span><span class="p">,</span>
+                <span class="s2">"multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor"</span><span class="p">:</span> <span class="n">tot</span><span class="p">,</span>
             <span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="_Multiwfn3DFuzzySpace._read_output_file_clrk">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space._Multiwfn3DFuzzySpace._read_output_file_clrk">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_output_file_clrk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feature_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
+<span class="w">        </span><span class="sd">"""Read the output file from Multiwfn and write the results to the ``results`` dictionary.</span>
 
 <span class="sd">        This method is used read the data for the condensed linear response kernel matrix element</span>
 <span class="sd">        features, both for atoms and bonds.</span>
@@ -854,36 +854,36 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        feature_type : str</span>
-<span class="sd">            The type of the feature to calculate, either &quot;atom&quot; or &quot;bond&quot;.</span>
+<span class="sd">            The type of the feature to calculate, either "atom" or "bond".</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check if the output file exists</span>
         <span class="n">_opath</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Multiwfn3DFuzzySpaceCondensedLinearResponseKernelMatrixElement&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span>
+            <span class="sa">f</span><span class="s2">"Multiwfn3DFuzzySpaceCondensedLinearResponseKernelMatrixElement"</span>
+            <span class="sa">f</span><span class="s2">"__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_opath</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Multiwfn output file &#39;</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">&#39; not found; probably the calculation &quot;</span>
-                <span class="s2">&quot;did not run. Check your input&quot;</span>
+                <span class="sa">f</span><span class="s2">"Multiwfn output file '</span><span class="si">{</span><span class="n">_opath</span><span class="si">}</span><span class="s2">' not found; probably the calculation "</span>
+                <span class="s2">"did not run. Check your input"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="c1"># Open output file</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">_opath</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">multiwfn_output</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 
         <span class="c1"># Extract matrix blocks</span>
         <span class="n">matrix_lines</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">line_idx</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">multiwfn_output</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span>
-                <span class="s2">&quot; ************** Condensed linear response kernel (CLRK) matrix **************&quot;</span>
+                <span class="s2">" ************** Condensed linear response kernel (CLRK) matrix **************"</span>
             <span class="p">):</span>
                 <span class="k">for</span> <span class="n">line_a</span> <span class="ow">in</span> <span class="n">multiwfn_output</span><span class="p">[</span><span class="n">line_idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]:</span>
-                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">line_a</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
                         <span class="k">break</span>
                     <span class="n">matrix_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line_a</span><span class="p">)</span>
 
@@ -895,22 +895,22 @@
 
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; does not &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;contain the requested data: </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">. Check the output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' does not "</span>
+                <span class="sa">f</span><span class="s2">"contain the requested data: </span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">. Check the output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
         <span class="k">assert</span> <span class="n">matrix</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># for type checker</span>
 
         <span class="c1"># Write data to results dictionary for all atoms</span>
-        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">&quot;atom&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">"atom"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
                 <span class="n">atom_idx</span> <span class="o">=</span> <span class="n">atom</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()</span>
                 <span class="n">val</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">][</span><span class="n">atom_idx</span><span class="p">]</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">atom_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span>
 
         <span class="c1"># Write data to results dictionary for all bonds</span>
-        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">&quot;bond&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">feature_type</span> <span class="o">==</span> <span class="s2">"bond"</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">bond</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBonds</span><span class="p">():</span>
                 <span class="n">bond_idx</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetIdx</span><span class="p">()</span>
                 <span class="n">begin_atom_idx</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtomIdx</span><span class="p">()</span>
@@ -922,7 +922,7 @@
 <div class="viewcode-block" id="_Multiwfn3DFuzzySpace._clrk_exists">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space._Multiwfn3DFuzzySpace._clrk_exists">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_clrk_exists</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if the CLRK output file already exists.</span>
+<span class="w">        </span><span class="sd">"""Check if the CLRK output file already exists.</span>
 
 <span class="sd">        If it already exists, it is moved to the current working directory.</span>
 
@@ -930,12 +930,12 @@
 <span class="sd">        -------</span>
 <span class="sd">        bool</span>
 <span class="sd">            Whether the CLRK output file already exists.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">base_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>
         <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
             <span class="n">base_path</span><span class="p">,</span>
-            <span class="sa">f</span><span class="s2">&quot;Multiwfn3DFuzzySpaceCondensedLinearResponseKernelMatrixElement&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"Multiwfn3DFuzzySpaceCondensedLinearResponseKernelMatrixElement"</span>
+            <span class="sa">f</span><span class="s2">"__</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_name</span><span class="si">}</span><span class="s2">.out"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">file_exists</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">file_exists</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
@@ -948,7 +948,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_parse_delocalization_matrix</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">files_lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">loc</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">feature_name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Extract the delocalization matrix data from the file format and write it to the results</span>
+<span class="w">        </span><span class="sd">"""Extract the delocalization matrix data from the file format and write it to the results</span>
 <span class="sd">        dictionary.</span>
 
 <span class="sd">        Parameters</span>
@@ -963,7 +963,7 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">matrix</span><span class="p">,</span> <span class="n">error_message</span> <span class="o">=</span> <span class="n">matrix_parser</span><span class="p">(</span>
             <span class="n">files_lines</span><span class="o">=</span><span class="n">files_lines</span><span class="p">,</span>
             <span class="n">n_atoms</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetNumAtoms</span><span class="p">(),</span>
@@ -971,8 +971,8 @@
 
         <span class="k">if</span> <span class="n">error_message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_err</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;output file generated through &#39;</span><span class="si">{</span><span class="n">loc</span><span class="si">}</span><span class="s2">&#39; does not contain the requested data: &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">. Check the output file&quot;</span>
+                <span class="sa">f</span><span class="s2">"output file generated through '</span><span class="si">{</span><span class="n">loc</span><span class="si">}</span><span class="s2">' does not contain the requested data: "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">error_message</span><span class="si">}</span><span class="s2">. Check the output file"</span>
             <span class="p">)</span>
             <span class="k">return</span>
 
@@ -991,7 +991,7 @@
 <div class="viewcode-block" id="_Multiwfn3DFuzzySpace._parse_localization_index_block">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space._Multiwfn3DFuzzySpace._parse_localization_index_block">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_parse_localization_index_block</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files_lines</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">feature_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Extract the localization index data from the file format and write it to the results</span>
+<span class="w">        </span><span class="sd">"""Extract the localization index data from the file format and write it to the results</span>
 <span class="sd">        dictionary.</span>
 
 <span class="sd">        Parameters</span>
@@ -1004,14 +1004,14 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">files_lines</span><span class="p">:</span>
-            <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">)</span>
+            <span class="n">splitted</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
             <span class="n">idx_val_pairs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="nb">int</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
             <span class="p">]</span>  <span class="c1"># First atom index</span>
             <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">splitted</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
-                <span class="n">_val</span><span class="p">,</span> <span class="n">_atom_idx</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+                <span class="n">_val</span><span class="p">,</span> <span class="n">_atom_idx</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"("</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
                 <span class="n">idx_val_pairs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">_val</span><span class="p">))</span>
                 <span class="n">idx_val_pairs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">_atom_idx</span><span class="p">))</span>
             <span class="n">idx_val_pairs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">splitted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>  <span class="c1"># Last value</span>
@@ -1030,13 +1030,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceAtomicElectronicSpatialExtent">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceAtomicElectronicSpatialExtent">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceAtomicElectronicSpatialExtent</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_atomic_electronic_spatial_extent&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_atomic_electronic_spatial_extent",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 236 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1044,8 +1044,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceAtomicElectronicSpatialExtent.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceAtomicElectronicSpatialExtent.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_atomic_electronic_spatial_extent``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_atomic_electronic_spatial_extent``</span>
+<span class="sd">        feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom3</span><span class="p">()</span></div>
 </div>
@@ -1055,13 +1055,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceAtomicValence">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceAtomicValence">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceAtomicValence</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_atomic_valence&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_atomic_valence", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 237 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1069,8 +1069,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceAtomicValence.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceAtomicValence.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_atomic_valence`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">])</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_atomic_valence`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom2</span><span class="p">(</span><span class="n">is_open_shell</span><span class="o">=</span><span class="kc">True</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">else</span> <span class="kc">False</span><span class="p">)</span></div>
 </div>
 
@@ -1079,13 +1079,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceAtomicValenceAlpha">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceAtomicValenceAlpha">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceAtomicValenceAlpha</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_atomic_valence_alpha&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_atomic_valence_alpha", calculated</span>
 <span class="sd">    with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 238 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1093,8 +1093,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceAtomicValenceAlpha.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceAtomicValenceAlpha.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_atomic_valence_alpha`` feature.&quot;&quot;&quot;</span>
-        <span class="n">_read_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">],</span> <span class="n">enforce_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_atomic_valence_alpha`` feature."""</span>
+        <span class="n">_read_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">],</span> <span class="n">enforce_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_read_output</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom2</span><span class="p">(</span><span class="n">is_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
@@ -1104,13 +1104,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceAtomicValenceBeta">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceAtomicValenceBeta">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceAtomicValenceBeta</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_atomic_valence_beta&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_atomic_valence_beta", calculated</span>
 <span class="sd">    with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 239 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1118,8 +1118,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceAtomicValenceBeta.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceAtomicValenceBeta.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_atomic_valence_beta`` feature.&quot;&quot;&quot;</span>
-        <span class="n">_read_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">],</span> <span class="n">enforce_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_atomic_valence_beta`` feature."""</span>
+        <span class="n">_read_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">],</span> <span class="n">enforce_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_read_output</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom2</span><span class="p">(</span><span class="n">is_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
@@ -1129,13 +1129,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceCondensedLinearResponseKernelMatrixElement">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceCondensedLinearResponseKernelMatrixElement">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceCondensedLinearResponseKernelMatrixElement</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;fuzzy_space_condensed_linear_response_kernel_matrix_element&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "fuzzy_space_condensed_linear_response_kernel_matrix_element", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 240 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1143,18 +1143,18 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceCondensedLinearResponseKernelMatrixElement.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceCondensedLinearResponseKernelMatrixElement.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the</span>
+<span class="w">        </span><span class="sd">"""Calculate the</span>
 <span class="sd">        ``multiwfn3D-atom-fuzzy_space_condensed_linear_response_kernel_matrix_element``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
+<span class="sd">        feature."""</span>
         <span class="n">_read_output</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clrk_exists</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="n">_read_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span>
-                <span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">],</span>
-                <span class="n">output_file_prefix</span><span class="o">=</span><span class="s2">&quot;Multiwfn3DFuzzySpaceCondensedLinearResponseKernelMatrixElement&quot;</span><span class="p">,</span>
-                <span class="n">enforce_closed_shell</span><span class="o">=</span><span class="s2">&quot;atoms&quot;</span><span class="p">,</span>
+                <span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">],</span>
+                <span class="n">output_file_prefix</span><span class="o">=</span><span class="s2">"Multiwfn3DFuzzySpaceCondensedLinearResponseKernelMatrixElement"</span><span class="p">,</span>
+                <span class="n">enforce_closed_shell</span><span class="o">=</span><span class="s2">"atoms"</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="n">_read_output</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_clrk</span><span class="p">(</span><span class="n">feature_type</span><span class="o">=</span><span class="s2">&quot;atom&quot;</span><span class="p">)</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_clrk</span><span class="p">(</span><span class="n">feature_type</span><span class="o">=</span><span class="s2">"atom"</span><span class="p">)</span></div>
 </div>
 
 
@@ -1162,13 +1162,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceContributionToSystemDipoleMoment">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceContributionToSystemDipoleMoment">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceContributionToSystemDipoleMoment</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;fuzzy_space_contribution_to_system_dipole_moment&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "fuzzy_space_contribution_to_system_dipole_moment", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 241 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1176,8 +1176,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceContributionToSystemDipoleMoment.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceContributionToSystemDipoleMoment.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment``</span>
+<span class="sd">        feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom3</span><span class="p">()</span></div>
 </div>
@@ -1187,13 +1187,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceContributionToSystemDipoleMomentNorm">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceContributionToSystemDipoleMomentNorm">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceContributionToSystemDipoleMomentNorm</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;fuzzy_space_contribution_to_system_dipole_moment_norm&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "fuzzy_space_contribution_to_system_dipole_moment_norm", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 242 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1201,8 +1201,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceContributionToSystemDipoleMomentNorm.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceContributionToSystemDipoleMomentNorm.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the</span>
-<span class="sd">        ``multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment_norm`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the</span>
+<span class="sd">        ``multiwfn3D-atom-fuzzy_space_contribution_to_system_dipole_moment_norm`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom3</span><span class="p">()</span></div>
 </div>
@@ -1212,13 +1212,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceDipoleMoment">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceDipoleMoment">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceDipoleMoment</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_dipole_moment&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_dipole_moment", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 243 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1226,7 +1226,7 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceDipoleMoment.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceDipoleMoment.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_dipole_moment`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_dipole_moment`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom3</span><span class="p">()</span></div>
 </div>
@@ -1236,13 +1236,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceDipoleMomentNorm">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceDipoleMomentNorm">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceDipoleMomentNorm</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_dipole_moment_norm&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_dipole_moment_norm", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 244 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1250,7 +1250,7 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceDipoleMomentNorm.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceDipoleMomentNorm.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_dipole_moment_norm`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_dipole_moment_norm`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom3</span><span class="p">()</span></div>
 </div>
@@ -1260,13 +1260,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceIntegrationDescriptor">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceIntegrationDescriptor">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceIntegrationDescriptor</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_integration_descriptor&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_integration_descriptor", calculated</span>
 <span class="sd">    with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 245 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1274,7 +1274,7 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceIntegrationDescriptor.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceIntegrationDescriptor.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_integration_descriptor`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_integration_descriptor`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">real_space_function</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom</span><span class="p">()</span></div>
 </div>
@@ -1284,13 +1284,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceIntegrationDescriptorAbsRelative">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceIntegrationDescriptorAbsRelative">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceIntegrationDescriptorAbsRelative</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;fuzzy_space_integration_descriptor_abs_relative&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "fuzzy_space_integration_descriptor_abs_relative", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 246 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1298,8 +1298,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceIntegrationDescriptorAbsRelative.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceIntegrationDescriptorAbsRelative.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_integration_descriptor_abs_relative``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_integration_descriptor_abs_relative``</span>
+<span class="sd">        feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">real_space_function</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom</span><span class="p">()</span></div>
 </div>
@@ -1309,13 +1309,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceIntegrationDescriptorRelative">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceIntegrationDescriptorRelative">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceIntegrationDescriptorRelative</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_integration_descriptor_relative&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_integration_descriptor_relative",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 247 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1323,8 +1323,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceIntegrationDescriptorRelative.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceIntegrationDescriptorRelative.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_integration_descriptor_relative``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_integration_descriptor_relative``</span>
+<span class="sd">        feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">real_space_function</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom</span><span class="p">()</span></div>
 </div>
@@ -1334,13 +1334,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceMonopoleMoment">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceMonopoleMoment">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceMonopoleMoment</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_monopole_moment&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_monopole_moment", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 251 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1348,7 +1348,7 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceMonopoleMoment.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceMonopoleMoment.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_monopole_moment`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_monopole_moment`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom3</span><span class="p">()</span></div>
 </div>
@@ -1358,13 +1358,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceLocalizationIndex">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceLocalizationIndex">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceLocalizationIndex</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_localization_index&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_localization_index", calculated with</span>
 <span class="sd">    multiwfn.</span>
 
 <span class="sd">    The index of this feature is 248 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1372,8 +1372,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceLocalizationIndex.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceLocalizationIndex.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_localization_index`` feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">])</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_localization_index`` feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom2</span><span class="p">(</span><span class="n">is_open_shell</span><span class="o">=</span><span class="kc">True</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiplicity</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">else</span> <span class="kc">False</span><span class="p">)</span></div>
 </div>
 
@@ -1382,13 +1382,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceLocalizationIndexAlpha">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceLocalizationIndexAlpha">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceLocalizationIndexAlpha</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_localization_index_alpha&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_localization_index_alpha",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 249 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1396,8 +1396,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceLocalizationIndexAlpha.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceLocalizationIndexAlpha.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_localization_index_alpha`` feature.&quot;&quot;&quot;</span>
-        <span class="n">_read_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">],</span> <span class="n">enforce_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_localization_index_alpha`` feature."""</span>
+        <span class="n">_read_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">],</span> <span class="n">enforce_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_read_output</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom2</span><span class="p">(</span><span class="n">is_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
@@ -1407,13 +1407,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceLocalizationIndexBeta">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceLocalizationIndexBeta">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceLocalizationIndexBeta</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_localization_index_beta&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_localization_index_beta", calculated</span>
 <span class="sd">    with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 250 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1421,8 +1421,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceLocalizationIndexBeta.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceLocalizationIndexBeta.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_localization_index_beta`` feature.&quot;&quot;&quot;</span>
-        <span class="n">_read_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">],</span> <span class="n">enforce_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_localization_index_beta`` feature."""</span>
+        <span class="n">_read_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">],</span> <span class="n">enforce_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">_read_output</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom2</span><span class="p">(</span><span class="n">is_open_shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
@@ -1432,13 +1432,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceOctopoleMomentMagnitude">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceOctopoleMomentMagnitude">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceOctopoleMomentMagnitude</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_octopole_moment_magnitude&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_octopole_moment_magnitude",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 252 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1446,7 +1446,7 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceOctopoleMomentMagnitude.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceOctopoleMomentMagnitude.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_octopole_moment_magnitude`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_octopole_moment_magnitude`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom3</span><span class="p">()</span></div>
 </div>
@@ -1456,13 +1456,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceQuadrupoleMomentMagnitude">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceQuadrupoleMomentMagnitude">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceQuadrupoleMomentMagnitude</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature &quot;fuzzy_space_quadrupole_moment_magnitude&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature "fuzzy_space_quadrupole_moment_magnitude",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 253 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1470,7 +1470,7 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceQuadrupoleMomentMagnitude.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceQuadrupoleMomentMagnitude.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-atom-fuzzy_space_quadrupole_moment_magnitude`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-atom-fuzzy_space_quadrupole_moment_magnitude`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom3</span><span class="p">()</span></div>
 </div>
@@ -1480,13 +1480,13 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceTracelessQuadrupoleMomentTensorMagnitude">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceTracelessQuadrupoleMomentTensorMagnitude">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DAtomFuzzySpaceTracelessQuadrupoleMomentTensorMagnitude</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D atom feature</span>
-<span class="sd">    &quot;fuzzy_space_traceless_quadrupole_moment_tensor_magnitude&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D atom feature</span>
+<span class="sd">    "fuzzy_space_traceless_quadrupole_moment_tensor_magnitude", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 254 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1494,8 +1494,8 @@
 <div class="viewcode-block" id="Multiwfn3DAtomFuzzySpaceTracelessQuadrupoleMomentTensorMagnitude.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DAtomFuzzySpaceTracelessQuadrupoleMomentTensorMagnitude.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the</span>
-<span class="sd">        ``multiwfn3D-atom-fuzzy_space_traceless_quadrupole_moment_tensor_magnitude`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the</span>
+<span class="sd">        ``multiwfn3D-atom-fuzzy_space_traceless_quadrupole_moment_tensor_magnitude`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_atom3</span><span class="p">()</span></div>
 </div>
@@ -1505,13 +1505,13 @@
 <div class="viewcode-block" id="Multiwfn3DBondFuzzySpaceCondensedLinearResponseKernelMatrixElement">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DBondFuzzySpaceCondensedLinearResponseKernelMatrixElement">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DBondFuzzySpaceCondensedLinearResponseKernelMatrixElement</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature</span>
-<span class="sd">    &quot;fuzzy_space_condensed_linear_response_kernel_matrix_element&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature</span>
+<span class="sd">    "fuzzy_space_condensed_linear_response_kernel_matrix_element", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 435 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1519,18 +1519,18 @@
 <div class="viewcode-block" id="Multiwfn3DBondFuzzySpaceCondensedLinearResponseKernelMatrixElement.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DBondFuzzySpaceCondensedLinearResponseKernelMatrixElement.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the</span>
+<span class="w">        </span><span class="sd">"""Calculate the</span>
 <span class="sd">        ``multiwfn3D-bond-fuzzy_space_condensed_linear_response_kernel_matrix_element``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
+<span class="sd">        feature."""</span>
         <span class="n">_read_output</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clrk_exists</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
             <span class="n">_read_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span>
-                <span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">],</span>
-                <span class="n">output_file_prefix</span><span class="o">=</span><span class="s2">&quot;Multiwfn3DFuzzySpaceCondensedLinearResponseKernelMatrixElement&quot;</span><span class="p">,</span>
-                <span class="n">enforce_closed_shell</span><span class="o">=</span><span class="s2">&quot;bonds&quot;</span><span class="p">,</span>
+                <span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">],</span>
+                <span class="n">output_file_prefix</span><span class="o">=</span><span class="s2">"Multiwfn3DFuzzySpaceCondensedLinearResponseKernelMatrixElement"</span><span class="p">,</span>
+                <span class="n">enforce_closed_shell</span><span class="o">=</span><span class="s2">"bonds"</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="n">_read_output</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_clrk</span><span class="p">(</span><span class="n">feature_type</span><span class="o">=</span><span class="s2">&quot;bond&quot;</span><span class="p">)</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_clrk</span><span class="p">(</span><span class="n">feature_type</span><span class="o">=</span><span class="s2">"bond"</span><span class="p">)</span></div>
 </div>
 
 
@@ -1538,13 +1538,13 @@
 <div class="viewcode-block" id="Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptor">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptor">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptor</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature &quot;fuzzy_space_overlap_integration_descriptor&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature "fuzzy_space_overlap_integration_descriptor",</span>
 <span class="sd">    calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 436 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1552,9 +1552,9 @@
 <div class="viewcode-block" id="Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptor.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptor.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">real_space_function</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">],</span> <span class="n">select_scheme</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor``</span>
+<span class="sd">        feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">real_space_function</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">],</span> <span class="n">select_scheme</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_bond</span><span class="p">()</span></div>
 </div>
 
@@ -1563,13 +1563,13 @@
 <div class="viewcode-block" id="Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptorNegative">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptorNegative">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptorNegative</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature</span>
-<span class="sd">    &quot;fuzzy_space_overlap_integration_descriptor_negative&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature</span>
+<span class="sd">    "fuzzy_space_overlap_integration_descriptor_negative", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 437 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1577,9 +1577,9 @@
 <div class="viewcode-block" id="Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptorNegative.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptorNegative.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor_negative``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">real_space_function</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">],</span> <span class="n">select_scheme</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor_negative``</span>
+<span class="sd">        feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">real_space_function</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">],</span> <span class="n">select_scheme</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_bond</span><span class="p">()</span></div>
 </div>
 
@@ -1588,13 +1588,13 @@
 <div class="viewcode-block" id="Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptorPositive">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptorPositive">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptorPositive</span><span class="p">(</span><span class="n">_Multiwfn3DFuzzySpace</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature</span>
-<span class="sd">    &quot;fuzzy_space_overlap_integration_descriptor_positive&quot;, calculated with multiwfn.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature</span>
+<span class="sd">    "fuzzy_space_overlap_integration_descriptor_positive", calculated with multiwfn.</span>
 
 <span class="sd">    The index of this feature is 438 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;multiwfn.fuzzy&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "multiwfn.fuzzy" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -1602,9 +1602,9 @@
 <div class="viewcode-block" id="Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptorPositive.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.multiwfn_fuzzy_space.Multiwfn3DBondFuzzySpaceOverlapIntegrationDescriptorPositive.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor_positive``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">real_space_function</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">],</span> <span class="n">select_scheme</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``multiwfn3D-bond-fuzzy_space_overlap_integration_descriptor_positive``</span>
+<span class="sd">        feature."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_run_multiwfn</span><span class="p">(</span><span class="n">command_list</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">real_space_function</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">],</span> <span class="n">select_scheme</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_read_output_file_bond</span><span class="p">()</span></div>
 </div>
 
@@ -1626,7 +1626,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -1643,7 +1643,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

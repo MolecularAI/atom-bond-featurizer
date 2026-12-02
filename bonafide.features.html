@@ -314,6 +314,8 @@ under “alfabet” in the _feature_config.toml file.</p>
 <p>Parent feature factory for the 2D atom ALFABET features.</p>
 <p>For details, please refer to the ALFABET repository (<a class="reference external" href="https://github.com/NREL/alfabet">https://github.com/NREL/alfabet</a>,
 last accessed on 09.09.2025).</p>
+<p>ALFABET is run with the Python interpreter given by the <code class="docutils literal notranslate"><span class="pre">BONAFIDE_ALFABET_PYTHON</span></code>
+environment variable, which is set automatically in BONAFIDE’s pixi environments.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="bonafide.features.alfabet_._Alfabet2DBond._read_output_file">
 <span class="sig-name descname"><span class="pre">_read_output_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mapping_dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/features/alfabet_.html#_Alfabet2DBond._read_output_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.features.alfabet_._Alfabet2DBond._read_output_file" title="Link to this definition">¶</a></dt>
@@ -347,11 +349,6 @@ bond indices are handled correctly.</p>
 <dd><p>Calculate the <code class="docutils literal notranslate"><span class="pre">alfabet2D-bond-bond_dissociation_energy</span></code> and
 <code class="docutils literal notranslate"><span class="pre">alfabet2D-bond-bond_dissociation_free_energy</span></code> feature.</p>
 </dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="bonafide.features.alfabet_._Alfabet2DBond.python_interpreter_path">
-<span class="sig-name descname"><span class="pre">python_interpreter_path</span></span><a class="headerlink" href="#bonafide.features.alfabet_._Alfabet2DBond.python_interpreter_path" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
 
 </dd></dl>
 
@@ -3775,7 +3772,7 @@ mendeleev <code class="docutils literal notranslate"><span class="pre">element</
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt>element</dt><dd><p>The mendeleev element object for the atom of interest.</p>
+<dt>Element</dt><dd><p>The mendeleev element object for the atom of interest.</p>
 </dd>
 </dl>
 </dd>
@@ -10574,6 +10571,29 @@ under “qmdesc” in the _feature_config.toml file.</p>
 
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="bonafide.features.qmdesc_._get_qmdesc_handler">
+<span class="sig-prename descclassname"><span class="pre">bonafide.features.qmdesc_.</span></span><span class="sig-name descname"><span class="pre">_get_qmdesc_handler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bonafide/features/qmdesc_.html#_get_qmdesc_handler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bonafide.features.qmdesc_._get_qmdesc_handler" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize qmdesc’s <code class="docutils literal notranslate"><span class="pre">ReactivityDescriptorHandler</span></code>.</p>
+<p>qmdesc loads its model with <code class="docutils literal notranslate"><span class="pre">torch.load()</span></code>, which defaults to <code class="docutils literal notranslate"><span class="pre">weights_only=True</span></code> since
+PyTorch 2.6 and then fails to read the model file. Therefore, <code class="docutils literal notranslate"><span class="pre">torch.load()</span></code> is temporarily
+called with <code class="docutils literal notranslate"><span class="pre">weights_only=False</span></code> while the handler is initialized.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>namespace</strong><span class="classifier">str, optional</span></dt><dd><p>The namespace of the currently handled molecule for logging purposes, by default “None”.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>ReactivityDescriptorHandler</dt><dd><p>The initialized qmdesc handler.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 <section id="module-bonafide.features.rdkit_atom">
 <span id="bonafide-features-rdkit-atom"></span><h2>bonafide.features.rdkit_atom<a class="headerlink" href="#module-bonafide.features.rdkit_atom" title="Link to this heading">¶</a></h2>
@@ -13029,7 +13049,7 @@ file.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -13057,7 +13077,6 @@ file.</p>
 <li><a class="reference internal" href="#bonafide.features.alfabet_._Alfabet2DBond"><code class="docutils literal notranslate"><span class="pre">_Alfabet2DBond</span></code></a><ul>
 <li><a class="reference internal" href="#bonafide.features.alfabet_._Alfabet2DBond._read_output_file"><code class="docutils literal notranslate"><span class="pre">_Alfabet2DBond._read_output_file()</span></code></a></li>
 <li><a class="reference internal" href="#bonafide.features.alfabet_._Alfabet2DBond.calculate"><code class="docutils literal notranslate"><span class="pre">_Alfabet2DBond.calculate()</span></code></a></li>
-<li><a class="reference internal" href="#bonafide.features.alfabet_._Alfabet2DBond.python_interpreter_path"><code class="docutils literal notranslate"><span class="pre">_Alfabet2DBond.python_interpreter_path</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -15030,6 +15049,7 @@ file.</p>
 <li><a class="reference internal" href="#bonafide.features.qmdesc_._Qmdesc2DBond.calculate"><code class="docutils literal notranslate"><span class="pre">_Qmdesc2DBond.calculate()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#bonafide.features.qmdesc_._get_qmdesc_handler"><code class="docutils literal notranslate"><span class="pre">_get_qmdesc_handler()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#module-bonafide.features.rdkit_atom">bonafide.features.rdkit_atom</a><ul>
@@ -15582,7 +15602,7 @@ file.</p>
   </div>
 </div><script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

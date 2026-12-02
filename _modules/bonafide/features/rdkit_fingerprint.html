@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.rdkit_fingerprint</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;RDKit fingerprint features.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""RDKit fingerprint features."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
@@ -286,13 +286,13 @@
 <div class="viewcode-block" id="Rdkit2DAtomRootedCountFingerprintAtomPair">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedCountFingerprintAtomPair">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DAtomRootedCountFingerprintAtomPair</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;rooted_count_fingerprint_atom_pair&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "rooted_count_fingerprint_atom_pair", calculated</span>
 <span class="sd">    with rdkit.</span>
 
 <span class="sd">    The index of this feature is 519 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.fingerprint&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.fingerprint" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">countSimulation</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="n">countBounds</span><span class="p">:</span> <span class="n">Any</span>
@@ -303,13 +303,13 @@
     <span class="n">use2D</span><span class="p">:</span> <span class="nb">bool</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DAtomRootedCountFingerprintAtomPair.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedCountFingerprintAtomPair.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-atom-rooted_count_fingerprint_atom_pair`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-atom-rooted_count_fingerprint_atom_pair`` feature."""</span>
         <span class="n">generator</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetAtomPairGenerator</span><span class="p">(</span>
             <span class="n">minDistance</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">minDistance</span><span class="p">,</span>
             <span class="n">maxDistance</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">maxDistance</span><span class="p">,</span>
@@ -320,7 +320,7 @@
             <span class="n">fpSize</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fpSize</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">numpy_fp</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">GetCountFingerprintAsNumPy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">fromAtoms</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">])</span>
-        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
+        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">numpy_fp</span><span class="p">}</span></div>
 </div>
 
@@ -329,13 +329,13 @@
 <div class="viewcode-block" id="Rdkit2DAtomRootedCountFingerprintFeatureMorgan">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedCountFingerprintFeatureMorgan">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DAtomRootedCountFingerprintFeatureMorgan</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;rooted_count_fingerprint_feature_morgan&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "rooted_count_fingerprint_feature_morgan",</span>
 <span class="sd">    calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 520 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.fingerprint&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.fingerprint" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">countBounds</span><span class="p">:</span> <span class="n">Any</span>
     <span class="n">countSimulation</span><span class="p">:</span> <span class="nb">bool</span>
@@ -345,13 +345,13 @@
     <span class="n">useBondTypes</span><span class="p">:</span> <span class="nb">bool</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DAtomRootedCountFingerprintFeatureMorgan.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedCountFingerprintFeatureMorgan.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-atom-rooted_count_fingerprint_feature_morgan`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-atom-rooted_count_fingerprint_feature_morgan`` feature."""</span>
         <span class="n">generator</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetMorganGenerator</span><span class="p">(</span>
             <span class="n">radius</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span>
             <span class="n">countSimulation</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">countSimulation</span><span class="p">,</span>
@@ -362,7 +362,7 @@
             <span class="n">atomInvariantsGenerator</span><span class="o">=</span><span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetMorganFeatureAtomInvGen</span><span class="p">(),</span>
         <span class="p">)</span>
         <span class="n">numpy_fp</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">GetCountFingerprintAsNumPy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">fromAtoms</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">])</span>
-        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
+        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">numpy_fp</span><span class="p">}</span></div>
 </div>
 
@@ -371,13 +371,13 @@
 <div class="viewcode-block" id="Rdkit2DAtomRootedCountFingerprintMorgan">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedCountFingerprintMorgan">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DAtomRootedCountFingerprintMorgan</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;rooted_count_fingerprint_morgan&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "rooted_count_fingerprint_morgan", calculated</span>
 <span class="sd">    with rdkit.</span>
 
 <span class="sd">    The index of this feature is 521 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.fingerprint&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.fingerprint" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">countBounds</span><span class="p">:</span> <span class="n">Any</span>
     <span class="n">countSimulation</span><span class="p">:</span> <span class="nb">bool</span>
@@ -387,13 +387,13 @@
     <span class="n">useBondTypes</span><span class="p">:</span> <span class="nb">bool</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DAtomRootedCountFingerprintMorgan.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedCountFingerprintMorgan.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-atom-rooted_count_fingerprint_morgan`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-atom-rooted_count_fingerprint_morgan`` feature."""</span>
         <span class="n">generator</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetMorganGenerator</span><span class="p">(</span>
             <span class="n">radius</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span>
             <span class="n">countSimulation</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">countSimulation</span><span class="p">,</span>
@@ -403,7 +403,7 @@
             <span class="n">fpSize</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fpSize</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">numpy_fp</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">GetCountFingerprintAsNumPy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">fromAtoms</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">])</span>
-        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
+        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">numpy_fp</span><span class="p">}</span></div>
 </div>
 
@@ -412,13 +412,13 @@
 <div class="viewcode-block" id="Rdkit2DAtomRootedCountFingerprintRdkit">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedCountFingerprintRdkit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DAtomRootedCountFingerprintRdkit</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;rooted_count_fingerprint_rdkit&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "rooted_count_fingerprint_rdkit", calculated with</span>
 <span class="sd">    rdkit.</span>
 
 <span class="sd">    The index of this feature is 522 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.fingerprint&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.fingerprint" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">branchedPaths</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="n">countBounds</span><span class="p">:</span> <span class="n">Any</span>
@@ -431,13 +431,13 @@
     <span class="n">useHs</span><span class="p">:</span> <span class="nb">bool</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DAtomRootedCountFingerprintRdkit.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedCountFingerprintRdkit.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-atom-rooted_count_fingerprint_rdkit`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-atom-rooted_count_fingerprint_rdkit`` feature."""</span>
         <span class="n">generator</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetRDKitFPGenerator</span><span class="p">(</span>
             <span class="n">minPath</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">minPath</span><span class="p">,</span>
             <span class="n">maxPath</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">maxPath</span><span class="p">,</span>
@@ -450,7 +450,7 @@
             <span class="n">numBitsPerFeature</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">numBitsPerFeature</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">numpy_fp</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">GetCountFingerprintAsNumPy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">fromAtoms</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">])</span>
-        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
+        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">numpy_fp</span><span class="p">}</span></div>
 </div>
 
@@ -459,13 +459,13 @@
 <div class="viewcode-block" id="Rdkit2DAtomRootedCountFingerprintTopologicalTorsion">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedCountFingerprintTopologicalTorsion">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DAtomRootedCountFingerprintTopologicalTorsion</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;rooted_count_fingerprint_topological_torsion&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "rooted_count_fingerprint_topological_torsion",</span>
 <span class="sd">    calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 523 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.fingerprint&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.fingerprint" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">countBounds</span><span class="p">:</span> <span class="n">Any</span>
     <span class="n">countSimulation</span><span class="p">:</span> <span class="nb">bool</span>
@@ -474,14 +474,14 @@
     <span class="n">torsionAtomCount</span><span class="p">:</span> <span class="nb">int</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DAtomRootedCountFingerprintTopologicalTorsion.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedCountFingerprintTopologicalTorsion.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-atom-rooted_count_fingerprint_topological_torsion``</span>
-<span class="sd">        feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-atom-rooted_count_fingerprint_topological_torsion``</span>
+<span class="sd">        feature."""</span>
         <span class="n">generator</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetTopologicalTorsionGenerator</span><span class="p">(</span>
             <span class="n">includeChirality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">includeChirality</span><span class="p">,</span>
             <span class="n">torsionAtomCount</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">torsionAtomCount</span><span class="p">,</span>
@@ -490,7 +490,7 @@
             <span class="n">fpSize</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fpSize</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">numpy_fp</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">GetCountFingerprintAsNumPy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">fromAtoms</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">])</span>
-        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
+        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">numpy_fp</span><span class="p">}</span></div>
 </div>
 
@@ -499,13 +499,13 @@
 <div class="viewcode-block" id="Rdkit2DAtomRootedFingerprintAtomPair">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedFingerprintAtomPair">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DAtomRootedFingerprintAtomPair</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;rooted_fingerprint_atom_pair&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "rooted_fingerprint_atom_pair", calculated with</span>
 <span class="sd">    rdkit.</span>
 
 <span class="sd">    The index of this feature is 524 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.fingerprint&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.fingerprint" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">countBounds</span><span class="p">:</span> <span class="n">Any</span>
     <span class="n">countSimulation</span><span class="p">:</span> <span class="nb">bool</span>
@@ -516,13 +516,13 @@
     <span class="n">use2D</span><span class="p">:</span> <span class="nb">bool</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DAtomRootedFingerprintAtomPair.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedFingerprintAtomPair.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-atom-rooted_fingerprint_atom_pair`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-atom-rooted_fingerprint_atom_pair`` feature."""</span>
         <span class="n">generator</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetAtomPairGenerator</span><span class="p">(</span>
             <span class="n">minDistance</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">minDistance</span><span class="p">,</span>
             <span class="n">maxDistance</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">maxDistance</span><span class="p">,</span>
@@ -533,7 +533,7 @@
             <span class="n">fpSize</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fpSize</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">numpy_fp</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">GetFingerprintAsNumPy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">fromAtoms</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">])</span>
-        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
+        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">numpy_fp</span><span class="p">}</span></div>
 </div>
 
@@ -542,13 +542,13 @@
 <div class="viewcode-block" id="Rdkit2DAtomRootedFingerprintFeatureMorgan">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedFingerprintFeatureMorgan">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DAtomRootedFingerprintFeatureMorgan</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;rooted_fingerprint_feature_morgan&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "rooted_fingerprint_feature_morgan", calculated</span>
 <span class="sd">    with rdkit.</span>
 
 <span class="sd">    The index of this feature is 525 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.fingerprint&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.fingerprint" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">countBounds</span><span class="p">:</span> <span class="n">Any</span>
     <span class="n">countSimulation</span><span class="p">:</span> <span class="nb">bool</span>
@@ -558,13 +558,13 @@
     <span class="n">useBondTypes</span><span class="p">:</span> <span class="nb">bool</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DAtomRootedFingerprintFeatureMorgan.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedFingerprintFeatureMorgan.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-atom-rooted_fingerprint_feature_morgan`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-atom-rooted_fingerprint_feature_morgan`` feature."""</span>
         <span class="n">generator</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetMorganGenerator</span><span class="p">(</span>
             <span class="n">radius</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span>
             <span class="n">countSimulation</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">countSimulation</span><span class="p">,</span>
@@ -575,7 +575,7 @@
             <span class="n">atomInvariantsGenerator</span><span class="o">=</span><span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetMorganFeatureAtomInvGen</span><span class="p">(),</span>
         <span class="p">)</span>
         <span class="n">numpy_fp</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">GetFingerprintAsNumPy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">fromAtoms</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">])</span>
-        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
+        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">numpy_fp</span><span class="p">}</span></div>
 </div>
 
@@ -584,13 +584,13 @@
 <div class="viewcode-block" id="Rdkit2DAtomRootedFingerprintMorgan">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedFingerprintMorgan">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DAtomRootedFingerprintMorgan</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;rooted_fingerprint_morgan&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "rooted_fingerprint_morgan", calculated with</span>
 <span class="sd">    rdkit.</span>
 
 <span class="sd">    The index of this feature is 526 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.fingerprint&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.fingerprint" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">countBounds</span><span class="p">:</span> <span class="n">Any</span>
     <span class="n">countSimulation</span><span class="p">:</span> <span class="nb">bool</span>
@@ -600,13 +600,13 @@
     <span class="n">useBondTypes</span><span class="p">:</span> <span class="nb">bool</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DAtomRootedFingerprintMorgan.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedFingerprintMorgan.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-atom-rooted_fingerprint_morgan`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-atom-rooted_fingerprint_morgan`` feature."""</span>
         <span class="n">generator</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetMorganGenerator</span><span class="p">(</span>
             <span class="n">radius</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span>
             <span class="n">countSimulation</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">countSimulation</span><span class="p">,</span>
@@ -616,7 +616,7 @@
             <span class="n">fpSize</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fpSize</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">numpy_fp</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">GetFingerprintAsNumPy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">fromAtoms</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">])</span>
-        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
+        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">numpy_fp</span><span class="p">}</span></div>
 </div>
 
@@ -625,13 +625,13 @@
 <div class="viewcode-block" id="Rdkit2DAtomRootedFingerprintRdkit">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedFingerprintRdkit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DAtomRootedFingerprintRdkit</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;rooted_fingerprint_rdkit&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "rooted_fingerprint_rdkit", calculated with</span>
 <span class="sd">    rdkit.</span>
 
 <span class="sd">    The index of this feature is 527 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.fingerprint&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.fingerprint" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">branchedPaths</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="n">countBounds</span><span class="p">:</span> <span class="n">Any</span>
@@ -644,13 +644,13 @@
     <span class="n">useHs</span><span class="p">:</span> <span class="nb">bool</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DAtomRootedFingerprintRdkit.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedFingerprintRdkit.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-atom-rooted_fingerprint_rdkit`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-atom-rooted_fingerprint_rdkit`` feature."""</span>
         <span class="n">generator</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetRDKitFPGenerator</span><span class="p">(</span>
             <span class="n">minPath</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">minPath</span><span class="p">,</span>
             <span class="n">maxPath</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">maxPath</span><span class="p">,</span>
@@ -663,7 +663,7 @@
             <span class="n">numBitsPerFeature</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">numBitsPerFeature</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">numpy_fp</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">GetFingerprintAsNumPy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">fromAtoms</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">])</span>
-        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
+        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">numpy_fp</span><span class="p">}</span></div>
 </div>
 
@@ -672,13 +672,13 @@
 <div class="viewcode-block" id="Rdkit2DAtomRootedFingerprintTopologicalTorsion">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedFingerprintTopologicalTorsion">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DAtomRootedFingerprintTopologicalTorsion</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D atom feature &quot;rooted_fingerprint_topological_torsion&quot;,</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D atom feature "rooted_fingerprint_topological_torsion",</span>
 <span class="sd">    calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 528 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.fingerprint&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.fingerprint" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="n">countBounds</span><span class="p">:</span> <span class="n">Any</span>
     <span class="n">countSimulation</span><span class="p">:</span> <span class="nb">bool</span>
@@ -687,13 +687,13 @@
     <span class="n">torsionAtomCount</span><span class="p">:</span> <span class="nb">int</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DAtomRootedFingerprintTopologicalTorsion.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_fingerprint.Rdkit2DAtomRootedFingerprintTopologicalTorsion.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-atom-rooted_fingerprint_topological_torsion`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-atom-rooted_fingerprint_topological_torsion`` feature."""</span>
         <span class="n">generator</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetTopologicalTorsionGenerator</span><span class="p">(</span>
             <span class="n">includeChirality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">includeChirality</span><span class="p">,</span>
             <span class="n">torsionAtomCount</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">torsionAtomCount</span><span class="p">,</span>
@@ -702,7 +702,7 @@
             <span class="n">fpSize</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fpSize</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">numpy_fp</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">GetFingerprintAsNumPy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">fromAtoms</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">])</span>
-        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
+        <span class="n">numpy_fp</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numpy_fp</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">numpy_fp</span><span class="p">}</span></div>
 </div>
 
@@ -724,7 +724,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -741,7 +741,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

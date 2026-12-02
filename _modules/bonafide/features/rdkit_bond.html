@@ -274,7 +274,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for bonafide.features.rdkit_bond</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;RDKit features for bonds.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""RDKit features for bonds."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem.rdMolTransforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">GetBondLength</span>
@@ -286,27 +286,27 @@
 <div class="viewcode-block" id="_Rdkit2DBondRingInfo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond._Rdkit2DBondRingInfo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">_Rdkit2DBondRingInfo</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parent feature factory for the 2D bond features calculated based on RDKit&#39;s</span>
+<span class="w">    </span><span class="sd">"""Parent feature factory for the 2D bond features calculated based on RDKit's</span>
 <span class="sd">    ``GetRingInfo()``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="_Rdkit2DBondRingInfo._analyze_rings">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond._Rdkit2DBondRingInfo._analyze_rings">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_analyze_rings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the RDKit ring information bond features.</span>
+<span class="w">        </span><span class="sd">"""Get the RDKit ring information bond features.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Get the RDKit ring info analysis, either from the cache or by calculating it</span>
         <span class="c1"># Only cache BondRings() instead of entire GetRingInfo() object to avoid potential memory</span>
         <span class="c1"># errors</span>
-        <span class="n">_feature_name</span> <span class="o">=</span> <span class="s2">&quot;rdkit2d-global-bond_ring_info&quot;</span>
+        <span class="n">_feature_name</span> <span class="o">=</span> <span class="s2">"rdkit2d-global-bond_ring_info"</span>
         <span class="k">if</span> <span class="n">_feature_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">]:</span>
             <span class="n">ring_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetRingInfo</span><span class="p">()</span><span class="o">.</span><span class="n">BondRings</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">global_feature_cache</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">conformer_idx</span><span class="p">][</span><span class="n">_feature_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">ring_info</span>
@@ -315,36 +315,36 @@
 
         <span class="n">all_sizes</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">target_ring_type</span> <span class="ow">in</span> <span class="p">[</span>
-            <span class="s2">&quot;aromatic_carbocycle&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;aromatic_heterocycle&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;nonaromatic_carbocycle&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;nonaromatic_heterocycle&quot;</span><span class="p">,</span>
+            <span class="s2">"aromatic_carbocycle"</span><span class="p">,</span>
+            <span class="s2">"aromatic_heterocycle"</span><span class="p">,</span>
+            <span class="s2">"nonaromatic_carbocycle"</span><span class="p">,</span>
+            <span class="s2">"nonaromatic_heterocycle"</span><span class="p">,</span>
         <span class="p">]:</span>
             <span class="n">sizes</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">for</span> <span class="n">ring</span> <span class="ow">in</span> <span class="n">ring_info</span><span class="p">:</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span> <span class="ow">in</span> <span class="n">ring</span><span class="p">:</span>
                     <span class="k">if</span> <span class="p">(</span>
-                        <span class="n">get_ring_classification</span><span class="p">(</span><span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">ring_indices</span><span class="o">=</span><span class="n">ring</span><span class="p">,</span> <span class="n">idx_type</span><span class="o">=</span><span class="s2">&quot;bond&quot;</span><span class="p">)</span>
+                        <span class="n">get_ring_classification</span><span class="p">(</span><span class="n">mol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="p">,</span> <span class="n">ring_indices</span><span class="o">=</span><span class="n">ring</span><span class="p">,</span> <span class="n">idx_type</span><span class="o">=</span><span class="s2">"bond"</span><span class="p">)</span>
                         <span class="o">==</span> <span class="n">target_ring_type</span>
                     <span class="p">):</span>
                         <span class="n">sizes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ring</span><span class="p">))</span>
 
             <span class="k">if</span> <span class="n">sizes</span> <span class="o">==</span> <span class="p">[]:</span>
-                <span class="n">res</span> <span class="o">=</span> <span class="s2">&quot;none&quot;</span>
+                <span class="n">res</span> <span class="o">=</span> <span class="s2">"none"</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">all_sizes</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">sizes</span><span class="p">)</span>
-                <span class="n">res</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sizes</span><span class="p">])</span>
+                <span class="n">res</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sizes</span><span class="p">])</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">][</span><span class="sa">f</span><span class="s2">&quot;rdkit2D-bond-ring_info_</span><span class="si">{</span><span class="n">target_ring_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">][</span><span class="sa">f</span><span class="s2">"rdkit2D-bond-ring_info_</span><span class="si">{</span><span class="n">target_ring_type</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span>
 
         <span class="n">all_sizes</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">all_sizes</span> <span class="o">==</span> <span class="p">[]:</span>
-            <span class="n">res</span> <span class="o">=</span> <span class="s2">&quot;none&quot;</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="s2">"none"</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">res</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">all_sizes</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">][</span><span class="s2">&quot;rdkit2D-bond-ring_info&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span></div>
+            <span class="n">res</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">all_sizes</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">][</span><span class="s2">"rdkit2D-bond-ring_info"</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span></div>
 </div>
 
 
@@ -352,21 +352,21 @@
 <div class="viewcode-block" id="Rdkit2DBondBeginAtomIndex">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondBeginAtomIndex">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondBeginAtomIndex</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;begin_atom_index&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "begin_atom_index", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 536 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondBeginAtomIndex.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondBeginAtomIndex.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-begin_atom_index`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-begin_atom_index`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtomIdx</span><span class="p">()}</span></div>
 </div>
@@ -376,21 +376,21 @@
 <div class="viewcode-block" id="Rdkit2DBondBeginAtomMapNumber">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondBeginAtomMapNumber">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondBeginAtomMapNumber</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;begin_atom_map_number&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "begin_atom_map_number", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 537 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondBeginAtomMapNumber.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondBeginAtomMapNumber.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-begin_atom_map_number`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-begin_atom_map_number`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtom</span><span class="p">()</span><span class="o">.</span><span class="n">GetAtomMapNum</span><span class="p">()}</span></div>
 </div>
@@ -400,21 +400,21 @@
 <div class="viewcode-block" id="Rdkit2DBondBondOrder">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondBondOrder">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondBondOrder</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;bond_order&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "bond_order", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 538 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondBondOrder.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondBondOrder.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-bond_order`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-bond_order`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBondTypeAsDouble</span><span class="p">()}</span></div>
 </div>
@@ -424,21 +424,21 @@
 <div class="viewcode-block" id="Rdkit2DBondBondType">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondBondType">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondBondType</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;bond_type&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "bond_type", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 539 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondBondType.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondBondType.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-bond_type`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-bond_type`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">bond</span><span class="o">.</span><span class="n">GetBondType</span><span class="p">())}</span></div>
 </div>
@@ -448,21 +448,21 @@
 <div class="viewcode-block" id="Rdkit2DBondEndAtomIndex">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondEndAtomIndex">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondEndAtomIndex</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;end_atom_index&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "end_atom_index", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 540 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondEndAtomIndex.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondEndAtomIndex.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-end_atom_index`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-end_atom_index`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtomIdx</span><span class="p">()}</span></div>
 </div>
@@ -472,21 +472,21 @@
 <div class="viewcode-block" id="Rdkit2DBondEndAtomMapNumber">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondEndAtomMapNumber">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondEndAtomMapNumber</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;end_atom_map_number&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "end_atom_map_number", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 541 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondEndAtomMapNumber.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondEndAtomMapNumber.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-end_atom_map_number`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-end_atom_map_number`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtom</span><span class="p">()</span><span class="o">.</span><span class="n">GetAtomMapNum</span><span class="p">()}</span></div>
 </div>
@@ -496,21 +496,21 @@
 <div class="viewcode-block" id="Rdkit2DBondIsAromatic">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondIsAromatic">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondIsAromatic</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;is_aromatic&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "is_aromatic", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 542 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondIsAromatic.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondIsAromatic.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-is_aromatic`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-is_aromatic`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetIsAromatic</span><span class="p">()}</span></div>
 </div>
@@ -520,21 +520,21 @@
 <div class="viewcode-block" id="Rdkit2DBondIsConjugated">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondIsConjugated">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondIsConjugated</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;is_conjugated&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "is_conjugated", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 543 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondIsConjugated.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondIsConjugated.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-is_conjugated`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-is_conjugated`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetIsConjugated</span><span class="p">()}</span></div>
 </div>
@@ -544,21 +544,21 @@
 <div class="viewcode-block" id="Rdkit2DBondNNeighbors">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondNNeighbors">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondNNeighbors</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;n_neighbors&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "n_neighbors", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 544 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondNNeighbors.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondNNeighbors.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-n_neighbors`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-n_neighbors`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="n">begin_atom</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtom</span><span class="p">()</span>
         <span class="n">end_atom</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtom</span><span class="p">()</span>
@@ -573,22 +573,22 @@
 <div class="viewcode-block" id="Rdkit2DBondNeighboringAtomsIndices">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondNeighboringAtomsIndices">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondNeighboringAtomsIndices</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;neighboring_atoms_indices&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "neighboring_atoms_indices", calculated with</span>
 <span class="sd">    rdkit.</span>
 
 <span class="sd">    The index of this feature is 545 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondNeighboringAtomsIndices.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondNeighboringAtomsIndices.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-neighboring_atoms_indices`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-neighboring_atoms_indices`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="n">begin_atom</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtom</span><span class="p">()</span>
         <span class="n">end_atom</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtom</span><span class="p">()</span>
@@ -602,7 +602,7 @@
         <span class="n">neighbor_indices</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">neighbor_indices</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">neighbor_indices</span><span class="p">])</span>
         <span class="p">}</span></div>
 </div>
 
@@ -611,22 +611,22 @@
 <div class="viewcode-block" id="Rdkit2DBondNeighboringAtomsMapNumbers">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondNeighboringAtomsMapNumbers">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondNeighboringAtomsMapNumbers</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;neighboring_atoms_map_numbers&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "neighboring_atoms_map_numbers", calculated with</span>
 <span class="sd">    rdkit.</span>
 
 <span class="sd">    The index of this feature is 546 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondNeighboringAtomsMapNumbers.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondNeighboringAtomsMapNumbers.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-neighboring_atoms_map_numbers`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-neighboring_atoms_map_numbers`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="n">begin_atom</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtom</span><span class="p">()</span>
         <span class="n">end_atom</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtom</span><span class="p">()</span>
@@ -648,7 +648,7 @@
         <span class="n">neighbor_map_nums</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">neighbor_map_nums</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">neighbor_map_nums</span><span class="p">])</span>
         <span class="p">}</span></div>
 </div>
 
@@ -657,22 +657,22 @@
 <div class="viewcode-block" id="Rdkit2DBondNeighboringBondsIndices">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondNeighboringBondsIndices">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondNeighboringBondsIndices</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;neighboring_bonds_indices&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "neighboring_bonds_indices", calculated with</span>
 <span class="sd">    rdkit.</span>
 
 <span class="sd">    The index of this feature is 547 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondNeighboringBondsIndices.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondNeighboringBondsIndices.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-neighboring_bonds_indices`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-neighboring_bonds_indices`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="n">begin_atom</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtom</span><span class="p">()</span>
         <span class="n">end_atom</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtom</span><span class="p">()</span>
@@ -684,7 +684,7 @@
         <span class="n">neighbor_indices</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">neighbor_indices</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">neighbor_indices</span><span class="p">])</span>
         <span class="p">}</span></div>
 </div>
 
@@ -693,12 +693,12 @@
 <div class="viewcode-block" id="Rdkit2DBondRingInfo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondRingInfo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondRingInfo</span><span class="p">(</span><span class="n">_Rdkit2DBondRingInfo</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;ring_info&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "ring_info", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 548 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -706,7 +706,7 @@
 <div class="viewcode-block" id="Rdkit2DBondRingInfo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondRingInfo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-ring_info`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-ring_info`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_analyze_rings</span><span class="p">()</span></div>
 </div>
 
@@ -715,13 +715,13 @@
 <div class="viewcode-block" id="Rdkit2DBondRingInfoAromaticCarbocycle">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondRingInfoAromaticCarbocycle">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondRingInfoAromaticCarbocycle</span><span class="p">(</span><span class="n">_Rdkit2DBondRingInfo</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;ring_info_aromatic_carbocycle&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "ring_info_aromatic_carbocycle", calculated with</span>
 <span class="sd">    rdkit.</span>
 
 <span class="sd">    The index of this feature is 549 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -729,7 +729,7 @@
 <div class="viewcode-block" id="Rdkit2DBondRingInfoAromaticCarbocycle.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondRingInfoAromaticCarbocycle.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-ring_info_aromatic_carbocycle`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-ring_info_aromatic_carbocycle`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_analyze_rings</span><span class="p">()</span></div>
 </div>
 
@@ -738,13 +738,13 @@
 <div class="viewcode-block" id="Rdkit2DBondRingInfoAromaticHeterocycle">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondRingInfoAromaticHeterocycle">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondRingInfoAromaticHeterocycle</span><span class="p">(</span><span class="n">_Rdkit2DBondRingInfo</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;ring_info_aromatic_heterocycle&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "ring_info_aromatic_heterocycle", calculated with</span>
 <span class="sd">    rdkit.</span>
 
 <span class="sd">    The index of this feature is 550 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -752,7 +752,7 @@
 <div class="viewcode-block" id="Rdkit2DBondRingInfoAromaticHeterocycle.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondRingInfoAromaticHeterocycle.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-ring_info_aromatic_heterocycle`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-ring_info_aromatic_heterocycle`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_analyze_rings</span><span class="p">()</span></div>
 </div>
 
@@ -761,13 +761,13 @@
 <div class="viewcode-block" id="Rdkit2DBondRingInfoNonaromaticCarbocycle">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondRingInfoNonaromaticCarbocycle">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondRingInfoNonaromaticCarbocycle</span><span class="p">(</span><span class="n">_Rdkit2DBondRingInfo</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;ring_info_nonaromatic_carbocycle&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "ring_info_nonaromatic_carbocycle", calculated</span>
 <span class="sd">    with rdkit.</span>
 
 <span class="sd">    The index of this feature is 551 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -775,7 +775,7 @@
 <div class="viewcode-block" id="Rdkit2DBondRingInfoNonaromaticCarbocycle.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondRingInfoNonaromaticCarbocycle.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-ring_info_nonaromatic_carbocycle`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-ring_info_nonaromatic_carbocycle`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_analyze_rings</span><span class="p">()</span></div>
 </div>
 
@@ -784,13 +784,13 @@
 <div class="viewcode-block" id="Rdkit2DBondRingInfoNonaromaticHeterocycle">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondRingInfoNonaromaticHeterocycle">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondRingInfoNonaromaticHeterocycle</span><span class="p">(</span><span class="n">_Rdkit2DBondRingInfo</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;ring_info_nonaromatic_heterocycle&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "ring_info_nonaromatic_heterocycle", calculated</span>
 <span class="sd">    with rdkit.</span>
 
 <span class="sd">    The index of this feature is 552 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -798,7 +798,7 @@
 <div class="viewcode-block" id="Rdkit2DBondRingInfoNonaromaticHeterocycle.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondRingInfoNonaromaticHeterocycle.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-ring_info_nonaromatic_heterocycle`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-ring_info_nonaromatic_heterocycle`` feature."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_analyze_rings</span><span class="p">()</span></div>
 </div>
 
@@ -807,21 +807,21 @@
 <div class="viewcode-block" id="Rdkit2DBondStereo">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondStereo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondStereo</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;stereo&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "stereo", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 553 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondStereo.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondStereo.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-stereo`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-stereo`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">bond</span><span class="o">.</span><span class="n">GetStereo</span><span class="p">())}</span></div>
 </div>
@@ -831,22 +831,22 @@
 <div class="viewcode-block" id="Rdkit2DBondValenceContributionBeginAtom">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondValenceContributionBeginAtom">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondValenceContributionBeginAtom</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;valence_contribution_begin_atom&quot;, calculated</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "valence_contribution_begin_atom", calculated</span>
 <span class="sd">    with rdkit.</span>
 
 <span class="sd">    The index of this feature is 554 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondValenceContributionBeginAtom.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondValenceContributionBeginAtom.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-valence_contribution_begin_atom`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-valence_contribution_begin_atom`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="n">begin_atom</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtom</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetValenceContrib</span><span class="p">(</span><span class="n">begin_atom</span><span class="p">)}</span></div>
@@ -857,22 +857,22 @@
 <div class="viewcode-block" id="Rdkit2DBondValenceContributionEndAtom">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondValenceContributionEndAtom">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit2DBondValenceContributionEndAtom</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 2D bond feature &quot;valence_contribution_end_atom&quot;, calculated with</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 2D bond feature "valence_contribution_end_atom", calculated with</span>
 <span class="sd">    rdkit.</span>
 
 <span class="sd">    The index of this feature is 555 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit2DBondValenceContributionEndAtom.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit2DBondValenceContributionEndAtom.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit2D-bond-valence_contribution_end_atom`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit2D-bond-valence_contribution_end_atom`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="n">end_atom</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtom</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetValenceContrib</span><span class="p">(</span><span class="n">end_atom</span><span class="p">)}</span></div>
@@ -883,21 +883,21 @@
 <div class="viewcode-block" id="Rdkit3DBondBondLength">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit3DBondBondLength">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit3DBondBondLength</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature &quot;bond_length&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature "bond_length", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 557 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit3DBondBondLength.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit3DBondBondLength.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit3D-bond-bond_length`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit3D-bond-bond_length`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="n">begin_atom_idx</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtomIdx</span><span class="p">()</span>
         <span class="n">end_atom_idx</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtomIdx</span><span class="p">()</span>
@@ -910,26 +910,26 @@
 <div class="viewcode-block" id="Rdkit3DBondCoordinatesBeginAtom">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit3DBondCoordinatesBeginAtom">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit3DBondCoordinatesBeginAtom</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature &quot;coordinates_begin_atom&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature "coordinates_begin_atom", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 558 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit3DBondCoordinatesBeginAtom.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit3DBondCoordinatesBeginAtom.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit3D-bond-coordinates_begin_atom`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit3D-bond-coordinates_begin_atom`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="n">begin_atom_idx</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtomIdx</span><span class="p">()</span>
         <span class="n">pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetConformer</span><span class="p">()</span><span class="o">.</span><span class="n">GetAtomPosition</span><span class="p">(</span><span class="n">begin_atom_idx</span><span class="p">)</span>
         <span class="n">atom_coordinates_</span> <span class="o">=</span> <span class="p">[</span><span class="n">pos</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">z</span><span class="p">]</span>
-        <span class="n">atom_coordinates</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">atom_coordinates_</span><span class="p">])</span>
+        <span class="n">atom_coordinates</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">atom_coordinates_</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">atom_coordinates</span><span class="p">}</span></div>
 </div>
 
@@ -938,21 +938,21 @@
 <div class="viewcode-block" id="Rdkit3DBondCoordinatesCenter">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit3DBondCoordinatesCenter">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit3DBondCoordinatesCenter</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature &quot;coordinates_center&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature "coordinates_center", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 559 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit3DBondCoordinatesCenter.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit3DBondCoordinatesCenter.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit3D-bond-coordinates_center`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit3D-bond-coordinates_center`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="n">begin_atom_idx</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtomIdx</span><span class="p">()</span>
         <span class="n">end_atom_idx</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtomIdx</span><span class="p">()</span>
@@ -964,7 +964,7 @@
         <span class="n">end_coords</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">end_pos</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">end_pos</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">end_pos</span><span class="o">.</span><span class="n">z</span><span class="p">])</span>
 
         <span class="n">center_coords</span> <span class="o">=</span> <span class="p">(</span><span class="n">begin_coords</span> <span class="o">+</span> <span class="n">end_coords</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
-        <span class="n">center_coordinates</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">center_coords</span><span class="p">])</span>
+        <span class="n">center_coordinates</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">center_coords</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">center_coordinates</span><span class="p">}</span></div>
 </div>
 
@@ -973,26 +973,26 @@
 <div class="viewcode-block" id="Rdkit3DBondCoordinatesEndAtom">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit3DBondCoordinatesEndAtom">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Rdkit3DBondCoordinatesEndAtom</span><span class="p">(</span><span class="n">BaseFeaturizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Feature factory for the 3D bond feature &quot;coordinates_end_atom&quot;, calculated with rdkit.</span>
+<span class="w">    </span><span class="sd">"""Feature factory for the 3D bond feature "coordinates_end_atom", calculated with rdkit.</span>
 
 <span class="sd">    The index of this feature is 560 (see the ``list_atom_features()`` and</span>
 <span class="sd">    ``list_bond_features()`` method). The corresponding configuration settings can be found</span>
-<span class="sd">    under &quot;rdkit.misc&quot; in the _feature_config.toml file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    under "rdkit.misc" in the _feature_config.toml file.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">&quot;single&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extraction_mode</span> <span class="o">=</span> <span class="s2">"single"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Rdkit3DBondCoordinatesEndAtom.calculate">
 <a class="viewcode-back" href="../../../bonafide.features.html#bonafide.features.rdkit_bond.Rdkit3DBondCoordinatesEndAtom.calculate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the ``rdkit3D-bond-coordinates_end_atom`` feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate the ``rdkit3D-bond-coordinates_end_atom`` feature."""</span>
         <span class="n">bond</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">)</span>
         <span class="n">end_atom_idx</span> <span class="o">=</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtomIdx</span><span class="p">()</span>
         <span class="n">pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mol</span><span class="o">.</span><span class="n">GetConformer</span><span class="p">()</span><span class="o">.</span><span class="n">GetAtomPosition</span><span class="p">(</span><span class="n">end_atom_idx</span><span class="p">)</span>
         <span class="n">atom_coordinates_</span> <span class="o">=</span> <span class="p">[</span><span class="n">pos</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">z</span><span class="p">]</span>
-        <span class="n">atom_coordinates</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">atom_coordinates_</span><span class="p">])</span>
+        <span class="n">atom_coordinates</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">atom_coordinates_</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">atom_bond_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_name</span><span class="p">:</span> <span class="n">atom_coordinates</span><span class="p">}</span></div>
 </div>
 
@@ -1014,7 +1014,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on Jun 29, 2026</div>
+              Last updated on Dec 02, 2026</div>
           </div>
           <div class="right-details">
             
@@ -1031,7 +1031,7 @@
   </div>
 </div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../../_static/documentation_options.js?v=6ffd866b"></script>
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

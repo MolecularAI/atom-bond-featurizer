@@ -3,7 +3,6 @@
 import importlib
 import os
 import shutil
-import tomllib
 import warnings
 
 warnings.filterwarnings(action="ignore")
@@ -68,6 +67,8 @@ def _check_qmdesc() -> bool:
         ``True`` if qmdesc is correctly installed, ``False`` otherwise.
     """
     try:
+        import functools
+        import torch
         from qmdesc import ReactivityDescriptorHandler
 
     except ImportError:
@@ -75,7 +76,10 @@ def _check_qmdesc() -> bool:
         return False
 
     try:
+        _torch_load = torch.load
+        torch.load = functools.partial(_torch_load, weights_only=False)
         handler = ReactivityDescriptorHandler()
+        torch.load = _torch_load
         _ = handler.predict("CCO")
 
     except Exception as e:
@@ -94,28 +98,17 @@ def _check_alfabet() -> bool:
     bool
         ``True`` if alfabet is correctly installed, ``False`` otherwise.
     """
-    try:
-        import bonafide
-    except ImportError:
-        print("installation cannot be checked (bonafide module not found).")
-        return False
-
-    config_path = os.path.join(os.path.dirname(bonafide.__file__), "_feature_config.toml")
-
-    with open(config_path, "rb") as config_file:
-        configs = tomllib.load(config_file)
-
-    interpreter_path = configs.get("alfabet", {}).get("python_interpreter_path", None)
+    interpreter_path = os.environ.get("BONAFIDE_ALFABET_PYTHON")
     if interpreter_path is None:
-        print(
-            "not installed (Python interpreter not found in '_feature_config.toml' "
-            "(alfabet.python_interpreter_path))."
-        )
+        print("not installed (BONAFIDE_ALFABET_PYTHON environment variable is not set).")
         return False
 
     interpreter_path = os.path.expanduser(path=interpreter_path)
     if os.path.isfile(interpreter_path) is False:
-        print(f"not installed (Python interpreter path is invalid, {interpreter_path}).")
+        print(
+            f"not installed (Python interpreter path found in the BONAFIDE_ALFABET_PYTHON "
+            f"environment variable is invalid, {interpreter_path})."
+        )
         return False
 
     command = f'"{interpreter_path}" -c "import alfabet"'
